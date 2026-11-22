@@ -19,7 +19,8 @@ def main():
     manual = sys.argv[2].upper() if len(sys.argv) > 2 else None
     with connect() as conn:
         data = service.build_all(conn)
-    tomorrow = (date.today() + timedelta(days=1)).isoformat()
+    today = date.fromisoformat(os.environ["DIV_GAP_TODAY"]) if os.environ.get("DIV_GAP_TODAY") else date.today()
+    tomorrow = (today + timedelta(days=1)).isoformat()
     due = [u["secid"] for u in data["upcoming"] if u["registry_date"] == tomorrow]
     if manual:
         due = [manual] if any(ticker["secid"] == manual for ticker in data["tickers"]) else []

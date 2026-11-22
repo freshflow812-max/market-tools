@@ -9,6 +9,10 @@ on:
         description: Тикер для ручной сборки (по умолчанию — бумаги с реестром завтра)
         type: string
         required: false
+      issue_date:
+        description: Дата перед реестром для проверки (YYYY-MM-DD, по умолчанию — сегодня)
+        type: string
+        required: false
       delivery:
         description: Отправить в личку или только собрать PNG
         type: choice
@@ -29,6 +33,7 @@ jobs:
     timeout-minutes: 25
     env:
       TZ: Europe/Moscow
+      DIV_GAP_TODAY: ${{ inputs.issue_date }}
     steps:
       - uses: actions/checkout@v4
         with:
