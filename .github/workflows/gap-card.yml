@@ -1,0 +1,96 @@
+name: "Дивидендный гэп: карточка перед отсечкой"
+
+on:
+  schedule:
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: Тикер для ручной сборки (по умолчанию — бумаги с реестром завтра)
+        type: string
+        required: false
+      delivery:
+        description: Отправить в личку или только собрать PNG
+        type: choice
+        options: [send, preview]
+        default: send
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dividend-gap-card
+  cancel-in-progress: false
+
+jobs:
+  card:
+    if: github.ref == 'refs/heads/master' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      TZ: Europe/Moscow
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: divgap-db-${{ github.run_id }}
+          restore-keys: divgap-db-
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.npm
+          key: morning-deps-v1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Зависимости
+        run: |
+          pip install requests pytest
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+
+      - name: Проверить бумаги и собрать страницу
+        run: python -m app.div_gap_due /tmp/dividend-gap.html "${{ inputs.ticker }}"
+
+      - name: Сформировать карточки
+        if: env.HAS_CARDS == '1'
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          due = json.load(open('/tmp/div_gap_due.json'))
+          for ticker in due['tickers']:
+              subprocess.run(['node', 'static/div_gap_card.js', '/tmp/dividend-gap.html', ticker, f'/tmp/gap-{ticker}.png'], check=True)
+          PY
+
+      - name: Сохранить PNG
+        if: env.HAS_CARDS == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dividend-gap-${{ inputs.ticker || 'daily' }}-${{ github.run_id }}
+          path: /tmp/gap-*.png
+          if-no-files-found: ignore
+          retention-days: 5
+
+      - name: Отправить только в личку
+        if: (github.event_name == 'schedule' || inputs.delivery == 'send') && env.HAS_CARDS == '1'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          for file in /tmp/gap-*.png; do
+            [ -e "$file" ] || continue
+            ticker=$(basename "$file" .png)
+            response=$(curl -sS -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendPhoto" -F chat_id=1861031198 -F "photo=@$file;type=image/png" -F "caption=Дивидендный гэп · $ticker" || true)
+            RESPONSE="$response" python3 -c 'import json,os; d=json.loads(os.environ["RESPONSE"]); assert d.get("ok"), d; print("Telegram message_id:", d["result"]["message_id"])'
+          done
