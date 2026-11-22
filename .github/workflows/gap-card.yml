@@ -66,17 +66,48 @@ jobs:
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
 
-      - name: Проверить бумаги и собрать страницу
-        run: python -m app.div_gap_due /tmp/dividend-gap.html "${{ inputs.ticker }}"
+      - name: Проверить бумаги и подготовить данные
+        run: python -m app.div_gap_due /tmp/div-gap-data "${{ inputs.ticker }}"
 
       - name: Сформировать карточки
         if: env.HAS_CARDS == '1'
         run: |
           python - <<'PY'
-          import json, os, subprocess
+          import datetime as dt
+          import json
+          import pathlib
+          import subprocess
           due = json.load(open('/tmp/div_gap_due.json'))
-          for ticker in due['tickers']:
-              subprocess.run(['node', 'static/div_gap_card.js', '/tmp/dividend-gap.html', ticker, f'/tmp/gap-{ticker}.png'], check=True)
+          months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
+          weekdays = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье']
+          short = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс']
+          issue = dt.date.fromisoformat(due['issueDate'])
+          for item in due['cards']:
+              if not item.get('recordDate') or not item.get('lastDay'):
+                  continue
+              ticker = item['secid']
+              record = dt.date.fromisoformat(item['recordDate'])
+              last = dt.date.fromisoformat(item['lastDay'])
+              gap = item['gap']
+              value = item.get('perShare')
+              per_share = '' if value is None else '₽' + f'{value:.2f}'.rstrip('0').rstrip('.').replace('.', ',')
+              yield_pct = item.get('yieldPct')
+              card = {
+                  'company': item['company'], 'ticker': ticker,
+                  'date': f'{weekdays[issue.weekday()]}, {issue.day} {months[issue.month - 1]} {issue.year}',
+                  'lastDay': last.strftime('%d.%m'), 'when': 'сегодня' if last == issue else weekdays[last.weekday()],
+                  'perShare': per_share, 'yield': '' if yield_pct is None else f'{yield_pct:.1f}%'.replace('.', ','),
+                  'record': record.strftime('%d.%m') + f' ({short[record.weekday()]})',
+                  'gap': {'closed': gap['closed'], 'events': gap['events'], 'rate': gap['close_rate'],
+                          'median': gap['median_days'], 'within30': (gap.get('closed_within') or {}).get('30'),
+                          'avg': gap['avg_gap_pct']},
+              }
+              root = pathlib.Path('/tmp/div-gap-data')
+              card_path = root / f'card-{ticker}.json'
+              chart_path = root / f'chart-{ticker}.png'
+              card_path.write_text(json.dumps(card, ensure_ascii=False), encoding='utf-8')
+              subprocess.run(['node', 'static/div_chart.js', str(root / 'ticker' / f'{ticker}.json'), str(chart_path)], check=True)
+              subprocess.run(['node', 'static/div_card.js', str(card_path), str(chart_path), f'/tmp/gap-{ticker}.png'], check=True)
           PY
 
       - name: Сохранить PNG

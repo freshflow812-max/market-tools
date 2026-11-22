@@ -1,7 +1,8 @@
-"""Подготовка карточки «Дивидендный гэп» для бумаг с реестром завтра.
+"""Подготовка данных карточки «Дивидендный гэп» для бумаг с реестром завтра.
 
-Запуск: python -m app.div_gap_due <out.html> [тикер]
-Без тикера — только бумаги с registry_date = завтра; если их нет, HTML не создаётся.
+Запуск: python -m app.div_gap_due <out_dir> [тикер]
+Без тикера — только бумаги с registry_date = завтра; если их нет, данные не создаются.
+Пишет /tmp/div_gap_due.json и <out_dir>/ticker/<SECID>.json для static/div_chart.js.
 """
 import json
 import os
@@ -11,29 +12,41 @@ from pathlib import Path
 
 from . import service
 from .db import connect
-from .export_static import export_single
 
 
 def main():
-    target = Path(sys.argv[1])
+    out = Path(sys.argv[1])
     manual = sys.argv[2].upper() if len(sys.argv) > 2 else None
     with connect() as conn:
         data = service.build_all(conn)
-    today = date.fromisoformat(os.environ["DIV_GAP_TODAY"]) if os.environ.get("DIV_GAP_TODAY") else date.today()
-    tomorrow = (today + timedelta(days=1)).isoformat()
-    due = [u["secid"] for u in data["upcoming"] if u["registry_date"] == tomorrow]
-    if manual:
-        due = [manual] if any(ticker["secid"] == manual for ticker in data["tickers"]) else []
-    Path("/tmp/div_gap_due.json").write_text(json.dumps({"date": tomorrow, "tickers": due}, ensure_ascii=False), encoding="utf-8")
+        today = date.fromisoformat(os.environ["DIV_GAP_TODAY"]) if os.environ.get("DIV_GAP_TODAY") else date.today()
+        tomorrow = (today + timedelta(days=1)).isoformat()
+        upcoming = {item["secid"]: item for item in data["upcoming"] if item["registry_date"] == tomorrow}
+        due = sorted(upcoming)
+        if manual:
+            due = [manual] if any(ticker["secid"] == manual for ticker in data["tickers"]) else []
+            upcoming = {item["secid"]: item for item in data["upcoming"] if item["secid"] == manual}
+        cards = []
+        for secid in due:
+            report = service.ticker_report(conn, secid)
+            if not report:
+                continue
+            (out / "ticker").mkdir(parents=True, exist_ok=True)
+            (out / "ticker" / f"{secid}.json").write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
+            item = upcoming.get(secid) or {}
+            cards.append({"secid": secid, "company": report["security"]["name"],
+                          "recordDate": item.get("registry_date"), "lastDay": item.get("cum_date_est"),
+                          "perShare": item.get("value"), "yieldPct": item.get("yield_pct"),
+                          "period": item.get("period"), "gap": report["summary"]})
+    Path("/tmp/div_gap_due.json").write_text(json.dumps({"date": tomorrow, "issueDate": today.isoformat(),
+        "tickers": [card["secid"] for card in cards], "cards": cards}, ensure_ascii=False), encoding="utf-8")
     if os.environ.get("GITHUB_ENV"):
         with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
-            f.write(f"HAS_CARDS={int(bool(due))}\n")
-    if not due:
+            f.write(f"HAS_CARDS={int(bool(cards))}\n")
+    if not cards:
         print("Карточек на завтра нет")
         return
-    target.parent.mkdir(parents=True, exist_ok=True)
-    n = export_single(target)
-    print(f"Карточек: {n}, тикеры: {', '.join(due)}")
+    print(f"Карточек: {len(cards)}, тикеры: {', '.join(card['secid'] for card in cards)}")
 
 
 if __name__ == "__main__":
