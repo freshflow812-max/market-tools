@@ -22,7 +22,7 @@ def main():
     tomorrow = (date.today() + timedelta(days=1)).isoformat()
     due = [u["secid"] for u in data["upcoming"] if u["registry_date"] == tomorrow]
     if manual:
-        due = [manual] if manual in data["tickers"] else []
+        due = [manual] if any(ticker["secid"] == manual for ticker in data["tickers"]) else []
     Path("/tmp/div_gap_due.json").write_text(json.dumps({"date": tomorrow, "tickers": due}, ensure_ascii=False), encoding="utf-8")
     if os.environ.get("GITHUB_ENV"):
         with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
