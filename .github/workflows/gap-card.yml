@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       ticker:
-        description: Тикер для ручной сборки (по умолчанию — бумаги с реестром завтра)
+        description: Тикер для ручной сборки (по умолчанию — последний день с правом завтра)
         type: string
         required: false
       issue_date:
-        description: Дата перед реестром для проверки (YYYY-MM-DD, по умолчанию — сегодня)
+        description: Дата перед последним днём с правом (YYYY-MM-DD, по умолчанию — сегодня)
         type: string
         required: false
       delivery:
@@ -88,6 +88,8 @@ jobs:
               ticker = item['secid']
               record = dt.date.fromisoformat(item['recordDate'])
               last = dt.date.fromisoformat(item['lastDay'])
+              if last < issue:
+                  continue
               gap = item['gap']
               value = item.get('perShare')
               per_share = '' if value is None else '₽' + f'{value:.2f}'.rstrip('0').rstrip('.').replace('.', ',')
@@ -95,7 +97,7 @@ jobs:
               card = {
                   'company': item['company'], 'ticker': ticker,
                   'date': f'{weekdays[issue.weekday()]}, {issue.day} {months[issue.month - 1]} {issue.year}',
-                  'lastDay': last.strftime('%d.%m'), 'when': 'сегодня' if last == issue else weekdays[last.weekday()],
+                  'lastDay': last.strftime('%d.%m'), 'when': 'сегодня' if last == issue else 'завтра' if last == issue + dt.timedelta(days=1) else weekdays[last.weekday()],
                   'perShare': per_share, 'yield': '' if yield_pct is None else f'{yield_pct:.1f}%'.replace('.', ','),
                   'record': record.strftime('%d.%m') + f' ({short[record.weekday()]})',
                   'gap': {'closed': gap['closed'], 'events': gap['events'], 'rate': gap['close_rate'],

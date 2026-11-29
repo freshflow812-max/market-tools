@@ -116,3 +116,14 @@ def test_summarize_period():
     s = gap.summarize([ev])
     assert s["first_ex_date"] == s["last_ex_date"] == "2025-07-15"
     assert gap.summarize([])["first_ex_date"] is None
+
+
+def test_due_card_uses_cum_date_not_registry_date():
+    from app.div_gap_due import due_tomorrow
+
+    data = {"upcoming": [
+        {"secid": "CNRU", "registry_date": "2026-11-30", "cum_date_est": "2026-11-27"},
+        {"secid": "OTHER", "registry_date": "2026-11-30", "cum_date_est": "2026-11-30"},
+    ]}
+    assert list(due_tomorrow(data, date(2026, 11, 26))) == ["CNRU"]
+    assert list(due_tomorrow(data, date(2026, 11, 29))) == ["OTHER"]

@@ -1,7 +1,7 @@
-"""Подготовка данных карточки «Дивидендный гэп» для бумаг с реестром завтра.
+"""Подготовка карточки «Дивидендный гэп» накануне последнего дня с правом.
 
 Запуск: python -m app.div_gap_due <out_dir> [тикер]
-Без тикера — только бумаги с registry_date = завтра; если их нет, данные не создаются.
+Без тикера — только бумаги с cum_date_est = завтра; прошедшие даты не выбираются.
 Пишет /tmp/div_gap_due.json и <out_dir>/ticker/<SECID>.json для static/div_chart.js.
 """
 import json
@@ -14,6 +14,11 @@ from . import service
 from .db import connect
 
 
+def due_tomorrow(data, today):
+    target = (today + timedelta(days=1)).isoformat()
+    return {item["secid"]: item for item in data["upcoming"] if item.get("cum_date_est") == target}
+
+
 def main():
     out = Path(sys.argv[1])
     manual = sys.argv[2].upper() if len(sys.argv) > 2 else None
@@ -21,7 +26,7 @@ def main():
         data = service.build_all(conn)
         today = date.fromisoformat(os.environ["DIV_GAP_TODAY"]) if os.environ.get("DIV_GAP_TODAY") else date.today()
         tomorrow = (today + timedelta(days=1)).isoformat()
-        upcoming = {item["secid"]: item for item in data["upcoming"] if item["registry_date"] == tomorrow}
+        upcoming = due_tomorrow(data, today)
         due = sorted(upcoming)
         if manual:
             due = [manual] if any(ticker["secid"] == manual for ticker in data["tickers"]) else []
