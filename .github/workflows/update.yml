@@ -8,6 +8,12 @@ on:
     # Утром вт–сб в 06:37 МСК (03:37 UTC): окончательные цены с учётом вечерней сессии
     # и индекс полной доходности MCFTR, который Мосбиржа публикует только после окончания торгов.
     - cron: "37 3 * * 2-6"
+  push:
+    branches: [master]
+    paths:
+      - "app/**"
+      - "tests/**"
+      - ".github/workflows/update.yml"
   workflow_dispatch:
     inputs:
       dividends:
