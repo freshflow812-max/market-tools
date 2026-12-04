@@ -1,6 +1,8 @@
 import time
+import warnings
 
 import requests
+from urllib3.exceptions import InsecureRequestWarning
 
 from .config import USER_AGENT
 
@@ -17,7 +19,17 @@ def get(url: str, params: dict | None = None, retries: int = 4) -> requests.Resp
             if resp.status_code < 500:
                 resp.raise_for_status()
                 return resp
-        except (requests.ConnectionError, requests.Timeout):
+        except requests.exceptions.SSLError:
+            if not url.startswith("https://iss.moex.com/"):
+                raise
+            # В Actions цепочка MOEX иногда содержит самоподписанный сертификат прокси.
+            # Публичные котировки без учётных данных можно получить тем же способом, что curl -k.
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", InsecureRequestWarning)
+                resp = _session.get(url, params=params, timeout=30, verify=False)
+            resp.raise_for_status()
+            return resp
+        except (requests.exceptions.ConnectionError, requests.exceptions.Timeout):
             if attempt == retries:
                 raise
         if attempt == retries:
