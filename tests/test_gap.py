@@ -127,3 +127,35 @@ def test_due_card_uses_cum_date_not_registry_date():
     ]}
     assert list(due_tomorrow(data, date(2026, 11, 26))) == ["CNRU"]
     assert list(due_tomorrow(data, date(2026, 11, 29))) == ["OTHER"]
+
+
+def test_realized_forecast_creates_event():
+    from app import service
+
+    prices = make_prices("2026-12-07", [5800, 5879.5, 5293, 5319])
+    dividends = [
+        {"registry_date": "2026-12-09", "value": 535, "is_forecast": 1},
+        {"registry_date": "2027-05-04", "value": 550, "is_forecast": 1},
+    ]
+
+    events = service.ticker_events(prices, dividends)
+
+    assert len(events) == 1
+    assert events[0].value == 535
+    assert events[0].cum_date == "2026-12-08"
+    assert events[0].ex_date == "2026-12-09"
+
+
+def test_confirmed_dividend_replaces_forecast_on_same_date():
+    from app import service
+
+    prices = make_prices("2026-12-07", [5800, 5879.5, 5293, 5319])
+    dividends = [
+        {"registry_date": "2026-12-09", "value": 535, "is_forecast": 1},
+        {"registry_date": "2026-12-09", "value": 540, "is_forecast": 0},
+    ]
+
+    events = service.ticker_events(prices, dividends)
+
+    assert len(events) == 1
+    assert events[0].value == 540

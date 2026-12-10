@@ -33,8 +33,9 @@ def load_dividends(conn, secid: str) -> list[dict]:
 
 def ticker_events(prices: list[dict], dividends: list[dict]) -> list[gap.GapEvent]:
     events = []
+    confirmed_dates = {d["registry_date"] for d in dividends if not d["is_forecast"]}
     for d in dividends:
-        if d["is_forecast"] or d["value"] <= 0:
+        if d["value"] <= 0 or (d["is_forecast"] and d["registry_date"] in confirmed_dates):
             continue
         ev = gap.compute_event(prices, d["registry_date"], d["value"])
         if ev:
