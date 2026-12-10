@@ -36,6 +36,7 @@ pip install -r requirements.txt
 # первичный сбор данных (~5–10 минут), дальше обновления инкрементальные
 python -m app.collector
 python -m app.collector --tickers SBER,LKOH      # только выбранные бумаги
+python -m app.collector --tickers T --refresh-history  # заново загрузить историю T после её корректировки в ISS
 python -m app.collector --skip-dividends         # только котировки
 
 # веб-приложение: http://127.0.0.1:8000

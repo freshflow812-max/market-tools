@@ -59,6 +59,10 @@ def update_dividends(conn, secid: str) -> int:
     return len(divs)
 
 
+def reset_price_history(conn, tickers: list[str]) -> None:
+    conn.executemany("DELETE FROM prices WHERE secid = ?", [(secid,) for secid in tickers])
+
+
 def price_start(conn, secid: str) -> str:
     last = conn.execute("SELECT MAX(date) FROM prices WHERE secid = ?", (secid,)).fetchone()[0]
     if last:
@@ -78,13 +82,18 @@ def save_prices(conn, secid: str, rows: list[dict]) -> None:
     )
 
 
-def run(tickers: list[str] | None = None, skip_dividends: bool = False) -> None:
+def run(tickers: list[str] | None = None, skip_dividends: bool = False, refresh_history: bool = False) -> None:
     with connect() as conn:
         universe = update_universe(conn)
         conn.commit()
         update_free_floats(conn)
         if tickers:
             universe = [t for t in universe if t in tickers]
+        if refresh_history:
+            if not tickers:
+                raise ValueError("Для --refresh-history нужно указать --tickers")
+            reset_price_history(conn, universe)
+            conn.commit()
 
         # Дивиденды — последовательно и с паузой, чтобы не нагружать dohod.ru.
         # С --skip-dividends всё равно загружаем их для новых бумаг: от первой выплаты
@@ -137,10 +146,11 @@ def main():
     parser = argparse.ArgumentParser(description="Сбор дивидендов и котировок")
     parser.add_argument("--tickers", help="Список тикеров через запятую (по умолчанию все)")
     parser.add_argument("--skip-dividends", action="store_true", help="Обновить только котировки")
+    parser.add_argument("--refresh-history", action="store_true", help="Заново загрузить историю выбранных бумаг")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     tickers = [t.strip().upper() for t in args.tickers.split(",")] if args.tickers else None
-    run(tickers, args.skip_dividends)
+    run(tickers, args.skip_dividends, args.refresh_history)
 
 
 if __name__ == "__main__":

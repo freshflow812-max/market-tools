@@ -20,6 +20,10 @@ on:
         description: "Обновить и дивиденды с dohod.ru (дольше; без галочки — только котировки и сайт)"
         type: boolean
         default: false
+      refresh_ticker:
+        description: "Тикер для полного обновления истории цен (например, T после сплита)"
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -58,11 +62,20 @@ jobs:
         timeout-minutes: 20
         env:
           SKIP_DIVIDENDS: ${{ (github.event_name == 'workflow_dispatch' && !inputs.dividends) || github.event.schedule == '37 3 * * 2-6' }}
+          REFRESH_TICKER: ${{ inputs.refresh_ticker }}
         run: |
+          REFRESH_ARGS=()
+          if [ -n "$REFRESH_TICKER" ]; then
+            if [[ ! "$REFRESH_TICKER" =~ ^[A-Za-z0-9]+(,[A-Za-z0-9]+)*$ ]]; then
+              echo "Некорректный список тикеров: $REFRESH_TICKER"
+              exit 1
+            fi
+            REFRESH_ARGS=(--tickers "$REFRESH_TICKER" --refresh-history)
+          fi
           if [ "$SKIP_DIVIDENDS" = "true" ]; then
-            python -m app.collector --skip-dividends
+            python -m app.collector "${REFRESH_ARGS[@]}" --skip-dividends
           else
-            python -m app.collector
+            python -m app.collector "${REFRESH_ARGS[@]}"
           fi
 
       - uses: actions/cache/save@v4
