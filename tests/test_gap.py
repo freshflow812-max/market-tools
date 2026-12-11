@@ -66,6 +66,12 @@ def test_future_registry_returns_none():
     assert gap.compute_event(prices, "2025-08-01", 10) is None
 
 
+def test_future_registry_does_not_use_last_available_day_as_ex():
+    prices = make_prices("2025-07-14", [100, 100, 100, 100, 100, 100])
+    assert prices[-1]["date"] < "2025-08-01"
+    assert gap.compute_event(prices, "2025-08-01", 10) is None
+
+
 def test_summarize_windows_ignore_fresh_events():
     prices_a = make_prices("2024-01-01", [100] + [90] * 5 + [100] * 3)  # закрылся
     prices_b = make_prices("2024-01-01", [100] + [90] * 5)              # открыт, прошло мало дней

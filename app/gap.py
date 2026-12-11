@@ -56,6 +56,8 @@ def cum_index(dates: list[str], registry_date: str) -> int | None:
 def compute_event(prices: list[dict], registry_date: str, value: float) -> GapEvent | None:
     """prices — свечи по возрастанию даты (уже скорректированные на сплиты)."""
     dates = [p["date"] for p in prices]
+    if not dates or dates[-1] < registry_date:
+        return None  # реестр ещё впереди: последняя свеча не доказывает наступление гэпа
     ci = cum_index(dates, registry_date)
     if ci is None or ci + 1 >= len(prices):
         return None  # нет истории до отсечки или ex-день ещё не наступил
