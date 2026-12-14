@@ -31,6 +31,14 @@ def test_cum_day_t1_registry_on_weekend():
     assert ev.cum_date == "2025-07-17"
 
 
+def test_weekend_registry_is_available_after_ex_day_before_registry():
+    prices = make_prices("2026-12-07", [5100, 5105, 5105, 5090, 5143])
+    ev = gap.compute_event(prices, "2026-12-13", 309)
+    assert ev.cum_date == "2026-12-10"
+    assert ev.ex_date == "2026-12-11"
+    assert gap.compute_event(prices, "2026-12-14", 4.8) is None
+
+
 def test_cum_day_t2_before_switch():
     # До 31.07.2023 действовал T+2: реестр вт 13.06.2023 -> cum-день пт 09.06.
     prices = make_prices("2023-06-05", [100, 100, 100, 100, 100, 90, 90])
