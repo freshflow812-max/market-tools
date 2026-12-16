@@ -277,8 +277,8 @@
     {
       "factorIds": ["minfin-floaters", "ofz-auctions-cancelled"],
       "variableId": "ofz-yields",
-      "effect": "Рост давления на ОФЗ; отмена аукционов не подтвердила ожидаемую поддержку",
-      "impacts": {"lqdt": 0, "ofz": -2, "corporate": -1, "currency": 0, "stocks": -1}
+      "effect": "Рыночный результат ОФЗ и процентный канал для других активов; отмена аукционов не подтвердила ожидаемую поддержку",
+      "impacts": {"lqdt": 0, "ofz": 0, "corporate": -1, "currency": 0, "stocks": -1}
     }
   ]
 }

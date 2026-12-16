@@ -67,10 +67,10 @@
       "source": "Минфин · данные v19",
       "url": "https://minfin.gov.ru/",
       "status": "Не подтверждено рынком",
-      "direction": "positive",
+      "direction": "neutral",
       "horizon": "До января",
       "variableId": "ofz-yields",
-      "description": "Ожидалось снижение давления на ОФЗ, но рынок идёт в другую сторону: доходности выросли. Эффект фактора не подтверждён."
+      "description": "Ожидалось снижение давления на ОФЗ, но доходности выросли. Ожидание не превращается в активный позитивный сигнал; фактор показан серым."
     }
   ],
   "variables": [
@@ -128,7 +128,7 @@
     {
       "id": "ofz-yields",
       "name": "Доходности ОФЗ-ПД",
-      "label": "ПРОЦЕНТНЫЙ КАНАЛ",
+      "label": "РЕЗУЛЬТАТ ОФЗ · СТАВКА ДЛЯ ДРУГИХ АКТИВОВ",
       "displayValue": "+18 б. п.",
       "displayPrevious": "за 4–10.12",
       "change": "выше порога",
@@ -138,9 +138,9 @@
       "direction": "negative",
       "source": "MOEX ISS, снимок HANDOFF",
       "url": "https://iss.moex.com/iss/reference/",
-      "effect": "Рост давления на ОФЗ",
+      "effect": "Результат ОФЗ, а не новый сигнал для них",
       "description": "Доходности ОФЗ с фиксированным доходом выросли на 18 б. п. за 4–10 декабря при допущении порога ±10 б. п.",
-      "mechanism": "Рост доходности означает снижение цены уже выпущенных облигаций; чем длиннее дюрация, тем сильнее эффект."
+      "mechanism": "Для самих ОФЗ это уже снижение цены, поэтому дополнительные очки не начисляются. Для корпоративных облигаций и акций рост доходности остаётся внешним процентным каналом."
     }
   ],
   "assets": [
@@ -217,7 +217,7 @@
     { "variableId": "usd-rub", "assetId": "currency", "score": 0, "rationale": "Порог не превышен" },
     { "variableId": "usd-rub", "assetId": "stocks", "score": 0, "rationale": "Порог не превышен" },
     { "variableId": "ofz-yields", "assetId": "lqdt", "score": 0, "rationale": "Нет самостоятельного сигнала" },
-    { "variableId": "ofz-yields", "assetId": "ofz", "score": -2, "rationale": "Прямая переоценка цены облигаций" },
+    { "variableId": "ofz-yields", "assetId": "ofz", "score": 0, "rationale": "Это уже результат самих ОФЗ, а не дополнительный сигнал" },
     { "variableId": "ofz-yields", "assetId": "corporate", "score": -1, "rationale": "Рост доходности рублёвого кредита" },
     { "variableId": "ofz-yields", "assetId": "currency", "score": 0, "rationale": "Смешанный валютно-процентный эффект" },
     { "variableId": "ofz-yields", "assetId": "stocks", "score": -1, "rationale": "Рост альтернативной доходности" }

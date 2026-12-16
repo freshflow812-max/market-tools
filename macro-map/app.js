@@ -115,7 +115,7 @@
       return {
         factors: [factor.id],
         variables: [factor.variableId],
-        assets: state.data.edges.filter((edge) => edge.variableId === factor.variableId && edge.score !== 0).map((edge) => edge.assetId),
+        assets: factor.direction === "neutral" ? [] : state.data.edges.filter((edge) => edge.variableId === factor.variableId && edge.score !== 0).map((edge) => edge.assetId),
       };
     }
     if (selection.type === "variable") {
