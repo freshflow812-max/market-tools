@@ -195,8 +195,10 @@
       "importance": "high",
       "selected": true,
       "mapRole": "pending_factor",
-      "variableId": "ofz-yields",
-      "selectionReason": "Позитивный фактор для ОФЗ, но переменная пока движется в противоположную сторону: фактор ещё не сработал, его знак сохраняется",
+      "variableId": null,
+      "expectedVariable": "Будущее предложение ОФЗ",
+      "expectedEffect": "Снижение давления на ОФЗ",
+      "selectionReason": "Позитивный фактор за счёт меньшего будущего предложения; текущий рост доходностей относится к другим причинам, поэтому связь с этой переменной не показывается",
       "source": {"name": "Интерфакс / Минфин", "url": "https://www.interfax.ru/business/1134463"},
       "verification": "verified",
       "factorState": "pending",
@@ -263,7 +265,8 @@
       "variableId": "ofz-yields",
       "selectionReason": "Смещение консенсуса к более высокой ставке меняет ожидаемую траекторию ДКП и давит на цены ОФЗ",
       "expectedEffect": "Более высокие ожидания ставки и давление на цены ОФЗ",
-      "source": {"name": "Интерфакс / опрос ЦБ", "ifxId": "cd5d9cb3-8298-4c97-9f34-9b5db5caaf0e"},
+      "context": "Фон: инфляционные ожидания населения в ноябре 13,5% против 13,2% в октябре, опубликованы 26.11; это не новая новость недели 9–15.12. Ожидания бизнеса 20,2 пункта опубликованы 16.12 и относятся к следующему периоду",
+      "source": {"name": "Банк России / опрос аналитиков", "url": "https://www.cbr.ru/statistics/ddkp/mo_br/", "ifxId": "cd5d9cb3-8298-4c97-9f34-9b5db5caaf0e"},
       "verification": "verified",
       "factorState": "active",
       "addsScore": false
@@ -315,9 +318,10 @@
       "impacts": {"lqdt": 0, "ofz": 0, "corporate": 0, "currency": 0, "stocks": 0}
     },
     {
-      "factorIds": ["minfin-floaters", "cbr-survey-rates", "ofz-auctions-cancelled"],
+      "factorIds": ["minfin-floaters", "cbr-survey-rates"],
+      "pendingFactorIds": ["ofz-auctions-cancelled"],
       "variableId": "ofz-yields",
-      "effect": "Смещение консенсуса ставки и размещения повышают процентное давление; позитивный фактор отмены аукционов ещё не сработал",
+      "effect": "Смещение консенсуса ставки и размещения повышают процентное давление; пауза размещений остаётся отдельным позитивным ожиданием без связи с текущим ростом доходностей",
       "impacts": {"lqdt": 0, "ofz": 0, "corporate": -1, "currency": 0, "stocks": -1}
     }
   ]

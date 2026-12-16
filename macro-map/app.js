@@ -16,6 +16,7 @@
   const direction = (score) => score > 0 ? "positive" : score < 0 ? "negative" : "neutral";
   const sign = (value) => value > 0 ? `+${value}` : String(value).replace("-", "−");
   const arrow = (value) => value > 0 ? "↗" : value < 0 ? "↘" : "→";
+  const factorKind = (factor) => factor.kind === "threshold" ? "ПЕРЕХОД ПОРОГА" : factor.kind === "expectation" ? "ОЖИДАНИЕ" : "СОБЫТИЕ";
   const storageKey = "pulse-macro-map-decision-v1";
 
   function readDecision() {
@@ -42,7 +43,7 @@
     $("#factors").innerHTML = state.data.factors.length ? state.data.factors.map((factor) => `
       <button ${cardAttributes("factor", factor.id)} data-variable-id="${factor.variableId}" data-direction="${factor.direction}">
         <span class="card-topline">
-          <span class="card-label">${factor.kind === "threshold" ? "ПЕРЕХОД ПОРОГА" : "СОБЫТИЕ"}${factor.status ? ` · ${escapeHtml(factor.status)}` : ""}</span>
+          <span class="card-label">${factorKind(factor)}${factor.status ? ` · ${escapeHtml(factor.status)}` : ""}</span>
           <span class="card-date">${escapeHtml(factor.date)}</span>
         </span>
         <span class="card-title">${escapeHtml(factor.title)}</span>
@@ -114,8 +115,8 @@
       const factor = byId(state.data.factors, selection.id);
       return {
         factors: [factor.id],
-        variables: [factor.variableId],
-        assets: factor.effective === false || factor.direction === "neutral" ? [] : state.data.edges.filter((edge) => edge.variableId === factor.variableId && edge.score !== 0).map((edge) => edge.assetId),
+        variables: factor.variableId ? [factor.variableId] : [],
+        assets: factor.effective === false || factor.direction === "neutral" || !factor.variableId ? [] : state.data.edges.filter((edge) => edge.variableId === factor.variableId && edge.score !== 0).map((edge) => edge.assetId),
       };
     }
     if (selection.type === "variable") {
@@ -147,11 +148,13 @@
       };
     } else if (selection.type === "factor") {
       const factor = byId(state.data.factors, selection.id);
+      const variable = factor.variableId ? byId(state.data.variables, factor.variableId) : null;
+      const variableText = variable ? `Связанная переменная: ${variable.name}.` : `Ожидаемая переменная: ${factor.expectedVariable || "ещё не определена"}. Стрелка к текущим рыночным переменным не строится.`;
       detail = {
-        kicker: `${factor.kind === "threshold" ? "ПЕРЕХОД ПОРОГА" : "СОБЫТИЕ"} · ${factor.date}`,
+        kicker: `${factorKind(factor)} · ${factor.date}`,
         title: factor.title,
         description: factor.description,
-        mechanism: `${factor.horizon}. Связанная переменная: ${byId(state.data.variables, factor.variableId).name}. Очки фактора к эффекту переменной не добавляются.`,
+        mechanism: `${factor.horizon}. ${variableText} Очки фактора к эффекту переменной не добавляются.`,
         source: factor.source,
         url: factor.url,
       };
