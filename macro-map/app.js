@@ -1,0 +1,393 @@
+(() => {
+  "use strict";
+
+  const state = {
+    data: null,
+    selection: null,
+    weights: {},
+  };
+
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => [...document.querySelectorAll(selector)];
+  const byId = (items, id) => items.find((item) => item.id === id);
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;",
+  })[char]);
+  const direction = (score) => score > 0 ? "positive" : score < 0 ? "negative" : "neutral";
+  const sign = (value) => value > 0 ? `+${value}` : String(value).replace("-", "−");
+  const arrow = (value) => value > 0 ? "↗" : value < 0 ? "↘" : "→";
+  const storageKey = "pulse-macro-map-decision-v1";
+
+  function readDecision() {
+    try {
+      const decision = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (!decision || typeof decision.weights !== "object") return null;
+      if (!state.data.assets.every((asset) => Number.isInteger(decision.weights[asset.id]))) return null;
+      if (Object.values(decision.weights).reduce((sum, value) => sum + value, 0) !== 100) return null;
+      return decision;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function modelWeights() {
+    return Object.fromEntries(state.data.assets.map((asset) => [asset.id, asset.modelWeight]));
+  }
+
+  function cardAttributes(type, id) {
+    return `type="button" class="map-card ${type}-card" data-type="${type}" data-id="${id}" id="card-${type}-${id}"`;
+  }
+
+  function renderDrivers() {
+    $("#drivers").innerHTML = state.data.drivers.length ? state.data.drivers.map((driver) => `
+      <button ${cardAttributes("driver", driver.id)} data-variable-id="${driver.variableId}">
+        <span class="card-topline">
+          <span class="card-label">${escapeHtml(driver.status)}</span>
+          <span class="card-date">${escapeHtml(driver.date)}</span>
+        </span>
+        <span class="card-title">${escapeHtml(driver.title)}</span>
+        <span class="card-description">${escapeHtml(driver.description)}</span>
+        <span class="card-footer">
+          <span class="source-tag">${escapeHtml(driver.source)}</span>
+          <span class="direction-icon ${driver.direction}">${arrow(driver.direction === "negative" ? -1 : 1)}</span>
+        </span>
+      </button>
+    `).join("") : `<div class="empty-state">На этой неделе подтверждённых драйверов нет. Переменные продолжают работать самостоятельно.</div>`;
+  }
+
+  function renderVariables() {
+    $("#variables").innerHTML = state.data.variables.map((variable) => `
+      <button ${cardAttributes("variable", variable.id)}>
+        <span class="card-topline">
+          <span class="card-label">${escapeHtml(variable.label)}</span>
+          <span class="change-pill ${variable.direction}">${escapeHtml(variable.change)}</span>
+        </span>
+        <span class="card-title">${escapeHtml(variable.name)}</span>
+        <span class="variable-value"><strong>${escapeHtml(variable.displayValue)}</strong><span>пред. ${escapeHtml(variable.displayPrevious)}</span></span>
+        <span class="threshold">
+          <span>Порог ${escapeHtml(variable.threshold)}</span>
+          <span class="threshold-track"><i class="${variable.direction}" style="width:${Math.min(variable.strength, 100)}%"></i></span>
+        </span>
+        <span class="effect-line">${escapeHtml(variable.effect)}</span>
+      </button>
+    `).join("");
+  }
+
+  function assetImpact(assetId) {
+    const score = state.data.edges
+      .filter((edge) => edge.assetId === assetId && byId(state.data.variables, edge.variableId).status === "active")
+      .reduce((sum, edge) => sum + edge.score, 0);
+    if (score > 0) return { score, text: `Поддержка +${score}` };
+    if (score < 0) return { score, text: `Давление ${sign(score)}` };
+    return { score, text: "Нейтральный фон" };
+  }
+
+  function renderAssets() {
+    $("#assets").innerHTML = state.data.assets.map((asset) => {
+      const weight = state.weights[asset.id];
+      const delta = weight - asset.baseWeight;
+      const impact = assetImpact(asset.id);
+      return `
+        <button ${cardAttributes("asset", asset.id)} style="--asset-color:${asset.color}">
+          <span class="asset-main">
+            <span class="asset-symbol">${escapeHtml(asset.symbol)}</span>
+            <span class="asset-name">
+              <span class="card-title">${escapeHtml(asset.name)}</span>
+              <span class="card-label">${escapeHtml(asset.label)}</span>
+            </span>
+            <span class="asset-weight">
+              <strong>${weight}%</strong>
+              <span class="${direction(delta)}">${delta ? `${sign(delta)} п. п.` : "без изменений"}</span>
+            </span>
+          </span>
+          <span class="weight-track"><i style="width:${weight}%"></i></span>
+          <span class="asset-impact">${escapeHtml(impact.text)} · модель ${asset.modelWeight}%</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function relatedForSelection() {
+    const selection = state.selection;
+    if (!selection) return { drivers: [], variables: [], assets: [] };
+    if (selection.type === "driver") {
+      const driver = byId(state.data.drivers, selection.id);
+      return {
+        drivers: [driver.id],
+        variables: [driver.variableId],
+        assets: state.data.edges.filter((edge) => edge.variableId === driver.variableId).map((edge) => edge.assetId),
+      };
+    }
+    if (selection.type === "variable") {
+      return {
+        drivers: state.data.drivers.filter((driver) => driver.variableId === selection.id).map((driver) => driver.id),
+        variables: [selection.id],
+        assets: state.data.edges.filter((edge) => edge.variableId === selection.id).map((edge) => edge.assetId),
+      };
+    }
+    const variables = state.data.edges.filter((edge) => edge.assetId === selection.id && edge.score !== 0).map((edge) => edge.variableId);
+    return {
+      drivers: state.data.drivers.filter((driver) => variables.includes(driver.variableId)).map((driver) => driver.id),
+      variables,
+      assets: [selection.id],
+    };
+  }
+
+  function updateDetail() {
+    const selection = state.selection;
+    let detail;
+    if (!selection) {
+      detail = {
+        kicker: "КАК ЧИТАТЬ КАРТУ",
+        title: "Выберите любой блок",
+        description: "Карта подсветит всю цепочку: от датированного события и измеряемой переменной до класса актива.",
+        mechanism: "Зелёные связи обозначают поддержку, красные — давление. Пунктир означает отсутствие самостоятельного сигнала.",
+        source: "Методика",
+        url: "HANDOFF.md",
+      };
+    } else if (selection.type === "driver") {
+      const driver = byId(state.data.drivers, selection.id);
+      detail = {
+        kicker: `ДРАЙВЕР · ${driver.date}`,
+        title: driver.title,
+        description: driver.description,
+        mechanism: `${driver.horizon}. Связанная переменная: ${byId(state.data.variables, driver.variableId).name}.`,
+        source: driver.source,
+        url: driver.url,
+      };
+    } else if (selection.type === "variable") {
+      const variable = byId(state.data.variables, selection.id);
+      detail = {
+        kicker: `${variable.label} · ПОРОГ ${variable.threshold}`,
+        title: variable.effect,
+        description: variable.description,
+        mechanism: variable.mechanism,
+        source: variable.source,
+        url: variable.url,
+      };
+    } else {
+      const asset = byId(state.data.assets, selection.id);
+      const impacts = state.data.edges.filter((edge) => edge.assetId === asset.id && edge.score !== 0).map((edge) => {
+        const variable = byId(state.data.variables, edge.variableId);
+        return `${variable.name}: ${edge.rationale} (${sign(edge.score)})`;
+      }).join("; ");
+      detail = {
+        kicker: `${asset.label} · ВЕС ${state.weights[asset.id]}%`,
+        title: asset.name,
+        description: asset.description,
+        mechanism: impacts || "Активных связей на этом срезе нет.",
+        source: "Методика карты",
+        url: "HANDOFF.md",
+      };
+    }
+    $("#detail-kicker").textContent = detail.kicker;
+    $("#detail-title").textContent = detail.title;
+    $("#detail-description").textContent = detail.description;
+    $("#detail-mechanism").textContent = detail.mechanism;
+    $("#detail-source").innerHTML = `${escapeHtml(detail.source)} <span>↗</span>`;
+    $("#detail-source").href = detail.url;
+  }
+
+  function updateConnectionClasses() {
+    const selection = state.selection;
+    const related = relatedForSelection();
+    $$(".connection-path").forEach((path) => {
+      path.classList.remove("is-active", "is-dimmed");
+      if (!selection) return;
+      let active = false;
+      if (path.classList.contains("driver-path")) {
+        const variableId = path.dataset.variable;
+        active = related.drivers.includes(path.dataset.driver) && related.variables.includes(variableId);
+      } else {
+        active = related.variables.includes(path.dataset.variable) && related.assets.includes(path.dataset.asset);
+      }
+      path.classList.add(active ? "is-active" : "is-dimmed");
+    });
+  }
+
+  function updateSelection() {
+    const related = relatedForSelection();
+    $$(".map-card").forEach((card) => {
+      const { type, id } = card.dataset;
+      const selected = state.selection && state.selection.type === type && state.selection.id === id;
+      const relatedCard = related[`${type}s`]?.includes(id);
+      card.classList.toggle("is-selected", Boolean(selected));
+      card.classList.toggle("is-related", Boolean(!selected && relatedCard));
+      card.classList.toggle("is-dimmed", Boolean(state.selection && !selected && !relatedCard));
+      card.setAttribute("aria-pressed", String(Boolean(selected)));
+    });
+    updateConnectionClasses();
+    updateDetail();
+  }
+
+  function pathElement(className, dataset, d) {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("class", className);
+    path.setAttribute("d", d);
+    Object.entries(dataset).forEach(([key, value]) => { path.dataset[key] = value; });
+    return path;
+  }
+
+  function curve(source, target, mapRect) {
+    const x1 = source.right - mapRect.left;
+    const y1 = source.top + source.height / 2 - mapRect.top;
+    const x2 = target.left - mapRect.left;
+    const y2 = target.top + target.height / 2 - mapRect.top;
+    const bend = Math.max(25, Math.abs(x2 - x1) * .52);
+    return `M ${x1} ${y1} C ${x1 + bend} ${y1}, ${x2 - bend} ${y2}, ${x2} ${y2}`;
+  }
+
+  function drawConnections() {
+    const svg = $("#connections");
+    if (!state.data || window.matchMedia("(max-width: 900px)").matches) {
+      svg.replaceChildren();
+      return;
+    }
+    const mapRect = $("#impact-map").getBoundingClientRect();
+    svg.setAttribute("viewBox", `0 0 ${mapRect.width} ${mapRect.height}`);
+    const fragment = document.createDocumentFragment();
+    state.data.drivers.forEach((driver) => {
+      const source = $(`#card-driver-${driver.id}`)?.getBoundingClientRect();
+      const target = $(`#card-variable-${driver.variableId}`)?.getBoundingClientRect();
+      if (source && target) fragment.append(pathElement("connection-path driver-path", {
+        driver: driver.id, variable: driver.variableId,
+      }, curve(source, target, mapRect)));
+    });
+    state.data.edges.forEach((edge) => {
+      const source = $(`#card-variable-${edge.variableId}`)?.getBoundingClientRect();
+      const target = $(`#card-asset-${edge.assetId}`)?.getBoundingClientRect();
+      if (source && target) fragment.append(pathElement(`connection-path ${direction(edge.score)}`, {
+        variable: edge.variableId, asset: edge.assetId,
+      }, curve(source, target, mapRect)));
+    });
+    svg.replaceChildren(fragment);
+    updateConnectionClasses();
+  }
+
+  function selectCard(type, id) {
+    state.selection = { type, id };
+    updateSelection();
+  }
+
+  function bindMap() {
+    $("#impact-map").addEventListener("click", (event) => {
+      const card = event.target.closest(".map-card");
+      if (card) selectCard(card.dataset.type, card.dataset.id);
+    });
+    $("#reset-selection").addEventListener("click", () => {
+      state.selection = null;
+      updateSelection();
+    });
+  }
+
+  function totalWeights() {
+    return Object.values(state.weights).reduce((sum, value) => sum + value, 0);
+  }
+
+  function updateWeightTotal() {
+    const total = totalWeights();
+    $("#weight-total").textContent = `${total}%`;
+    $("#total-ring").style.setProperty("--total-angle", `${Math.min(total, 100) * 3.6}deg`);
+    $("#total-ring").classList.toggle("is-invalid", total !== 100);
+    const status = $("#decision-status");
+    status.className = `decision-status ${total === 100 ? "" : "error"}`;
+    status.textContent = total === 100 ? "Баланс соблюдён. Можно фиксировать решение." : `До баланса: ${sign(100 - total)} п. п.`;
+  }
+
+  function renderWeightList() {
+    $("#weight-list").innerHTML = state.data.assets.map((asset) => `
+      <div class="weight-row" style="--asset-color:${asset.color}">
+        <div class="weight-asset"><span class="asset-symbol">${escapeHtml(asset.symbol)}</span><span>${escapeHtml(asset.name)}</span></div>
+        <input type="range" min="0" max="100" step="1" value="${state.weights[asset.id]}" data-weight-range="${asset.id}" aria-label="Вес ${escapeHtml(asset.name)}">
+        <div class="weight-control">
+          <button type="button" data-weight-id="${asset.id}" data-delta="-1" aria-label="Уменьшить вес ${escapeHtml(asset.name)}">−</button>
+          <output data-weight-output="${asset.id}">${state.weights[asset.id]}%</output>
+          <button type="button" data-weight-id="${asset.id}" data-delta="1" aria-label="Увеличить вес ${escapeHtml(asset.name)}">+</button>
+        </div>
+      </div>
+    `).join("");
+    updateWeightTotal();
+  }
+
+  function openPortfolio() {
+    renderWeightList();
+    const dialog = $("#portfolio-dialog");
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+  }
+
+  function bindPortfolio() {
+    ["#open-portfolio", "#open-portfolio-secondary"].forEach((selector) => $(selector).addEventListener("click", openPortfolio));
+    $("#close-portfolio").addEventListener("click", () => $("#portfolio-dialog").close());
+    $("#portfolio-dialog").addEventListener("click", (event) => {
+      if (event.target !== event.currentTarget) return;
+      const rect = event.currentTarget.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.currentTarget.close();
+    });
+    $("#weight-list").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-weight-id]");
+      if (!button) return;
+      const id = button.dataset.weightId;
+      state.weights[id] = Math.max(0, Math.min(100, state.weights[id] + Number(button.dataset.delta)));
+      renderWeightList();
+    });
+    $("#weight-list").addEventListener("input", (event) => {
+      const input = event.target.closest("input[data-weight-range]");
+      if (!input) return;
+      const id = input.dataset.weightRange;
+      state.weights[id] = Number(input.value);
+      $(`[data-weight-output="${id}"]`).textContent = `${input.value}%`;
+      updateWeightTotal();
+    });
+    $("#reset-weights").addEventListener("click", () => {
+      state.weights = modelWeights();
+      renderWeightList();
+    });
+    $("#save-decision").addEventListener("click", () => {
+      if (totalWeights() !== 100) {
+        $("#decision-status").className = "decision-status error";
+        $("#decision-status").textContent = "Сумма весов должна быть ровно 100%.";
+        return;
+      }
+      const decision = { date: state.data.meta.date, savedAt: new Date().toISOString(), weights: { ...state.weights } };
+      let saved = true;
+      try { localStorage.setItem(storageKey, JSON.stringify(decision)); }
+      catch (_) { saved = false; }
+      renderAssets();
+      drawConnections();
+      updateSelection();
+      $("#portfolio-dialog").close();
+      const status = $("#decision-status");
+      status.className = "decision-status success";
+      status.textContent = saved ? "Решение сохранено на этом устройстве." : "Решение применено в этой сессии.";
+    });
+  }
+
+  async function init() {
+    try {
+      const response = await fetch("data.json", { cache: "no-store" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      state.data = await response.json();
+      const saved = readDecision();
+      state.weights = saved ? saved.weights : modelWeights();
+      $("#signal-count").textContent = state.data.variables.filter((item) => item.status === "active").length;
+      $("#neutral-count").textContent = state.data.variables.filter((item) => item.status === "neutral").length;
+      renderDrivers();
+      renderVariables();
+      renderAssets();
+      bindMap();
+      bindPortfolio();
+      state.selection = { type: "variable", id: "inflation" };
+      updateSelection();
+      requestAnimationFrame(() => requestAnimationFrame(drawConnections));
+      if (typeof ResizeObserver === "function") new ResizeObserver(drawConnections).observe($("#impact-map"));
+      else window.addEventListener("resize", drawConnections);
+      window.addEventListener("resize", drawConnections);
+    } catch (error) {
+      $("#impact-map").innerHTML = `<div class="empty-state">Не удалось загрузить данные карты: ${escapeHtml(error.message)}. Откройте страницу через HTTP-сервер.</div>`;
+      $("#detail-panel").hidden = true;
+    }
+  }
+
+  init();
+})();
