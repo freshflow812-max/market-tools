@@ -39,6 +39,16 @@
     return `type="button" class="map-card ${type}-card" data-type="${type}" data-id="${id}" id="card-${type}-${id}"`;
   }
 
+  function renderMeta() {
+    const [year, month, day] = state.data.meta.date.split("-").map(Number);
+    const months = ("января февраля марта апреля мая июня июля августа сентября октября ноября декабря").split(" ");
+    const issueDate = $("#issue-date");
+    issueDate.dateTime = state.data.meta.date;
+    issueDate.textContent = `${day} ${months[month - 1]} ${year}`;
+    const prefix = state.data.meta.mode === "generated_review" ? "Автоматический черновик" : "Демонстрационный снимок";
+    $("#footer-note").textContent = `${prefix} на ${state.data.meta.date.split("-").reverse().join(".")}. Не является инвестиционной рекомендацией.`;
+  }
+
   function renderDrivers() {
     $("#factors").innerHTML = state.data.factors.length ? state.data.factors.map((factor) => `
       <button ${cardAttributes("factor", factor.id)} data-variable-id="${factor.variableId}" data-direction="${factor.direction}">
@@ -427,6 +437,7 @@
       state.weights = saved ? saved.weights : modelWeights();
       $("#signal-count").textContent = state.data.variables.filter((item) => item.status === "active").length;
       $("#neutral-count").textContent = state.data.variables.filter((item) => item.status === "neutral").length;
+      renderMeta();
       renderDrivers();
       renderVariables();
       renderAssets();
