@@ -39,20 +39,20 @@
   }
 
   function renderDrivers() {
-    $("#drivers").innerHTML = state.data.drivers.length ? state.data.drivers.map((driver) => `
-      <button ${cardAttributes("driver", driver.id)} data-variable-id="${driver.variableId}">
+    $("#factors").innerHTML = state.data.factors.length ? state.data.factors.map((factor) => `
+      <button ${cardAttributes("factor", factor.id)} data-variable-id="${factor.variableId}">
         <span class="card-topline">
-          <span class="card-label">${escapeHtml(driver.status)}</span>
-          <span class="card-date">${escapeHtml(driver.date)}</span>
+          <span class="card-label">${factor.kind === "threshold" ? "ПЕРЕХОД ПОРОГА" : "СОБЫТИЕ"} · ${escapeHtml(factor.status)}</span>
+          <span class="card-date">${escapeHtml(factor.date)}</span>
         </span>
-        <span class="card-title">${escapeHtml(driver.title)}</span>
-        <span class="card-description">${escapeHtml(driver.description)}</span>
+        <span class="card-title">${escapeHtml(factor.title)}</span>
+        <span class="card-description">${escapeHtml(factor.description)}</span>
         <span class="card-footer">
-          <span class="source-tag">${escapeHtml(driver.source)}</span>
-          <span class="direction-icon ${driver.direction}">${arrow(driver.direction === "negative" ? -1 : 1)}</span>
+          <span class="source-tag">${escapeHtml(factor.source)}</span>
+          <span class="direction-icon ${factor.direction}">${arrow(factor.direction === "negative" ? -1 : 1)}</span>
         </span>
       </button>
-    `).join("") : `<div class="empty-state">На этой неделе подтверждённых драйверов нет. Переменные продолжают работать самостоятельно.</div>`;
+    `).join("") : `<div class="empty-state">На этой неделе подтверждённых факторов нет. Переменные продолжают работать самостоятельно.</div>`;
   }
 
   function renderVariables() {
@@ -109,25 +109,25 @@
 
   function relatedForSelection() {
     const selection = state.selection;
-    if (!selection) return { drivers: [], variables: [], assets: [] };
-    if (selection.type === "driver") {
-      const driver = byId(state.data.drivers, selection.id);
+    if (!selection) return { factors: [], variables: [], assets: [] };
+    if (selection.type === "factor") {
+      const factor = byId(state.data.factors, selection.id);
       return {
-        drivers: [driver.id],
-        variables: [driver.variableId],
-        assets: state.data.edges.filter((edge) => edge.variableId === driver.variableId).map((edge) => edge.assetId),
+        factors: [factor.id],
+        variables: [factor.variableId],
+        assets: state.data.edges.filter((edge) => edge.variableId === factor.variableId).map((edge) => edge.assetId),
       };
     }
     if (selection.type === "variable") {
       return {
-        drivers: state.data.drivers.filter((driver) => driver.variableId === selection.id).map((driver) => driver.id),
+        factors: state.data.factors.filter((factor) => factor.variableId === selection.id).map((factor) => factor.id),
         variables: [selection.id],
         assets: state.data.edges.filter((edge) => edge.variableId === selection.id).map((edge) => edge.assetId),
       };
     }
     const variables = state.data.edges.filter((edge) => edge.assetId === selection.id && edge.score !== 0).map((edge) => edge.variableId);
     return {
-      drivers: state.data.drivers.filter((driver) => variables.includes(driver.variableId)).map((driver) => driver.id),
+      factors: state.data.factors.filter((factor) => variables.includes(factor.variableId)).map((factor) => factor.id),
       variables,
       assets: [selection.id],
     };
@@ -140,20 +140,20 @@
       detail = {
         kicker: "КАК ЧИТАТЬ КАРТУ",
         title: "Выберите любой блок",
-        description: "Карта подсветит всю цепочку: от датированного события и измеряемой переменной до класса актива.",
+        description: "Карта подсветит всю цепочку: от фактора и измеряемой переменной до класса актива.",
         mechanism: "Зелёные связи обозначают поддержку, красные — давление. Пунктир означает отсутствие самостоятельного сигнала.",
         source: "Методика",
         url: "HANDOFF.md",
       };
-    } else if (selection.type === "driver") {
-      const driver = byId(state.data.drivers, selection.id);
+    } else if (selection.type === "factor") {
+      const factor = byId(state.data.factors, selection.id);
       detail = {
-        kicker: `ДРАЙВЕР · ${driver.date}`,
-        title: driver.title,
-        description: driver.description,
-        mechanism: `${driver.horizon}. Связанная переменная: ${byId(state.data.variables, driver.variableId).name}.`,
-        source: driver.source,
-        url: driver.url,
+        kicker: `${factor.kind === "threshold" ? "ПЕРЕХОД ПОРОГА" : "СОБЫТИЕ"} · ${factor.date}`,
+        title: factor.title,
+        description: factor.description,
+        mechanism: `${factor.horizon}. Связанная переменная: ${byId(state.data.variables, factor.variableId).name}. Очки фактора к эффекту переменной не добавляются.`,
+        source: factor.source,
+        url: factor.url,
       };
     } else if (selection.type === "variable") {
       const variable = byId(state.data.variables, selection.id);
@@ -195,9 +195,9 @@
       path.classList.remove("is-active", "is-dimmed");
       if (!selection) return;
       let active = false;
-      if (path.classList.contains("driver-path")) {
+      if (path.classList.contains("factor-path")) {
         const variableId = path.dataset.variable;
-        active = related.drivers.includes(path.dataset.driver) && related.variables.includes(variableId);
+        active = related.factors.includes(path.dataset.factor) && related.variables.includes(variableId);
       } else {
         active = related.variables.includes(path.dataset.variable) && related.assets.includes(path.dataset.asset);
       }
@@ -246,11 +246,11 @@
     const mapRect = $("#impact-map").getBoundingClientRect();
     svg.setAttribute("viewBox", `0 0 ${mapRect.width} ${mapRect.height}`);
     const fragment = document.createDocumentFragment();
-    state.data.drivers.forEach((driver) => {
-      const source = $(`#card-driver-${driver.id}`)?.getBoundingClientRect();
-      const target = $(`#card-variable-${driver.variableId}`)?.getBoundingClientRect();
-      if (source && target) fragment.append(pathElement("connection-path driver-path", {
-        driver: driver.id, variable: driver.variableId,
+    state.data.factors.forEach((factor) => {
+      const source = $(`#card-factor-${factor.id}`)?.getBoundingClientRect();
+      const target = $(`#card-variable-${factor.variableId}`)?.getBoundingClientRect();
+      if (source && target) fragment.append(pathElement("connection-path factor-path", {
+        factor: factor.id, variable: factor.variableId,
       }, curve(source, target, mapRect)));
     });
     state.data.edges.forEach((edge) => {
@@ -317,8 +317,18 @@
   }
 
   function bindPortfolio() {
-    ["#open-portfolio", "#open-portfolio-secondary"].forEach((selector) => $(selector).addEventListener("click", openPortfolio));
-    $("#close-portfolio").addEventListener("click", () => $("#portfolio-dialog").close());
+    const press = (element, handler) => {
+      element.addEventListener("pointerup", (event) => {
+        if (event.button !== 0) return;
+        event.preventDefault();
+        handler(event);
+      });
+      element.addEventListener("click", (event) => {
+        if (event.detail === 0) handler(event);
+      });
+    };
+    ["#open-portfolio", "#open-portfolio-secondary"].forEach((selector) => press($(selector), openPortfolio));
+    press($("#close-portfolio"), () => $("#portfolio-dialog").close());
     $("#portfolio-dialog").addEventListener("click", (event) => {
       if (event.target !== event.currentTarget) return;
       const rect = event.currentTarget.getBoundingClientRect();

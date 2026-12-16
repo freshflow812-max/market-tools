@@ -131,7 +131,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .connection-path.positive { stroke: var(--positive); }
 .connection-path.negative { stroke: var(--negative); }
 .connection-path.neutral { stroke: var(--neutral); stroke-dasharray: 4 5; }
-.connection-path.driver-path { stroke: #67809f; stroke-width: 1.2; stroke-dasharray: 3 4; }
+.connection-path.factor-path { stroke: #67809f; stroke-width: 1.2; stroke-dasharray: 3 4; }
 .connection-path.is-active { opacity: .95; stroke-width: 2.1; }
 .connection-path.is-dimmed { opacity: .055; }
 .map-column { position: relative; z-index: 2; min-width: 0; }
