@@ -325,6 +325,40 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .dialog-actions .button { padding: 0 12px; font-size: 10px; }
 }
 
+.rate-section { margin-top: 24px; padding: 28px 30px; border: 1px solid var(--line); border-radius: 22px; background: rgba(9, 20, 35, .68); }
+.rate-section .section-heading { margin-bottom: 20px; }
+.rate-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.rate-summary > div { padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); }
+.rate-summary span { display: block; margin-bottom: 7px; color: var(--muted); font-size: 10px; }
+.rate-summary strong { font-size: 16px; font-weight: 600; text-transform: capitalize; }
+.rate-summary strong.negative { color: var(--negative); }
+.rate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.rate-card { min-width: 0; padding: 15px 16px; border: 1px solid var(--line); border-left: 3px solid var(--neutral); border-radius: 12px; background: var(--surface); }
+.rate-card[data-direction="negative"] { border-left-color: var(--negative); }
+.rate-card[data-direction="positive"] { border-left-color: var(--positive); }
+.rate-card-top { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+.rate-score { font-weight: 700; font-variant-numeric: tabular-nums; }
+.rate-score.negative { color: var(--negative); }
+.rate-score.positive { color: var(--positive); }
+.rate-card h3 { min-height: 36px; margin: 10px 0 8px; font-size: 12px; font-weight: 580; line-height: 1.45; }
+.rate-value { display: flex; align-items: baseline; gap: 8px; }
+.rate-value strong { font-size: 20px; font-weight: 570; font-variant-numeric: tabular-nums; }
+.rate-value span { color: var(--muted); }
+.rate-card > p { min-height: 17px; margin: 5px 0 13px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.rate-card-footer { display: flex; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 8px; line-height: 1.4; }
+.rate-card-footer span:last-child { color: var(--muted-light); text-align: right; }
+.rate-note { margin: 17px 0 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
+
+@media (max-width: 900px) {
+  .rate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .rate-section { padding: 20px 14px; }
+  .rate-summary, .rate-grid { grid-template-columns: 1fr; }
+  .rate-card h3, .rate-card > p { min-height: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }

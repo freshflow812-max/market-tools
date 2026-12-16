@@ -14,7 +14,7 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;",
   })[char]);
   const direction = (score) => score > 0 ? "positive" : score < 0 ? "negative" : "neutral";
-  const sign = (value) => value > 0 ? `+${value}` : String(value).replace("-", "−");
+  const sign = (value) => (value > 0 ? `+${value}` : String(value)).replace("-", "−").replace(".", ",");
   const arrow = (value) => value > 0 ? "↗" : value < 0 ? "↘" : "→";
   const factorKind = (factor) => factor.kind === "threshold" ? "ПЕРЕХОД ПОРОГА" : factor.kind === "expectation" ? "ОЖИДАНИЕ" : "СОБЫТИЕ";
   const storageKey = "pulse-macro-map-decision-v1";
@@ -72,6 +72,31 @@
         <span class="effect-line">${escapeHtml(variable.effect)}</span>
       </button>
     `).join("");
+  }
+
+  function renderRateOutlook() {
+    const model = state.svet;
+    if (!model) return;
+    const mainProbability = Math.round((model.market.probs[model.market.main] || 0) * 100);
+    const meeting = model.meeting.split("-").reverse().join(".");
+    $("#rate-source").href = model.sourceRun;
+    $("#rate-source").innerHTML = `Расчёт ${model.date.split("-").reverse().join(".")} <span>↗</span>`;
+    $("#rate-summary").innerHTML = `
+      <div><span>Фундаментал</span><strong class="negative">${escapeHtml(model.zoneText)} · ${sign(model.score)}</strong></div>
+      <div><span>Рынок свопов</span><strong>${escapeHtml(model.market.mainText)} · ${mainProbability}%</strong></div>
+      <div><span>Заседание ${meeting}</span><strong>текущая ставка ${String(model.keyRate).replace(".", ",")}%</strong></div>
+    `;
+    const trend = { up: "↑", down: "↓", flat: "→" };
+    $("#rate-indicators").innerHTML = model.rows.map((row) => {
+      const tone = direction(row.score);
+      return `<article class="rate-card" data-direction="${tone}">
+        <div class="rate-card-top"><span>${escapeHtml(row.block)}</span><span class="rate-score ${tone}">${sign(row.score)}</span></div>
+        <h3>${escapeHtml(row.name)}</h3>
+        <div class="rate-value"><strong>${escapeHtml(row.now)}</strong><span>${trend[row.trend] || "→"}</span></div>
+        <p>${escapeHtml(row.prev)}</p>
+        <div class="rate-card-footer"><span>${escapeHtml(row.src)}</span><span>${escapeHtml(row.mapChannel)}</span></div>
+      </article>`;
+    }).join("");
   }
 
   function assetImpact(assetId) {
@@ -392,9 +417,12 @@
 
   async function init() {
     try {
-      const response = await fetch("data.json", { cache: "no-store" });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      state.data = await response.json();
+      const [response, svetResponse] = await Promise.all([
+        fetch("data.json", { cache: "no-store" }),
+        fetch("svet.json", { cache: "no-store" }),
+      ]);
+      if (!response.ok || !svetResponse.ok) throw new Error(`HTTP ${response.status}/${svetResponse.status}`);
+      [state.data, state.svet] = await Promise.all([response.json(), svetResponse.json()]);
       const saved = readDecision();
       state.weights = saved ? saved.weights : modelWeights();
       $("#signal-count").textContent = state.data.variables.filter((item) => item.status === "active").length;
@@ -402,6 +430,7 @@
       renderDrivers();
       renderVariables();
       renderAssets();
+      renderRateOutlook();
       bindMap();
       bindPortfolio();
       state.selection = null;

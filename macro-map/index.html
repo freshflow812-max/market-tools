@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#08111f">
   <meta name="description" content="Интерактивная карта влияния макрособытий и рыночных переменных на портфель.">
   <title>Карта влияния — Пульс</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261217">
 </head>
 <body>
   <div class="ambient ambient-one"></div>
@@ -99,6 +99,19 @@
       <a class="detail-source" id="detail-source" target="_blank" rel="noopener noreferrer">Источник <span>↗</span></a>
     </section>
 
+    <section class="rate-section" aria-labelledby="rate-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">ОТДЕЛЬНЫЙ КОНТУР · СВЕТОФОР ДКП</p>
+          <h2 id="rate-title">Индикаторы ключевой ставки</h2>
+        </div>
+        <a class="detail-source" id="rate-source" href="https://github.com/freshflow812-max/corp-actions/actions/runs/49916783364" target="_blank" rel="noopener noreferrer">Расчёт 17.12.2026 <span>↗</span></a>
+      </div>
+      <div class="rate-summary" id="rate-summary"></div>
+      <div class="rate-grid" id="rate-indicators"></div>
+      <p class="rate-note">Инфляционные индикаторы и ожидания ставки служат общим аналитическим контуром для карты. Кредит, бюджет и рынок труда попадут в основную цепочку после задания периодов и порогов. Итоговый балл ДКП и вероятности свопов не добавляют очки и не меняют веса портфеля.</p>
+    </section>
+
     <footer class="page-footer">
       <p>Демонстрационный снимок на 15.12.2026. Не является инвестиционной рекомендацией.</p>
       <p>Пять классов активов · шаг 1 п. п. · без золота</p>
@@ -123,6 +136,6 @@
     <p class="local-note">Решение сохраняется только на этом устройстве. Общий журнал решений будет подключён отдельно.</p>
   </dialog>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=20261217" defer></script>
 </body>
 </html>
