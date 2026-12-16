@@ -1,91 +1,147 @@
 {
   "meta": {
     "date": "2026-12-15",
-    "period": "7 дней",
+    "period": "9–15 декабря 2026",
     "title": "Карта влияния",
-    "mode": "demo",
-    "note": "Демонстрационный снимок из HANDOFF. Перед публикацией первичные источники должны быть сверены."
+    "mode": "test_review",
+    "note": "Тестовая редакция. Карту обновлять только после согласования этой таблицы.",
+    "source": "corp-actions"
   },
   "factors": [
     {
       "id": "geopolitics-oil",
       "kind": "event",
-      "title": "Ослабление геополитической премии: надежды на деэскалацию вокруг Ирана",
-      "date": "15.12.2026",
-      "source": "Снимок v19 · источник требует сверки",
-      "url": "HANDOFF.md",
-      "status": "Черновик",
+      "title": "Снижение риска односторонних ударов по Ирану уменьшило геополитическую премию в нефти",
+      "date": "2026-12-11",
+      "source": "Интерфакс",
+      "url": "https://www.interfax.ru/business/1135072",
+      "status": "Фактор недели",
       "direction": "negative",
-      "horizon": "Дни–недели",
+      "horizon": "Неделя",
       "variableId": "brent",
-      "description": "Негативный фактор для нефти через снижение геополитической премии. Фактор объясняет переменную и не добавляет очки. До публикации нужен конкретный первичный источник."
+      "expectedVariable": null,
+      "effective": true,
+      "description": "Конкретный датированный механизм; направление фактора и динамика Brent совпадают"
+    },
+    {
+      "id": "iea-oil-balance",
+      "kind": "event",
+      "title": "МЭА: предложение нефти в 2027 году 106,9 млн б/с против спроса 104,39 млн б/с",
+      "date": "2026-12-11",
+      "source": "Интерфакс / отчёт МЭА",
+      "url": "https://www.interfax.ru/business/1135072",
+      "status": "Фактор недели",
+      "direction": "negative",
+      "horizon": "Неделя",
+      "variableId": "brent",
+      "expectedVariable": null,
+      "effective": true,
+      "description": "Независимый фундаментальный фактор профицита; второй и последний основной фактор Brent"
     },
     {
       "id": "minfin-fx",
       "kind": "event",
-      "title": "Минфин сократил валютные операции по бюджетному правилу",
-      "date": "15.12.2026",
-      "source": "Минфин · данные v19",
-      "url": "https://minfin.gov.ru/",
+      "title": "Минфин снизил ежедневные покупки валюты и золота с 15,6 до 8 млрд руб.; покупки ЦБ — с 15,02 до 7,42 млрд руб.",
+      "date": "2026-12-03",
+      "source": "Интерфакс / Минфин",
+      "url": "https://www.interfax.ru/business/1133110",
       "status": "Ожидания нет",
       "direction": "positive",
       "horizon": "Неделя",
       "variableId": "usd-rub",
-      "description": "Плюс для рубля, но противоположный фактор по нефти компенсирует его. Самостоятельного валютного ожидания нет."
+      "expectedVariable": null,
+      "effective": true,
+      "description": "Действующий в течение недели фактор поддержки рубля; событие анонсировано до начала недели"
     },
     {
       "id": "brent-threshold",
       "kind": "threshold",
-      "title": "Падение нефти за порогом ±3% → меньше экспортной выручки",
-      "date": "15.12.2026",
-      "source": "MOEX ISS",
-      "url": "https://iss.moex.com/iss/reference/",
+      "title": "Brent превысила порог недельного снижения ±5%: меньше ожидаемой экспортной выручки",
+      "date": "2026-12-15",
+      "source": "Расчёт по ряду Brent из этой таблицы",
+      "url": "weekly.json#brent",
       "status": "Ожидания нет",
       "direction": "negative",
       "horizon": "Неделя",
       "variableId": "usd-rub",
-      "description": "Минус для рубля, но операции Минфина дают противоположный сигнал. Плюс и минус компенсируются; дополнительные очки не добавляются."
+      "expectedVariable": null,
+      "effective": true,
+      "description": "Недельное снижение 8,0% превысило порог 5%; накопительный сигнал за четыре недели будет рассчитываться отдельно без двойных очков"
     },
     {
       "id": "minfin-floaters",
       "kind": "event",
-      "title": "Минфин разместил флоатеры на ₽1,5 трлн",
-      "date": "09.12.2026",
-      "source": "Минфин · данные v19",
-      "url": "https://minfin.gov.ru/",
+      "title": "Минфин разместил ОФЗ-ПК 29030 и 29032 на ₽1,499 трлн по номиналу",
+      "date": "2026-12-09",
+      "source": "Интерфакс / Минфин / механизм репо ЦБ",
+      "url": "https://www.interfax.ru/business/1134473",
       "status": "Смешанный эффект",
       "direction": "neutral",
-      "horizon": "Месяц и далее",
+      "horizon": "Неделя",
       "variableId": "ofz-yields",
-      "description": "Смешанный фактор. Репо ЦБ на ₽2 трлн и отмена аукционов поддержали ликвидность и снизили давление на ОФЗ-ПД. Но месячное репо требует продления, дефицит ликвидности сохраняется, а расширение денежной массы создаёт инфляционный риск для длинных ставок."
+      "expectedVariable": null,
+      "effective": true,
+      "description": "Смешанный эффект: репо ЦБ и завершение программы флоатерами поддержали размещение и снизили давление на ОФЗ-ПД, но сохраняются зависимость от продления репо, дефицит ликвидности и инфляционный риск Краткосрочное снижение давления на ОФЗ-ПД при более высоких среднесрочных рисках ликвидности и инфляции 07.12 ЦБ возобновил месячное репо и выдал банкам ₽2 трлн под залог ОФЗ; дефицит банковской ликвидности оценивался около ₽4 трлн. Флоатеры не несут процентного риска длинных ОФЗ-ПД и улучшают банковские метрики ликвидности"
+    },
+    {
+      "id": "ofz-auctions-cancelled",
+      "kind": "event",
+      "title": "Минфин отменил аукционы ОФЗ 16 и 23 декабря после выполнения программы заимствований",
+      "date": "2026-12-09",
+      "source": "Интерфакс / Минфин",
+      "url": "https://www.interfax.ru/business/1134463",
+      "status": "Ещё не сработал",
+      "direction": "positive",
+      "horizon": "Неделя",
+      "variableId": null,
+      "expectedVariable": "Будущее предложение ОФЗ",
+      "effective": false,
+      "description": "Позитивный фактор за счёт меньшего будущего предложения; текущий рост доходностей относится к другим причинам, поэтому связь с этой переменной не показывается Снижение давления на ОФЗ"
+    },
+    {
+      "id": "fed-hike",
+      "kind": "event",
+      "title": "ФРС повысила ставку на 25 б. п. до 4–4,25%",
+      "date": "2026-12-09",
+      "source": "Интерфакс",
+      "url": "https://www.interfax.ru/world/1134531",
+      "status": "Ещё не сработал",
+      "direction": "negative",
+      "horizon": "Неделя",
+      "variableId": "usd-rub",
+      "expectedVariable": null,
+      "effective": false,
+      "description": "Укрепление доллара означает ослабление рубля относительно него; USD/RUB вырос, но порог 1% не пройден, поэтому отдельного сигнала по активам пока нет Укрепление доллара и ослабление рубля относительно него"
+    },
+    {
+      "id": "current-account-october",
+      "kind": "statistic",
+      "title": "Профицит счёта текущих операций в октябре сократился до $3,6 млрд с $5,5 млрд в сентябре (−34,5%)",
+      "date": "2026-12-15",
+      "source": "Банк России / Интерфакс",
+      "url": "https://www.cbr.ru/statistics/macro_itm/external_sector/pb/bop-eval/",
+      "status": "Ещё не сработал",
+      "direction": "negative",
+      "horizon": "Неделя",
+      "variableId": "usd-rub",
+      "expectedVariable": null,
+      "effective": false,
+      "description": "Сокращение сальдо текущего счёта означает меньший чистый приток валюты по товарам, услугам и доходам — негативный фактор для рубля; порог USD/RUB при этом не пройден Меньше чистый приток валюты и давление на рубль Январь–октябрь: $42,2 млрд против $33,4 млрд годом ранее (+26,3%); длинный фон позитивный, сигнал относится к месячному сокращению. Показатель учитывает экспорт и импорт товаров, услуги, первичные и вторичные доходы, а не только экспортную выручку"
     },
     {
       "id": "cbr-survey-rates",
       "kind": "expectation",
-      "title": "Консенсус ставки 2027 года сместился до 13,5% с 12,8%",
-      "date": "09.12.2026",
+      "title": "Опрос ЦБ: прогноз средней ключевой ставки на 2027 год повышен до 13,5% с 12,8%",
+      "date": "2026-12-09",
       "source": "Банк России / опрос аналитиков",
       "url": "https://www.cbr.ru/statistics/ddkp/mo_br/",
-      "status": "Смещение консенсуса",
+      "status": "Фактор недели",
       "direction": "negative",
-      "horizon": "Недели–месяцы",
+      "horizon": "Неделя",
       "variableId": "ofz-yields",
-      "description": "Негативный фактор для цен ОФЗ: аналитики ожидают более высокую среднюю ключевую ставку. Рост ожиданий доходности и инфляционный фон — более логичное объяснение роста доходностей, чем пауза размещений."
-    },
-    {
-      "id": "ofz-pause",
-      "kind": "event",
-      "title": "Пауза в размещениях ОФЗ до января",
-      "date": "15.12.2026",
-      "source": "Минфин · данные v19",
-      "url": "https://minfin.gov.ru/",
-      "status": "Ещё не сработал",
-      "direction": "positive",
-      "effective": false,
-      "horizon": "До января",
-      "variableId": null,
-      "expectedVariable": "Будущее предложение ОФЗ",
-      "description": "Позитивный фактор для ОФЗ: снижение давления за счёт меньшего будущего предложения. Текущий рост доходностей вызван другими факторами, поэтому стрелка к нему не показывается."
+      "expectedVariable": null,
+      "effective": true,
+      "description": "Смещение консенсуса к более высокой ставке меняет ожидаемую траекторию ДКП и давит на цены ОФЗ Более высокие ожидания ставки и давление на цены ОФЗ Фон: инфляционные ожидания населения в ноябре 13,5% против 13,2% в октябре, опубликованы 26.11; это не новая новость недели 9–15.12. Ожидания бизнеса 20,2 пункта опубликованы 16.12 и относятся к следующему периоду"
     }
   ],
   "variables": [
@@ -100,62 +156,62 @@
       "strength": 100,
       "status": "active",
       "direction": "negative",
-      "source": "Росстат, данные HANDOFF",
-      "url": "https://rosstat.gov.ru/",
+      "source": "Росстат через Ведомости, 09.12.2026",
+      "url": "https://www.vedomosti.ru/economics/news/2026/12/09/1419416-inflyatsiya-uskorilas",
       "effect": "Ставка дольше высокой",
-      "description": "Недельная инфляция ускорилась с 0,19% до 0,31% и превысила порог реакции. Первичный источник значения требует сверки до публикации.",
-      "mechanism": "Более высокая инфляция повышает ожидания жёсткой денежно-кредитной политики и требуемую доходность облигаций."
+      "description": "Индекс потребительских цен Росстата за неделю. Период: 1–7.12 против 24–30.11. Изменение: +0,12 п. п.; порог ±0,05 п. п..",
+      "mechanism": "Ставка дольше высокой"
     },
     {
       "id": "brent",
-      "name": "Нефть Brent",
+      "name": "Нефть Brent, февральский фьючерс ICE",
       "label": "СЫРЬЕВОЙ КАНАЛ",
-      "displayValue": "$84,22",
+      "displayValue": "$83,51",
       "displayPrevious": "$90,75",
-      "change": "−7,2%",
-      "threshold": "±3%",
+      "change": "−8,0%",
+      "threshold": "±5%",
       "strength": 100,
       "status": "active",
       "direction": "negative",
-      "source": "MOEX ISS, снимок HANDOFF",
-      "url": "https://iss.moex.com/iss/reference/",
+      "source": "Интерфакс: закрытие 08.12 $90,75 · Интерфакс: 15.12 18:12 мск $83,51",
+      "url": "https://www.interfax.ru/world/1134571",
       "effect": "Нефтегаз: давление на выручку",
-      "description": "Brent снизилась с $90,75 до $84,22 за неделю. Движение существенно превысило порог ±3%.",
-      "mechanism": "Снижение нефтяных цен уменьшает ожидаемую экспортную выручку, давит на нефтяной сектор и может ослаблять рубль."
+      "description": "Февральский фьючерс Brent на ICE; конечная точка внутридневная, не официальное закрытие. Период: Закрытие 08.12 → 15.12 18:12 мск. Изменение: −8,0%; порог ±5%.",
+      "mechanism": "Нефтегаз: давление на выручку"
     },
     {
       "id": "usd-rub",
-      "name": "USD/RUB · ЦБ",
+      "name": "USD/RUB, официальный курс ЦБ",
       "label": "ВАЛЮТНЫЙ КАНАЛ",
-      "displayValue": "₽83,48",
-      "displayPrevious": "₽83,25",
-      "change": "+0,3%",
+      "displayValue": "₽83,4818",
+      "displayPrevious": "₽83,2502",
+      "change": "+0,28%",
       "threshold": "±1%",
       "strength": 30,
       "status": "neutral",
       "direction": "neutral",
-      "source": "Банк России, снимок HANDOFF",
-      "url": "https://www.cbr.ru/currency_base/daily/",
-      "effect": "Курс рубля: без сигнала",
-      "description": "Официальный курс изменился с 83,25 до 83,48 рубля. Изменение остаётся внутри нейтрального диапазона ±1%.",
-      "mechanism": "Пока порог не превышен, самостоятельный валютный импульс в модельных весах не учитывается."
+      "source": "Банк России, 08.12.2026 · Банк России, 15.12.2026",
+      "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=08/12/2026",
+      "effect": "Курс рубля: без сигнала; ФРС, нефть и месячное сокращение текущего счёта давят на рубль, операции Минфина поддерживают, но порог USD/RUB не пройден",
+      "description": "Официальный курс доллара США Банка России. Период: 08.12 → 15.12. Изменение: +0,28%; порог ±1%.",
+      "mechanism": "Курс рубля: без сигнала; ФРС, нефть и месячное сокращение текущего счёта давят на рубль, операции Минфина поддерживают, но порог USD/RUB не пройден"
     },
     {
       "id": "ofz-yields",
       "name": "Доходности ОФЗ-ПД",
       "label": "РЕЗУЛЬТАТ ОФЗ · СТАВКА ДЛЯ ДРУГИХ АКТИВОВ",
-      "displayValue": "+18 б. п.",
-      "displayPrevious": "за 4–10.12",
-      "change": "выше порога",
-      "threshold": "±10 б. п.",
+      "displayValue": "+15 б. п.",
+      "displayPrevious": "04.12 → 10.12",
+      "change": "+15 б. п.",
+      "threshold": "±10 б. п. (допущение)",
       "strength": 100,
       "status": "active",
       "direction": "negative",
-      "source": "MOEX ISS, снимок HANDOFF",
-      "url": "https://iss.moex.com/iss/reference/",
-      "effect": "Результат ОФЗ, а не новый сигнал для них",
-      "description": "Доходности ОФЗ с фиксированным доходом выросли на 18 б. п. за 4–10 декабря при допущении порога ±10 б. п.",
-      "mechanism": "Для самих ОФЗ это уже снижение цены, поэтому дополнительные очки не начисляются. Для корпоративных облигаций и акций рост доходности остаётся внешним процентным каналом."
+      "source": "MOEX ISS, ОФЗ-ПД 04.12.2026 · MOEX ISS, ОФЗ-ПД 10.12.2026",
+      "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities.json?date=2026-12-04&iss.meta=off",
+      "effect": "Смещение консенсуса ставки повышает процентное давление; репо и флоатеры имеют смешанный эффект, а пауза размещений остаётся отдельным позитивным ожиданием",
+      "description": "Равновзвешенное среднее изменения YIELDCLOSE по 30 выпускам ОФЗ-ПД, присутствующим в обеих датах; 4 и 10 декабря. Период: 04.12 → 10.12. Изменение: +15 б. п.; порог ±10 б. п. (допущение).",
+      "mechanism": "Смещение консенсуса ставки повышает процентное давление; репо и флоатеры имеют смешанный эффект, а пауза размещений остаётся отдельным позитивным ожиданием. Для самих ОФЗ это рыночный результат, а не дополнительный сигнал; для других активов — внешний процентный канал."
     }
   ],
   "assets": [
@@ -166,9 +222,9 @@
       "symbol": "LQ",
       "benchmark": "LQDT",
       "color": "#72dfd1",
+      "description": "Краткие инструменты денежного рынка с минимальной процентной дюрацией.",
       "baseWeight": 20,
-      "modelWeight": 25,
-      "description": "Краткие инструменты денежного рынка с минимальной процентной дюрацией."
+      "modelWeight": 25
     },
     {
       "id": "ofz",
@@ -177,9 +233,9 @@
       "symbol": "ОФЗ",
       "benchmark": "RGBITR",
       "color": "#8aa7ff",
+      "description": "Рублёвые государственные облигации, чувствительные к изменению доходностей.",
       "baseWeight": 20,
-      "modelWeight": 18,
-      "description": "Рублёвые государственные облигации, чувствительные к изменению доходностей."
+      "modelWeight": 18
     },
     {
       "id": "corporate",
@@ -188,9 +244,9 @@
       "symbol": "КО",
       "benchmark": "RUCBTRNS",
       "color": "#c4a3ff",
+      "description": "Рублёвый корпоративный долг: процентный риск плюс кредитный спред.",
       "baseWeight": 20,
-      "modelWeight": 19,
-      "description": "Рублёвый корпоративный долг: процентный риск плюс кредитный спред."
+      "modelWeight": 19
     },
     {
       "id": "currency",
@@ -199,9 +255,9 @@
       "symbol": "FX",
       "benchmark": "RUCEU",
       "color": "#efc778",
+      "description": "Облигации в иностранной валюте: процентный и валютный источники доходности.",
       "baseWeight": 20,
-      "modelWeight": 20,
-      "description": "Облигации в иностранной валюте: процентный и валютный источники доходности."
+      "modelWeight": 20
     },
     {
       "id": "stocks",
@@ -210,31 +266,131 @@
       "symbol": "EQ",
       "benchmark": "MCFTR",
       "color": "#7eb5f5",
+      "description": "Российский фондовый рынок, измеряемый индексом полной доходности MCFTR.",
       "baseWeight": 20,
-      "modelWeight": 18,
-      "description": "Российский фондовый рынок, измеряемый индексом полной доходности MCFTR."
+      "modelWeight": 18
     }
   ],
   "edges": [
-    { "variableId": "inflation", "assetId": "lqdt", "score": 1, "rationale": "Защита через короткую дюрацию" },
-    { "variableId": "inflation", "assetId": "ofz", "score": -2, "rationale": "Рост требуемой доходности" },
-    { "variableId": "inflation", "assetId": "corporate", "score": -1, "rationale": "Давление на цены кредитов" },
-    { "variableId": "inflation", "assetId": "currency", "score": 0, "rationale": "Нет прямого сигнала" },
-    { "variableId": "inflation", "assetId": "stocks", "score": -1, "rationale": "Более высокая ставка дисконтирования" },
-    { "variableId": "brent", "assetId": "lqdt", "score": 0, "rationale": "Нет прямого сигнала" },
-    { "variableId": "brent", "assetId": "ofz", "score": 0, "rationale": "Нет самостоятельного сигнала" },
-    { "variableId": "brent", "assetId": "corporate", "score": 0, "rationale": "Нет самостоятельного сигнала" },
-    { "variableId": "brent", "assetId": "currency", "score": 0, "rationale": "Валютные факторы компенсируются" },
-    { "variableId": "brent", "assetId": "stocks", "score": -2, "rationale": "Давление на экспортёров и нефтяной сектор" },
-    { "variableId": "usd-rub", "assetId": "lqdt", "score": 0, "rationale": "Порог не превышен" },
-    { "variableId": "usd-rub", "assetId": "ofz", "score": 0, "rationale": "Порог не превышен" },
-    { "variableId": "usd-rub", "assetId": "corporate", "score": 0, "rationale": "Порог не превышен" },
-    { "variableId": "usd-rub", "assetId": "currency", "score": 0, "rationale": "Порог не превышен" },
-    { "variableId": "usd-rub", "assetId": "stocks", "score": 0, "rationale": "Порог не превышен" },
-    { "variableId": "ofz-yields", "assetId": "lqdt", "score": 0, "rationale": "Нет самостоятельного сигнала" },
-    { "variableId": "ofz-yields", "assetId": "ofz", "score": 0, "rationale": "Это уже результат самих ОФЗ, а не дополнительный сигнал" },
-    { "variableId": "ofz-yields", "assetId": "corporate", "score": -1, "rationale": "Рост доходности рублёвого кредита" },
-    { "variableId": "ofz-yields", "assetId": "currency", "score": 0, "rationale": "Смешанный валютно-процентный эффект" },
-    { "variableId": "ofz-yields", "assetId": "stocks", "score": -1, "rationale": "Рост альтернативной доходности" }
+    {
+      "variableId": "inflation",
+      "assetId": "lqdt",
+      "score": 1,
+      "rationale": "Ставка дольше высокой"
+    },
+    {
+      "variableId": "inflation",
+      "assetId": "ofz",
+      "score": -2,
+      "rationale": "Ставка дольше высокой"
+    },
+    {
+      "variableId": "inflation",
+      "assetId": "corporate",
+      "score": -1,
+      "rationale": "Ставка дольше высокой"
+    },
+    {
+      "variableId": "inflation",
+      "assetId": "currency",
+      "score": 0,
+      "rationale": "Нет самостоятельного сигнала"
+    },
+    {
+      "variableId": "inflation",
+      "assetId": "stocks",
+      "score": -1,
+      "rationale": "Ставка дольше высокой"
+    },
+    {
+      "variableId": "brent",
+      "assetId": "lqdt",
+      "score": 0,
+      "rationale": "Нет самостоятельного сигнала"
+    },
+    {
+      "variableId": "brent",
+      "assetId": "ofz",
+      "score": 0,
+      "rationale": "Нет самостоятельного сигнала"
+    },
+    {
+      "variableId": "brent",
+      "assetId": "corporate",
+      "score": 0,
+      "rationale": "Нет самостоятельного сигнала"
+    },
+    {
+      "variableId": "brent",
+      "assetId": "currency",
+      "score": 0,
+      "rationale": "Нет самостоятельного сигнала"
+    },
+    {
+      "variableId": "brent",
+      "assetId": "stocks",
+      "score": -2,
+      "rationale": "Нефтегаз: давление на выручку"
+    },
+    {
+      "variableId": "usd-rub",
+      "assetId": "lqdt",
+      "score": 0,
+      "rationale": "Порог не превышен"
+    },
+    {
+      "variableId": "usd-rub",
+      "assetId": "ofz",
+      "score": 0,
+      "rationale": "Порог не превышен"
+    },
+    {
+      "variableId": "usd-rub",
+      "assetId": "corporate",
+      "score": 0,
+      "rationale": "Порог не превышен"
+    },
+    {
+      "variableId": "usd-rub",
+      "assetId": "currency",
+      "score": 0,
+      "rationale": "Порог не превышен"
+    },
+    {
+      "variableId": "usd-rub",
+      "assetId": "stocks",
+      "score": 0,
+      "rationale": "Порог не превышен"
+    },
+    {
+      "variableId": "ofz-yields",
+      "assetId": "lqdt",
+      "score": 0,
+      "rationale": "Нет самостоятельного сигнала"
+    },
+    {
+      "variableId": "ofz-yields",
+      "assetId": "ofz",
+      "score": 0,
+      "rationale": "Нет самостоятельного сигнала"
+    },
+    {
+      "variableId": "ofz-yields",
+      "assetId": "corporate",
+      "score": -1,
+      "rationale": "Смещение консенсуса ставки повышает процентное давление; репо и флоатеры имеют смешанный эффект, а пауза размещений остаётся отдельным позитивным ожиданием"
+    },
+    {
+      "variableId": "ofz-yields",
+      "assetId": "currency",
+      "score": 0,
+      "rationale": "Нет самостоятельного сигнала"
+    },
+    {
+      "variableId": "ofz-yields",
+      "assetId": "stocks",
+      "score": -1,
+      "rationale": "Смещение консенсуса ставки повышает процентное давление; репо и флоатеры имеют смешанный эффект, а пауза размещений остаётся отдельным позитивным ожиданием"
+    }
   ]
 }

@@ -26,7 +26,10 @@
       "signal": "active",
       "definition": "Индекс потребительских цен Росстата за неделю",
       "sources": [
-        {"name": "Росстат через Ведомости, 09.12.2026", "url": "https://www.vedomosti.ru/economics/news/2026/12/09/1419416-inflyatsiya-uskorilas"}
+        {
+          "name": "Росстат через Ведомости, 09.12.2026",
+          "url": "https://www.vedomosti.ru/economics/news/2026/12/09/1419416-inflyatsiya-uskorilas"
+        }
       ],
       "verified": true
     },
@@ -50,8 +53,14 @@
         "note": "При одновременном недельном и накопительном сигнале это один фактор без двойных очков"
       },
       "sources": [
-        {"name": "Интерфакс: закрытие 08.12 $90,75", "url": "https://www.interfax.ru/world/1134571"},
-        {"name": "Интерфакс: 15.12 18:12 мск $83,51", "ifxId": "779c5b21-6410-4b56-8670-196d8f6d5370"}
+        {
+          "name": "Интерфакс: закрытие 08.12 $90,75",
+          "url": "https://www.interfax.ru/world/1134571"
+        },
+        {
+          "name": "Интерфакс: 15.12 18:12 мск $83,51",
+          "ifxId": "779c5b21-6410-4b56-8670-196d8f6d5370"
+        }
       ],
       "verified": true
     },
@@ -67,8 +76,14 @@
       "signal": "neutral",
       "definition": "Официальный курс доллара США Банка России",
       "sources": [
-        {"name": "Банк России, 08.12.2026", "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=08/12/2026"},
-        {"name": "Банк России, 15.12.2026", "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=15/12/2026"}
+        {
+          "name": "Банк России, 08.12.2026",
+          "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=08/12/2026"
+        },
+        {
+          "name": "Банк России, 15.12.2026",
+          "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=15/12/2026"
+        }
       ],
       "verified": true
     },
@@ -84,8 +99,14 @@
       "signal": "active",
       "definition": "Равновзвешенное среднее изменения YIELDCLOSE по 30 выпускам ОФЗ-ПД, присутствующим в обеих датах; 4 и 10 декабря",
       "sources": [
-        {"name": "MOEX ISS, ОФЗ-ПД 04.12.2026", "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities.json?date=2026-12-04&iss.meta=off"},
-        {"name": "MOEX ISS, ОФЗ-ПД 10.12.2026", "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities.json?date=2026-12-10&iss.meta=off"}
+        {
+          "name": "MOEX ISS, ОФЗ-ПД 04.12.2026",
+          "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities.json?date=2026-12-04&iss.meta=off"
+        },
+        {
+          "name": "MOEX ISS, ОФЗ-ПД 10.12.2026",
+          "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities.json?date=2026-12-10&iss.meta=off"
+        }
       ],
       "verified": true,
       "replacesV19Value": "+18 б. п. без опубликованного состава корзины"
@@ -102,7 +123,10 @@
       "mapRole": "standalone_variable",
       "variableId": "inflation",
       "selectionReason": "Измеримый ряд превысил порог; прямой канал к ставке и ценам облигаций",
-      "source": {"name": "Ведомости / Росстат", "url": "https://www.vedomosti.ru/economics/news/2026/12/09/1419416-inflyatsiya-uskorilas"},
+      "source": {
+        "name": "Ведомости / Росстат",
+        "url": "https://www.vedomosti.ru/economics/news/2026/12/09/1419416-inflyatsiya-uskorilas"
+      },
       "verification": "verified"
     },
     {
@@ -116,7 +140,10 @@
       "mapRole": "explanatory_factor",
       "variableId": "brent",
       "selectionReason": "Конкретный датированный механизм; направление фактора и динамика Brent совпадают",
-      "source": {"name": "Интерфакс", "url": "https://www.interfax.ru/business/1135072"},
+      "source": {
+        "name": "Интерфакс",
+        "url": "https://www.interfax.ru/business/1135072"
+      },
       "verification": "verified",
       "factorState": "active",
       "addsScore": false
@@ -132,7 +159,10 @@
       "mapRole": "explanatory_factor",
       "variableId": "brent",
       "selectionReason": "Независимый фундаментальный фактор профицита; второй и последний основной фактор Brent",
-      "source": {"name": "Интерфакс / отчёт МЭА", "url": "https://www.interfax.ru/business/1135072"},
+      "source": {
+        "name": "Интерфакс / отчёт МЭА",
+        "url": "https://www.interfax.ru/business/1135072"
+      },
       "verification": "verified",
       "factorState": "active",
       "addsScore": false
@@ -149,7 +179,10 @@
       "mapRole": "opposing_factor",
       "variableId": "usd-rub",
       "selectionReason": "Действующий в течение недели фактор поддержки рубля; событие анонсировано до начала недели",
-      "source": {"name": "Интерфакс / Минфин", "url": "https://www.interfax.ru/business/1133110"},
+      "source": {
+        "name": "Интерфакс / Минфин",
+        "url": "https://www.interfax.ru/business/1133110"
+      },
       "verification": "verified",
       "factorState": "offset",
       "addsScore": false
@@ -165,7 +198,10 @@
       "mapRole": "derived_factor",
       "variableId": "usd-rub",
       "selectionReason": "Недельное снижение 8,0% превысило порог 5%; накопительный сигнал за четыре недели будет рассчитываться отдельно без двойных очков",
-      "source": {"name": "Расчёт по ряду Brent из этой таблицы", "variableId": "brent"},
+      "source": {
+        "name": "Расчёт по ряду Brent из этой таблицы",
+        "variableId": "brent"
+      },
       "verification": "verified",
       "factorState": "offset",
       "addsScore": false
@@ -183,7 +219,10 @@
       "selectionReason": "Смешанный эффект: репо ЦБ и завершение программы флоатерами поддержали размещение и снизили давление на ОФЗ-ПД, но сохраняются зависимость от продления репо, дефицит ликвидности и инфляционный риск",
       "expectedEffect": "Краткосрочное снижение давления на ОФЗ-ПД при более высоких среднесрочных рисках ликвидности и инфляции",
       "context": "07.12 ЦБ возобновил месячное репо и выдал банкам ₽2 трлн под залог ОФЗ; дефицит банковской ликвидности оценивался около ₽4 трлн. Флоатеры не несут процентного риска длинных ОФЗ-ПД и улучшают банковские метрики ликвидности",
-      "source": {"name": "Интерфакс / Минфин / механизм репо ЦБ", "url": "https://www.interfax.ru/business/1134473"},
+      "source": {
+        "name": "Интерфакс / Минфин / механизм репо ЦБ",
+        "url": "https://www.interfax.ru/business/1134473"
+      },
       "verification": "verified",
       "factorState": "active",
       "addsScore": false
@@ -201,7 +240,10 @@
       "expectedVariable": "Будущее предложение ОФЗ",
       "expectedEffect": "Снижение давления на ОФЗ",
       "selectionReason": "Позитивный фактор за счёт меньшего будущего предложения; текущий рост доходностей относится к другим причинам, поэтому связь с этой переменной не показывается",
-      "source": {"name": "Интерфакс / Минфин", "url": "https://www.interfax.ru/business/1134463"},
+      "source": {
+        "name": "Интерфакс / Минфин",
+        "url": "https://www.interfax.ru/business/1134463"
+      },
       "verification": "verified",
       "factorState": "pending",
       "addsScore": false,
@@ -219,7 +261,11 @@
       "variableId": "usd-rub",
       "selectionReason": "Укрепление доллара означает ослабление рубля относительно него; USD/RUB вырос, но порог 1% не пройден, поэтому отдельного сигнала по активам пока нет",
       "expectedEffect": "Укрепление доллара и ослабление рубля относительно него",
-      "source": {"name": "Интерфакс", "url": "https://www.interfax.ru/world/1134531", "ifxId": "76e6b911-a8e9-4b8f-af07-5ea1276e1ab7"},
+      "source": {
+        "name": "Интерфакс",
+        "url": "https://www.interfax.ru/world/1134531",
+        "ifxId": "76e6b911-a8e9-4b8f-af07-5ea1276e1ab7"
+      },
       "verification": "verified",
       "factorState": "pending",
       "addsScore": false
@@ -237,7 +283,10 @@
       "selectionReason": "Сокращение сальдо текущего счёта означает меньший чистый приток валюты по товарам, услугам и доходам — негативный фактор для рубля; порог USD/RUB при этом не пройден",
       "expectedEffect": "Меньше чистый приток валюты и давление на рубль",
       "context": "Январь–октябрь: $42,2 млрд против $33,4 млрд годом ранее (+26,3%); длинный фон позитивный, сигнал относится к месячному сокращению. Показатель учитывает экспорт и импорт товаров, услуги, первичные и вторичные доходы, а не только экспортную выручку",
-      "source": {"name": "Банк России / Интерфакс", "url": "https://www.cbr.ru/statistics/macro_itm/external_sector/pb/bop-eval/"},
+      "source": {
+        "name": "Банк России / Интерфакс",
+        "url": "https://www.cbr.ru/statistics/macro_itm/external_sector/pb/bop-eval/"
+      },
       "verification": "verified",
       "factorState": "pending",
       "addsScore": false
@@ -252,7 +301,11 @@
       "mapRole": "watchlist",
       "variableId": null,
       "selectionReason": "Механизм и окончательные параметры ещё не превращены в измеримую переменную; оставить в наблюдении, не придумывать эффект",
-      "source": {"name": "Интерфакс / Каллас", "url": "https://max.ru/interfax/AaJ1AAVUWls", "ifxId": "2d08cc50-cce3-4a53-abb4-98ad47e5c8e8"},
+      "source": {
+        "name": "Интерфакс / Каллас",
+        "url": "https://max.ru/interfax/AaJ1AAVUWls",
+        "ifxId": "2d08cc50-cce3-4a53-abb4-98ad47e5c8e8"
+      },
       "verification": "verified"
     },
     {
@@ -268,7 +321,11 @@
       "selectionReason": "Смещение консенсуса к более высокой ставке меняет ожидаемую траекторию ДКП и давит на цены ОФЗ",
       "expectedEffect": "Более высокие ожидания ставки и давление на цены ОФЗ",
       "context": "Фон: инфляционные ожидания населения в ноябре 13,5% против 13,2% в октябре, опубликованы 26.11; это не новая новость недели 9–15.12. Ожидания бизнеса 20,2 пункта опубликованы 16.12 и относятся к следующему периоду",
-      "source": {"name": "Банк России / опрос аналитиков", "url": "https://www.cbr.ru/statistics/ddkp/mo_br/", "ifxId": "cd5d9cb3-8298-4c97-9f34-9b5db5caaf0e"},
+      "source": {
+        "name": "Банк России / опрос аналитиков",
+        "url": "https://www.cbr.ru/statistics/ddkp/mo_br/",
+        "ifxId": "cd5d9cb3-8298-4c97-9f34-9b5db5caaf0e"
+      },
       "verification": "verified",
       "factorState": "active",
       "addsScore": false
@@ -283,7 +340,10 @@
       "mapRole": "secondary_detail",
       "variableId": "brent",
       "selectionReason": "Дублирует канал спроса МЭА; оставить в деталях Brent, не перегружать основную карту",
-      "source": {"name": "Интерфакс / Sinopec", "ifxId": "0dcd0608-b4e4-4bd1-a971-92b1c30a56cf"},
+      "source": {
+        "name": "Интерфакс / Sinopec",
+        "ifxId": "0dcd0608-b4e4-4bd1-a971-92b1c30a56cf"
+      },
       "verification": "verified"
     },
     {
@@ -296,7 +356,10 @@
       "mapRole": "secondary_detail",
       "variableId": null,
       "selectionReason": "Данные соответствовали ожиданиям и относятся к каналу ФРС; отдельного сигнала для пяти классов портфеля не дают",
-      "source": {"name": "Интерфакс", "ifxId": "98e2a211-14b4-4d10-91c5-475d2a1b95b5"},
+      "source": {
+        "name": "Интерфакс",
+        "ifxId": "98e2a211-14b4-4d10-91c5-475d2a1b95b5"
+      },
       "verification": "verified"
     }
   ],
@@ -305,26 +368,63 @@
       "factorIds": [],
       "variableId": "inflation",
       "effect": "Ставка дольше высокой",
-      "impacts": {"lqdt": 1, "ofz": -2, "corporate": -1, "currency": 0, "stocks": -1}
+      "impacts": {
+        "lqdt": 1,
+        "ofz": -2,
+        "corporate": -1,
+        "currency": 0,
+        "stocks": -1
+      }
     },
     {
-      "factorIds": ["geopolitics-oil", "iea-oil-balance"],
+      "factorIds": [
+        "geopolitics-oil",
+        "iea-oil-balance"
+      ],
       "variableId": "brent",
       "effect": "Нефтегаз: давление на выручку",
-      "impacts": {"lqdt": 0, "ofz": 0, "corporate": 0, "currency": 0, "stocks": -2}
+      "impacts": {
+        "lqdt": 0,
+        "ofz": 0,
+        "corporate": 0,
+        "currency": 0,
+        "stocks": -2
+      }
     },
     {
-      "factorIds": ["minfin-fx", "brent-threshold", "fed-hike", "current-account-october"],
+      "factorIds": [
+        "minfin-fx",
+        "brent-threshold",
+        "fed-hike",
+        "current-account-october"
+      ],
       "variableId": "usd-rub",
       "effect": "Курс рубля: без сигнала; ФРС, нефть и месячное сокращение текущего счёта давят на рубль, операции Минфина поддерживают, но порог USD/RUB не пройден",
-      "impacts": {"lqdt": 0, "ofz": 0, "corporate": 0, "currency": 0, "stocks": 0}
+      "impacts": {
+        "lqdt": 0,
+        "ofz": 0,
+        "corporate": 0,
+        "currency": 0,
+        "stocks": 0
+      }
     },
     {
-      "factorIds": ["minfin-floaters", "cbr-survey-rates"],
-      "pendingFactorIds": ["ofz-auctions-cancelled"],
+      "factorIds": [
+        "minfin-floaters",
+        "cbr-survey-rates"
+      ],
+      "pendingFactorIds": [
+        "ofz-auctions-cancelled"
+      ],
       "variableId": "ofz-yields",
       "effect": "Смещение консенсуса ставки повышает процентное давление; репо и флоатеры имеют смешанный эффект, а пауза размещений остаётся отдельным позитивным ожиданием",
-      "impacts": {"lqdt": 0, "ofz": 0, "corporate": -1, "currency": 0, "stocks": -1}
+      "impacts": {
+        "lqdt": 0,
+        "ofz": 0,
+        "corporate": -1,
+        "currency": 0,
+        "stocks": -1
+      }
     }
   ]
 }
