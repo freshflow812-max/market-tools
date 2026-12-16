@@ -7,8 +7,8 @@
     },
     "status": "test_review",
     "rawIfxItems": 4351,
-    "candidateRows": 12,
-    "selectedFactors": 8,
+    "candidateRows": 13,
+    "selectedFactors": 9,
     "selectedVariables": 4,
     "method": "Сначала новости и отбор важных, затем цепочка фактор → переменная → эффект → класс актива. Факторы объясняют переменные и не добавляют очки поверх их эффекта. Направление фактора не зависит от его текущей реализации.",
     "reviewNote": "Тестовая редакция. Карту обновлять только после согласования этой таблицы."
@@ -221,6 +221,24 @@
       "addsScore": false
     },
     {
+      "id": "current-account-october",
+      "date": "2026-12-15",
+      "headline": "Профицит счёта текущих операций в октябре сократился до $3,6 млрд с $5,5 млрд в сентябре (−34,5%)",
+      "kind": "statistic",
+      "direction": "negative",
+      "importance": "high",
+      "selected": true,
+      "mapRole": "pending_factor",
+      "variableId": "usd-rub",
+      "selectionReason": "Сокращение притока валютной выручки — негативный фактор для рубля; порог USD/RUB при этом не пройден",
+      "expectedEffect": "Меньше предложения валюты и давление на рубль",
+      "context": "Январь–октябрь: $42,2 млрд против $33,4 млрд годом ранее (+26,3%); длинный фон позитивный, сигнал относится к месячному сокращению",
+      "source": {"name": "Банк России / Интерфакс", "url": "https://www.cbr.ru/statistics/macro_itm/external_sector/pb/bop-eval/"},
+      "verification": "verified",
+      "factorState": "pending",
+      "addsScore": false
+    },
+    {
       "id": "eu-sanctions-22",
       "date": "2026-12-14",
       "headline": "Главы МИД ЕС политически согласовали 22-й пакет санкций против РФ",
@@ -291,9 +309,9 @@
       "impacts": {"lqdt": 0, "ofz": 0, "corporate": 0, "currency": 0, "stocks": -2}
     },
     {
-      "factorIds": ["minfin-fx", "brent-threshold", "fed-hike"],
+      "factorIds": ["minfin-fx", "brent-threshold", "fed-hike", "current-account-october"],
       "variableId": "usd-rub",
-      "effect": "Курс рубля: без сигнала; ФРС и нефть давят на рубль, операции Минфина поддерживают, но порог USD/RUB не пройден",
+      "effect": "Курс рубля: без сигнала; ФРС, нефть и месячное сокращение текущего счёта давят на рубль, операции Минфина поддерживают, но порог USD/RUB не пройден",
       "impacts": {"lqdt": 0, "ofz": 0, "corporate": 0, "currency": 0, "stocks": 0}
     },
     {
