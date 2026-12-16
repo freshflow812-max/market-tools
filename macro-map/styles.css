@@ -124,13 +124,17 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .legend i { width: 13px; height: 2px; border-radius: 2px; }
 .legend-positive { background: var(--positive); }
 .legend-negative { background: var(--negative); }
+.legend-neutral { background: var(--neutral); }
 .map-actions .button { min-height: 34px; padding: 0 12px; font-size: 10px; }
 .map-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .9fr); gap: 54px; }
 .connections { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; pointer-events: none; }
-.connection-path { fill: none; stroke-width: 1.5; opacity: .28; transition: opacity .22s, stroke-width .22s; }
+.connection-path { fill: none; stroke-width: 1.5; opacity: .38; transition: opacity .22s, stroke-width .22s; }
 .connection-path.positive { stroke: var(--positive); }
 .connection-path.negative { stroke: var(--negative); }
-.connection-path.factor-path { stroke: #67809f; stroke-width: 1.2; }
+.connection-path.factor-path { stroke: #67809f; stroke-width: 1.5; }
+.connection-path.factor-path.positive { stroke: var(--positive); }
+.connection-path.factor-path.negative { stroke: var(--negative); }
+.connection-path.factor-path.neutral { stroke: var(--neutral); }
 .connection-path.is-active { opacity: .95; stroke-width: 2.1; }
 .connection-path.is-dimmed { opacity: .055; }
 .connection-label { font-size: 9px; font-weight: 750; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #0a1423; stroke-width: 4px; stroke-linejoin: round; opacity: .8; }
@@ -160,7 +164,17 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .map-card:hover { transform: translateY(-2px); border-color: var(--line-strong); background: rgba(24, 41, 65, .96); }
 .map-card.is-selected { border-color: rgba(114, 223, 209, .7); box-shadow: 0 0 0 1px rgba(114, 223, 209, .12), 0 12px 32px rgba(0, 0, 0, .2); }
 .map-card.is-related { border-color: rgba(114, 223, 209, .32); }
-.map-card.is-dimmed { opacity: .32; }
+.map-card.is-dimmed { opacity: .48; }
+.map-card[data-direction="positive"] { --direction-color: var(--positive); --direction-rgb: 114, 223, 209; }
+.map-card[data-direction="negative"] { --direction-color: var(--negative); --direction-rgb: 255, 139, 130; }
+.map-card[data-direction="neutral"] { --direction-color: var(--neutral); --direction-rgb: 143, 159, 181; }
+.factor-card[data-direction], .variable-card[data-direction], .asset-card[data-direction] {
+  border-left: 3px solid var(--direction-color);
+  background: linear-gradient(110deg, rgba(var(--direction-rgb), .12), rgba(var(--direction-rgb), .025) 58%, transparent), var(--surface);
+}
+.factor-card[data-direction] .card-label, .variable-card[data-direction] .card-label { color: var(--direction-color); }
+.map-card[data-direction].is-selected { border-color: var(--direction-color); box-shadow: 0 0 0 1px rgba(var(--direction-rgb), .18), 0 12px 32px rgba(0, 0, 0, .2); }
+.map-card[data-direction].is-related { border-color: rgba(var(--direction-rgb), .55); }
 .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .card-label { color: var(--muted); font-size: 9px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
 .card-date { color: var(--muted); font-size: 9px; white-space: nowrap; }
@@ -202,6 +216,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .weight-track { height: 3px; margin-top: 13px; overflow: hidden; border-radius: 3px; background: rgba(255, 255, 255, .065); }
 .weight-track i { display: block; height: 100%; border-radius: inherit; background: var(--asset-color); opacity: .8; }
 .asset-impact { margin-top: 10px; color: var(--muted); font-size: 9px; }
+.asset-impact.positive { color: var(--positive); }
+.asset-impact.negative { color: var(--negative); }
+.asset-impact.neutral { color: var(--muted-light); }
 .column-note { margin-top: 15px; color: #5f738e; font-size: 9px; text-align: center; }
 .portfolio-link { width: 100%; margin-top: 15px; padding: 12px; display: flex; justify-content: space-between; border: 0; border-radius: 10px; background: rgba(114, 223, 209, .065); color: var(--accent); cursor: pointer; font-size: 10px; }
 .empty-state { padding: 24px 16px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: 11px; line-height: 1.6; text-align: center; }

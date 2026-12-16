@@ -40,7 +40,7 @@
 
   function renderDrivers() {
     $("#factors").innerHTML = state.data.factors.length ? state.data.factors.map((factor) => `
-      <button ${cardAttributes("factor", factor.id)} data-variable-id="${factor.variableId}">
+      <button ${cardAttributes("factor", factor.id)} data-variable-id="${factor.variableId}" data-direction="${factor.direction}">
         <span class="card-topline">
           <span class="card-label">${factor.kind === "threshold" ? "ПЕРЕХОД ПОРОГА" : "СОБЫТИЕ"} · ${escapeHtml(factor.status)}</span>
           <span class="card-date">${escapeHtml(factor.date)}</span>
@@ -49,7 +49,7 @@
         <span class="card-description">${escapeHtml(factor.description)}</span>
         <span class="card-footer">
           <span class="source-tag">${escapeHtml(factor.source)}</span>
-          <span class="direction-icon ${factor.direction}">${arrow(factor.direction === "negative" ? -1 : 1)}</span>
+          <span class="direction-icon ${factor.direction}">${arrow(factor.direction === "negative" ? -1 : factor.direction === "positive" ? 1 : 0)}</span>
         </span>
       </button>
     `).join("") : `<div class="empty-state">На этой неделе подтверждённых факторов нет. Переменные продолжают работать самостоятельно.</div>`;
@@ -57,7 +57,7 @@
 
   function renderVariables() {
     $("#variables").innerHTML = state.data.variables.map((variable) => `
-      <button ${cardAttributes("variable", variable.id)}>
+      <button ${cardAttributes("variable", variable.id)} data-direction="${variable.direction}">
         <span class="card-topline">
           <span class="card-label">${escapeHtml(variable.label)}</span>
           <span class="change-pill ${variable.direction}">${escapeHtml(variable.change)}</span>
@@ -88,7 +88,7 @@
       const delta = weight - asset.baseWeight;
       const impact = assetImpact(asset.id);
       return `
-        <button ${cardAttributes("asset", asset.id)} style="--asset-color:${asset.color}">
+        <button ${cardAttributes("asset", asset.id)} style="--asset-color:${asset.color}" data-direction="${direction(impact.score)}">
           <span class="asset-main">
             <span class="asset-symbol">${escapeHtml(asset.symbol)}</span>
             <span class="asset-name">
@@ -101,7 +101,7 @@
             </span>
           </span>
           <span class="weight-track"><i style="width:${weight}%"></i></span>
-          <span class="asset-impact">${escapeHtml(impact.text)} · ${escapeHtml(asset.benchmark)} · модель ${asset.modelWeight}%</span>
+          <span class="asset-impact ${direction(impact.score)}">${escapeHtml(impact.text)} · ${escapeHtml(asset.benchmark)} · модель ${asset.modelWeight}%</span>
         </button>
       `;
     }).join("");
@@ -260,7 +260,7 @@
     state.data.factors.forEach((factor) => {
       const source = $(`#card-factor-${factor.id}`)?.getBoundingClientRect();
       const target = $(`#card-variable-${factor.variableId}`)?.getBoundingClientRect();
-      if (source && target) fragment.append(pathElement("connection-path factor-path", {
+      if (source && target) fragment.append(pathElement(`connection-path factor-path ${factor.direction}`, {
         factor: factor.id, variable: factor.variableId,
       }, curve(source, target, mapRect)));
     });
