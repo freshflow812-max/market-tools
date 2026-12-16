@@ -42,7 +42,7 @@
     $("#factors").innerHTML = state.data.factors.length ? state.data.factors.map((factor) => `
       <button ${cardAttributes("factor", factor.id)} data-variable-id="${factor.variableId}" data-direction="${factor.direction}">
         <span class="card-topline">
-          <span class="card-label">${factor.kind === "threshold" ? "ПЕРЕХОД ПОРОГА" : "СОБЫТИЕ"} · ${escapeHtml(factor.status)}</span>
+          <span class="card-label">${factor.kind === "threshold" ? "ПЕРЕХОД ПОРОГА" : "СОБЫТИЕ"}${factor.status ? ` · ${escapeHtml(factor.status)}` : ""}</span>
           <span class="card-date">${escapeHtml(factor.date)}</span>
         </span>
         <span class="card-title">${escapeHtml(factor.title)}</span>
@@ -52,7 +52,7 @@
           <span class="direction-icon ${factor.direction}">${arrow(factor.direction === "negative" ? -1 : factor.direction === "positive" ? 1 : 0)}</span>
         </span>
       </button>
-    `).join("") : `<div class="empty-state">На этой неделе подтверждённых факторов нет. Переменные продолжают работать самостоятельно.</div>`;
+    `).join("") : `<div class="empty-state">На этой неделе основных факторов нет. Переменные продолжают работать самостоятельно.</div>`;
   }
 
   function renderVariables() {
@@ -115,7 +115,7 @@
       return {
         factors: [factor.id],
         variables: [factor.variableId],
-        assets: factor.direction === "neutral" ? [] : state.data.edges.filter((edge) => edge.variableId === factor.variableId && edge.score !== 0).map((edge) => edge.assetId),
+        assets: factor.effective === false || factor.direction === "neutral" ? [] : state.data.edges.filter((edge) => edge.variableId === factor.variableId && edge.score !== 0).map((edge) => edge.assetId),
       };
     }
     if (selection.type === "variable") {
