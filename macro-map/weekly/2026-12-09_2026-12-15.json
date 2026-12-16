@@ -8,7 +8,7 @@
     "status": "test_review",
     "rawIfxItems": 4351,
     "candidateRows": 12,
-    "selectedFactors": 6,
+    "selectedFactors": 8,
     "selectedVariables": 4,
     "method": "Сначала новости и отбор важных, затем цепочка фактор → переменная → эффект → класс актива. Факторы объясняют переменные и не добавляют очки поверх их эффекта. Направление фактора не зависит от его текущей реализации.",
     "reviewNote": "Тестовая редакция. Карту обновлять только после согласования этой таблицы."
@@ -38,9 +38,17 @@
       "end": 83.51,
       "unit": "USD/bbl",
       "change": "−8,0%",
-      "threshold": "±3%",
+      "threshold": "±5%",
       "signal": "active",
       "definition": "Февральский фьючерс Brent на ICE; конечная точка внутридневная, не официальное закрытие",
+      "cumulativeRule": {
+        "windowWeeks": 4,
+        "minDownWeeks": 3,
+        "proposedThreshold": "−10% суммарно за 4 недели",
+        "status": "proposed",
+        "currentSignal": "not_calculated",
+        "note": "При одновременном недельном и накопительном сигнале это один фактор без двойных очков"
+      },
       "sources": [
         {"name": "Интерфакс: закрытие 08.12 $90,75", "url": "https://www.interfax.ru/world/1134571"},
         {"name": "Интерфакс: 15.12 18:12 мск $83,51", "ifxId": "779c5b21-6410-4b56-8670-196d8f6d5370"}
@@ -149,14 +157,14 @@
     {
       "id": "brent-threshold",
       "date": "2026-12-15",
-      "headline": "Brent превысила порог недельного снижения ±3%: меньше ожидаемой экспортной выручки",
+      "headline": "Brent превысила порог недельного снижения ±5%: меньше ожидаемой экспортной выручки",
       "kind": "threshold",
       "direction": "negative",
       "importance": "high",
       "selected": true,
       "mapRole": "derived_factor",
       "variableId": "usd-rub",
-      "selectionReason": "Переход порога создаёт валютный канал, противоположный операциям Минфина",
+      "selectionReason": "Недельное снижение 8,0% превысило порог 5%; накопительный сигнал за четыре недели будет рассчитываться отдельно без двойных очков",
       "source": {"name": "Расчёт по ряду Brent из этой таблицы", "variableId": "brent"},
       "verification": "verified",
       "factorState": "offset",
@@ -200,13 +208,17 @@
       "date": "2026-12-09",
       "headline": "ФРС повысила ставку на 25 б. п. до 4–4,25%",
       "kind": "event",
+      "direction": "negative",
       "importance": "high",
-      "selected": false,
-      "mapRole": "watchlist",
-      "variableId": null,
-      "selectionReason": "Не включать в текущую карту без отдельной переменной UST/RUCEU и измеренного порога; решение было ожидаемым",
+      "selected": true,
+      "mapRole": "pending_factor",
+      "variableId": "usd-rub",
+      "selectionReason": "Укрепление доллара означает ослабление рубля относительно него; USD/RUB вырос, но порог 1% не пройден, поэтому отдельного сигнала по активам пока нет",
+      "expectedEffect": "Укрепление доллара и ослабление рубля относительно него",
       "source": {"name": "Интерфакс", "url": "https://www.interfax.ru/world/1134531", "ifxId": "76e6b911-a8e9-4b8f-af07-5ea1276e1ab7"},
-      "verification": "verified"
+      "verification": "verified",
+      "factorState": "pending",
+      "addsScore": false
     },
     {
       "id": "eu-sanctions-22",
@@ -226,13 +238,17 @@
       "date": "2026-12-09",
       "headline": "Опрос ЦБ: прогноз средней ключевой ставки на 2027 год повышен до 13,5% с 12,8%",
       "kind": "expectation",
-      "importance": "medium",
-      "selected": false,
-      "mapRole": "secondary_detail",
+      "direction": "negative",
+      "importance": "high",
+      "selected": true,
+      "mapRole": "explanatory_factor",
       "variableId": "ofz-yields",
-      "selectionReason": "Вторичное ожидание, не решение ЦБ; два основных фактора ОФЗ уже выбраны, перенести в детали переменной",
+      "selectionReason": "Смещение консенсуса к более высокой ставке меняет ожидаемую траекторию ДКП и давит на цены ОФЗ",
+      "expectedEffect": "Более высокие ожидания ставки и давление на цены ОФЗ",
       "source": {"name": "Интерфакс / опрос ЦБ", "ifxId": "cd5d9cb3-8298-4c97-9f34-9b5db5caaf0e"},
-      "verification": "verified"
+      "verification": "verified",
+      "factorState": "active",
+      "addsScore": false
     },
     {
       "id": "sinopec-china-demand",
@@ -275,15 +291,15 @@
       "impacts": {"lqdt": 0, "ofz": 0, "corporate": 0, "currency": 0, "stocks": -2}
     },
     {
-      "factorIds": ["minfin-fx", "brent-threshold"],
+      "factorIds": ["minfin-fx", "brent-threshold", "fed-hike"],
       "variableId": "usd-rub",
-      "effect": "Курс рубля: без сигнала; противоположные факторы компенсируются",
+      "effect": "Курс рубля: без сигнала; ФРС и нефть давят на рубль, операции Минфина поддерживают, но порог USD/RUB не пройден",
       "impacts": {"lqdt": 0, "ofz": 0, "corporate": 0, "currency": 0, "stocks": 0}
     },
     {
-      "factorIds": ["minfin-floaters", "ofz-auctions-cancelled"],
+      "factorIds": ["minfin-floaters", "cbr-survey-rates", "ofz-auctions-cancelled"],
       "variableId": "ofz-yields",
-      "effect": "Рыночный результат ОФЗ и процентный канал для других активов; позитивный фактор отмены аукционов ещё не сработал, поскольку переменная движется в другую сторону",
+      "effect": "Смещение консенсуса ставки и размещения повышают процентное давление; позитивный фактор отмены аукционов ещё не сработал",
       "impacts": {"lqdt": 0, "ofz": 0, "corporate": -1, "currency": 0, "stocks": -1}
     }
   ]
