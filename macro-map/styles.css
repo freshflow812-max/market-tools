@@ -130,8 +130,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .connection-path { fill: none; stroke-width: 1.5; opacity: .28; transition: opacity .22s, stroke-width .22s; }
 .connection-path.positive { stroke: var(--positive); }
 .connection-path.negative { stroke: var(--negative); }
-.connection-path.neutral { stroke: var(--neutral); stroke-dasharray: 4 5; }
-.connection-path.factor-path { stroke: #67809f; stroke-width: 1.2; stroke-dasharray: 3 4; }
+.connection-path.factor-path { stroke: #67809f; stroke-width: 1.2; }
 .connection-path.is-active { opacity: .95; stroke-width: 2.1; }
 .connection-path.is-dimmed { opacity: .055; }
 .connection-label { font-size: 9px; font-weight: 750; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #0a1423; stroke-width: 4px; stroke-linejoin: round; opacity: .8; }

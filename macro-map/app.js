@@ -115,14 +115,14 @@
       return {
         factors: [factor.id],
         variables: [factor.variableId],
-        assets: state.data.edges.filter((edge) => edge.variableId === factor.variableId).map((edge) => edge.assetId),
+        assets: state.data.edges.filter((edge) => edge.variableId === factor.variableId && edge.score !== 0).map((edge) => edge.assetId),
       };
     }
     if (selection.type === "variable") {
       return {
         factors: state.data.factors.filter((factor) => factor.variableId === selection.id).map((factor) => factor.id),
         variables: [selection.id],
-        assets: state.data.edges.filter((edge) => edge.variableId === selection.id).map((edge) => edge.assetId),
+        assets: state.data.edges.filter((edge) => edge.variableId === selection.id && edge.score !== 0).map((edge) => edge.assetId),
       };
     }
     const variables = state.data.edges.filter((edge) => edge.assetId === selection.id && edge.score !== 0).map((edge) => edge.variableId);
@@ -141,7 +141,7 @@
         kicker: "КАК ЧИТАТЬ КАРТУ",
         title: "Выберите любой блок",
         description: "Карта подсветит всю цепочку: от фактора и измеряемой переменной до класса актива.",
-        mechanism: "Зелёные связи обозначают поддержку, красные — давление. Пунктир означает отсутствие самостоятельного сигнала.",
+        mechanism: "Зелёные связи обозначают поддержку, красные — давление. Отсутствие линии означает отсутствие самостоятельного сигнала.",
         source: "Методика",
         url: "HANDOFF.md",
       };
@@ -265,13 +265,14 @@
       }, curve(source, target, mapRect)));
     });
     state.data.edges.forEach((edge) => {
+      if (edge.score === 0) return;
       const source = $(`#card-variable-${edge.variableId}`)?.getBoundingClientRect();
       const target = $(`#card-asset-${edge.assetId}`)?.getBoundingClientRect();
       if (!source || !target) return;
       fragment.append(pathElement(`connection-path ${direction(edge.score)}`, {
         variable: edge.variableId, asset: edge.assetId,
       }, curve(source, target, mapRect)));
-      if (edge.score !== 0) fragment.append(labelElement(edge, source, target, mapRect));
+      fragment.append(labelElement(edge, source, target, mapRect));
     });
     svg.replaceChildren(fragment);
     updateConnectionClasses();
