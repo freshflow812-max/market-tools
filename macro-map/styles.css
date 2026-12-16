@@ -134,6 +134,11 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .connection-path.factor-path { stroke: #67809f; stroke-width: 1.2; stroke-dasharray: 3 4; }
 .connection-path.is-active { opacity: .95; stroke-width: 2.1; }
 .connection-path.is-dimmed { opacity: .055; }
+.connection-label { font-size: 9px; font-weight: 750; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #0a1423; stroke-width: 4px; stroke-linejoin: round; opacity: .8; }
+.connection-label.positive { fill: var(--positive); }
+.connection-label.negative { fill: var(--negative); }
+.connection-label.is-active { opacity: 1; }
+.connection-label.is-dimmed { opacity: .08; }
 .map-column { position: relative; z-index: 2; min-width: 0; }
 .column-heading { display: flex; gap: 12px; align-items: flex-start; min-height: 50px; margin-bottom: 18px; }
 .column-number { margin-top: 2px; color: #536b88; font-size: 10px; font-weight: 700; letter-spacing: .12em; }

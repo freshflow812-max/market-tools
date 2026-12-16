@@ -101,7 +101,7 @@
             </span>
           </span>
           <span class="weight-track"><i style="width:${weight}%"></i></span>
-          <span class="asset-impact">${escapeHtml(impact.text)} · модель ${asset.modelWeight}%</span>
+          <span class="asset-impact">${escapeHtml(impact.text)} · ${escapeHtml(asset.benchmark)} · модель ${asset.modelWeight}%</span>
         </button>
       `;
     }).join("");
@@ -191,7 +191,7 @@
   function updateConnectionClasses() {
     const selection = state.selection;
     const related = relatedForSelection();
-    $$(".connection-path").forEach((path) => {
+    $$(".connection-path, .connection-label").forEach((path) => {
       path.classList.remove("is-active", "is-dimmed");
       if (!selection) return;
       let active = false;
@@ -228,6 +228,17 @@
     return path;
   }
 
+  function labelElement(edge, source, target, mapRect) {
+    const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    label.setAttribute("class", `connection-label ${direction(edge.score)}`);
+    label.setAttribute("x", (source.right + target.left) / 2 - mapRect.left);
+    label.setAttribute("y", (source.top + source.height / 2 + target.top + target.height / 2) / 2 - mapRect.top - 5);
+    label.dataset.variable = edge.variableId;
+    label.dataset.asset = edge.assetId;
+    label.textContent = sign(edge.score);
+    return label;
+  }
+
   function curve(source, target, mapRect) {
     const x1 = source.right - mapRect.left;
     const y1 = source.top + source.height / 2 - mapRect.top;
@@ -256,9 +267,11 @@
     state.data.edges.forEach((edge) => {
       const source = $(`#card-variable-${edge.variableId}`)?.getBoundingClientRect();
       const target = $(`#card-asset-${edge.assetId}`)?.getBoundingClientRect();
-      if (source && target) fragment.append(pathElement(`connection-path ${direction(edge.score)}`, {
+      if (!source || !target) return;
+      fragment.append(pathElement(`connection-path ${direction(edge.score)}`, {
         variable: edge.variableId, asset: edge.assetId,
       }, curve(source, target, mapRect)));
+      if (edge.score !== 0) fragment.append(labelElement(edge, source, target, mapRect));
     });
     svg.replaceChildren(fragment);
     updateConnectionClasses();
@@ -387,7 +400,7 @@
       renderAssets();
       bindMap();
       bindPortfolio();
-      state.selection = { type: "variable", id: "inflation" };
+      state.selection = null;
       updateSelection();
       requestAnimationFrame(() => requestAnimationFrame(drawConnections));
       if (typeof ResizeObserver === "function") new ResizeObserver(drawConnections).observe($("#impact-map"));
