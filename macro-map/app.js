@@ -85,8 +85,9 @@
   }
 
   function renderVariables() {
-    $("#variables").innerHTML = state.data.variables.map((variable) => `
-      <button ${cardAttributes("variable", variable.id)} data-direction="${variable.direction}" data-parent-id="${variable.subVariableOf || ""}">
+    const observationsFor = (id) => state.data.variables.filter((item) => item.subVariableOf === id);
+    $("#variables").innerHTML = state.data.variables.filter((item) => !item.subVariableOf).map((variable) => `
+      <button ${cardAttributes("variable", variable.id)} data-direction="${variable.direction}">
         <span class="card-topline">
           <span class="card-label">${escapeHtml(variable.label)}</span>
           <span class="change-pill ${variable.direction}">${escapeHtml(variable.change)}</span>
@@ -98,6 +99,11 @@
           <span class="threshold-track"><i class="${variable.direction}" style="width:${Math.min(variable.strength, 100)}%"></i></span>
         </span>
         <span class="effect-line">${escapeHtml(variable.effect)}</span>
+        ${observationsFor(variable.id).map((observation) => `<span class="variable-observation">
+          <span class="observation-label">Индикатор изменения ожидания</span>
+          <span class="observation-value">${escapeHtml(observation.name)}: <strong>${escapeHtml(observation.displayValue)}</strong></span>
+          <span class="observation-period">${escapeHtml(observation.displayPrevious)}</span>
+        </span>`).join("")}
       </button>
     `).join("");
   }

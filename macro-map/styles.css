@@ -273,7 +273,11 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .weather-sun { fill: var(--warning); stroke: #ffe1a3; stroke-width: 1.5; }
 .weather-sun-rays { fill: none; stroke: var(--warning); stroke-width: 1.5; stroke-linecap: round; }
 .variable-card { padding: 12px 14px; }
-.variable-card[data-parent-id]:not([data-parent-id=""]) { margin-top: -7px; padding-top: 10px; border-top: 1px dashed var(--line-strong); border-radius: 0 0 14px 14px; background: rgba(13, 26, 44, .92); }
+.variable-observation { display: flex; flex-direction: column; gap: 4px; margin-top: 11px; padding-top: 10px; border-top: 1px dashed var(--line-strong); }
+.observation-label { color: var(--muted); font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+.observation-value { color: var(--muted-light); font-size: 10px; line-height: 1.45; }
+.observation-value strong { margin-left: 4px; color: var(--negative); font-size: 16px; font-weight: 600; }
+.observation-period { color: var(--muted); font-size: 9px; }
 .variable-card .card-topline { margin-bottom: 6px; }
 .variable-card .card-title { font-size: 12px; }
 .variable-value { margin: 8px 0 6px; }
