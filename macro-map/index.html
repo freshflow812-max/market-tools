@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Интерактивная карта влияния макрособытий и рыночных переменных на портфель.">
+  <title>Карта влияния — Пульс</title>
+  <link rel="stylesheet" href="styles.css?v=20261217-weather">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="На главную Пульса">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>ПУЛЬС<span class="brand-dot">.</span></span>
+    </a>
+    <div class="topbar-meta">
+      <span class="live-dot"></span>
+      <span>Еженедельный срез</span>
+      <time id="issue-date" datetime="2026-12-15">15 декабря 2026</time>
+    </div>
+    <button class="button button-primary" id="open-portfolio" type="button">
+      <span>Настроить портфель</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+    </button>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">MACRO MAP / 7 ДНЕЙ</p>
+        <h1>Связи, которые<br><span>движут портфелем.</span></h1>
+        <p class="hero-copy">От фактора к переменной, от переменной — к решению.<br> Нажмите на любой блок, чтобы увидеть цепочку влияния.</p>
+      </div>
+      <div class="hero-stats" aria-label="Сводка сигналов">
+        <div class="stat-card stat-signal"><strong id="signal-count">3</strong><span>активных<br>сигнала</span></div>
+        <div class="stat-card"><strong id="neutral-count">1</strong><span>переменная<br>в норме</span></div>
+        <div class="stat-card stat-balance"><strong>100<span>%</span></strong><span>сумма<br>весов</span></div>
+      </div>
+    </section>
+
+    <section class="map-section" aria-labelledby="map-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">ФОКУС НЕДЕЛИ · НЕ ПОЛНАЯ КАРТИНА</p>
+          <h2 id="map-title">Карта влияния</h2>
+        </div>
+        <div class="map-actions">
+          <span class="legend"><i class="legend-positive"></i>поддержка</span>
+          <span class="legend"><i class="legend-negative"></i>давление</span>
+          <span class="legend"><i class="legend-neutral"></i>нейтрально</span>
+          <a class="button button-ghost" href="weekly.csv" download>Таблица недели</a>
+          <button class="button button-ghost" id="reset-selection" type="button">Показать всё</button>
+        </div>
+      </div>
+
+      <div class="map-grid" id="impact-map">
+        <svg class="connections" id="connections" aria-hidden="true"></svg>
+        <section class="map-column factors-column" aria-labelledby="factors-title">
+          <div class="column-heading">
+            <span class="column-number">01</span>
+            <div><h3 id="factors-title">Факторы</h3><p>События и переходы порогов</p></div>
+          </div>
+          <div class="cards" id="factors"></div>
+          <div class="column-note">2–3 ключевых события · остальное — в таблице недели</div>
+        </section>
+
+        <section class="map-column variables-column" aria-labelledby="variables-title">
+          <div class="column-heading">
+            <span class="column-number">02</span>
+            <div><h3 id="variables-title">Переменные</h3><p>Что изменилось в цифрах</p></div>
+          </div>
+          <div class="cards" id="variables"></div>
+        </section>
+
+        <section class="map-column assets-column" aria-labelledby="assets-title">
+          <div class="column-heading">
+            <span class="column-number">03</span>
+            <div><h3 id="assets-title">Классы активов</h3><p>Где это отражается</p></div>
+          </div>
+          <div class="cards" id="assets"></div>
+          <button class="portfolio-link" id="open-portfolio-secondary" type="button">Проверить веса портфеля <span>→</span></button>
+        </section>
+      </div>
+    </section>
+
+    <section class="detail-panel" id="detail-panel" aria-live="polite">
+      <div class="detail-accent"></div>
+      <div class="detail-content">
+        <p class="section-kicker" id="detail-kicker"></p>
+        <h3 id="detail-title"></h3>
+        <p id="detail-description"></p>
+      </div>
+      <div class="detail-mechanism">
+        <span>Механизм влияния</span>
+        <p id="detail-mechanism"></p>
+      </div>
+      <a class="detail-source" id="detail-source" target="_blank" rel="noopener noreferrer">Источник <span>↗</span></a>
+    </section>
+
+    <section class="rate-section" aria-labelledby="rate-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">ОТДЕЛЬНЫЙ КОНТУР · СВЕТОФОР ДКП</p>
+          <h2 id="rate-title">Индикаторы ключевой ставки</h2>
+        </div>
+        <a class="detail-source" id="rate-source" href="https://github.com/freshflow812-max/corp-actions/actions/runs/49916783364" target="_blank" rel="noopener noreferrer">Расчёт 17.12.2026 <span>↗</span></a>
+      </div>
+      <div class="rate-summary" id="rate-summary"></div>
+      <div class="rate-grid" id="rate-indicators"></div>
+      <p class="rate-note">Инфляционные индикаторы и ожидания ставки служат общим аналитическим контуром для карты. Кредит, бюджет и рынок труда попадут в основную цепочку после задания периодов и порогов. Итоговый балл ДКП и вероятности свопов не добавляют очки и не меняют веса портфеля.</p>
+    </section>
+
+    <footer class="page-footer">
+      <p id="footer-note">Демонстрационный снимок на 15.12.2026. Не является инвестиционной рекомендацией.</p>
+      <p>Пять классов активов · шаг 1 п. п. · без золота</p>
+    </footer>
+  </main>
+
+  <dialog class="portfolio-dialog" id="portfolio-dialog">
+    <div class="dialog-header">
+      <div><p class="section-kicker">РЕШЕНИЕ НЕДЕЛИ</p><h2>Веса портфеля</h2></div>
+      <button class="icon-button" id="close-portfolio" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div class="portfolio-summary">
+      <div class="total-ring" id="total-ring"><strong id="weight-total">100%</strong><span>итого</span></div>
+      <div><h3>Пять позиций, один баланс</h3><p>Меняйте веса с шагом 1 п. п. Сумма должна оставаться равной 100%.</p></div>
+    </div>
+    <div class="weight-list" id="weight-list"></div>
+    <div class="decision-status" id="decision-status"></div>
+    <div class="dialog-actions">
+      <button class="button button-ghost" id="reset-weights" type="button">Модельные веса</button>
+      <button class="button button-primary" id="save-decision" type="button">Зафиксировать решение</button>
+    </div>
+    <p class="local-note">Решение сохраняется только на этом устройстве. Общий журнал решений будет подключён отдельно.</p>
+  </dialog>
+
+  <script src="app.js?v=20261217-rate-system" defer></script>
+</body>
+</html>

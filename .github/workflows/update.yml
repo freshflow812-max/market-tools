@@ -13,6 +13,7 @@ on:
     paths:
       - "app/**"
       - "tests/**"
+      - "macro-map/**"
       - ".github/workflows/update.yml"
   workflow_dispatch:
     inputs:
@@ -91,6 +92,9 @@ jobs:
         run: |
           python -m app.export_static --out _site --standalone
           python -m app.export_static --single _site/dividend-gap.html
+          cp -r macro-map _site/macro-map
+          test -f _site/macro-map/index.html
+          test -f _site/macro-map/data.json
 
       # Однофайловая версия доступна для скачивания на странице запуска (Summary → Artifacts).
       - uses: actions/upload-artifact@v4
