@@ -19,10 +19,10 @@
       "status": "Фактор недели",
       "direction": "negative",
       "horizon": "Неделя",
-      "variableId": "ofz-yields",
+      "variableId": "rate-expectations",
       "expectedVariable": null,
       "effective": true,
-      "description": "Более высокая ожидаемая ставка давит на цены ОФЗ; доходности ОФЗ-ПД выросли на 15 б. п."
+      "description": ""
     },
     {
       "id": "geopolitics-oil",
@@ -57,26 +57,46 @@
   ],
   "variables": [
     {
-      "id": "inflation",
-      "name": "Инфляция за неделю",
-      "label": "ЦЕНОВОЕ ДАВЛЕНИЕ",
-      "displayValue": "0,31%",
-      "displayPrevious": "0,19%",
-      "change": "+0,12 п. п.",
-      "threshold": "±0,05 п. п.",
+      "id": "rate-expectations",
+      "name": "Ожидаемая средняя ключевая ставка на 2027 год",
+      "label": "ОЖИДАНИЕ КЛЮЧЕВОЙ СТАВКИ",
+      "subVariableOf": null,
+      "displayValue": "13,5%",
+      "displayPrevious": "12,8%",
+      "change": "+0,7 п. п.",
+      "threshold": "смещение консенсуса",
       "strength": 100,
       "status": "active",
       "direction": "negative",
-      "source": "Росстат через Ведомости, 09.12.2026",
-      "url": "https://www.vedomosti.ru/economics/news/2026/12/09/1419416-inflyatsiya-uskorilas",
-      "effect": "Ставка дольше высокой",
-      "description": "Индекс потребительских цен Росстата за неделю. Период: 1–7.12 против 24–30.11. Изменение: +0,12 п. п.; порог ±0,05 п. п..",
-      "mechanism": "Ставка дольше высокой"
+      "source": "Банк России / опрос аналитиков, 09.12.2026",
+      "url": "https://www.cbr.ru/statistics/ddkp/mo_br/",
+      "effect": "Ключевая ставка высокая более долгий период",
+      "description": "Медианный прогноз аналитиков: ключевая ставка останется высокой более долгий период. Период: Опрос Банка России, 09.12.2026. Изменение: +0,7 п. п.; порог смещение консенсуса.",
+      "mechanism": "Ключевая ставка высокая более долгий период"
+    },
+    {
+      "id": "ofz-yields",
+      "name": "Доходности длинных ОФЗ-ПД",
+      "label": "РЕЗУЛЬТАТ ОФЗ · СТАВКА ДЛЯ ДРУГИХ АКТИВОВ",
+      "subVariableOf": "rate-expectations",
+      "displayValue": "+15 б. п.",
+      "displayPrevious": "04.12 → 10.12",
+      "change": "+15 б. п.",
+      "threshold": "±10 б. п. (допущение)",
+      "strength": 50,
+      "status": "observation",
+      "direction": "negative",
+      "source": "MOEX ISS, ОФЗ-ПД 04.12.2026 · MOEX ISS, ОФЗ-ПД 10.12.2026",
+      "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities.json?date=2026-12-04&iss.meta=off",
+      "effect": "Доходности длинных ОФЗ: рыночный показатель, а не отдельный сигнал для самих ОФЗ; репо и флоатеры имеют смешанный эффект",
+      "description": "Равновзвешенное среднее изменения YIELDCLOSE по 30 выпускам ОФЗ-ПД, присутствующим в обеих датах; рыночный показатель, а не отдельный сигнал для самих ОФЗ. Период: 04.12 → 10.12. Изменение: +15 б. п.; порог ±10 б. п. (допущение).",
+      "mechanism": "Доходности длинных ОФЗ: рыночный показатель, а не отдельный сигнал для самих ОФЗ; репо и флоатеры имеют смешанный эффект. Для самих ОФЗ это рыночный результат, а не дополнительный сигнал; для других активов — внешний процентный канал."
     },
     {
       "id": "brent",
       "name": "Нефть Brent, февральский фьючерс ICE",
       "label": "СЫРЬЕВОЙ КАНАЛ",
+      "subVariableOf": null,
       "displayValue": "$83,51",
       "displayPrevious": "$90,75",
       "change": "−8,0%",
@@ -94,6 +114,7 @@
       "id": "usd-rub",
       "name": "USD/RUB, официальный курс ЦБ",
       "label": "ВАЛЮТНЫЙ КАНАЛ",
+      "subVariableOf": null,
       "displayValue": "₽83,4818",
       "displayPrevious": "₽83,2502",
       "change": "+0,28%",
@@ -108,21 +129,22 @@
       "mechanism": "Курс рубля: без сигнала; месячное сокращение текущего счёта давит, его накопленный рост и операции Минфина поддерживают рубль, но порог USD/RUB не пройден"
     },
     {
-      "id": "ofz-yields",
-      "name": "Доходности ОФЗ-ПД",
-      "label": "РЕЗУЛЬТАТ ОФЗ · СТАВКА ДЛЯ ДРУГИХ АКТИВОВ",
-      "displayValue": "+15 б. п.",
-      "displayPrevious": "04.12 → 10.12",
-      "change": "+15 б. п.",
-      "threshold": "±10 б. п. (допущение)",
+      "id": "inflation",
+      "name": "Инфляция за неделю",
+      "label": "ЦЕНОВОЕ ДАВЛЕНИЕ",
+      "subVariableOf": null,
+      "displayValue": "0,31%",
+      "displayPrevious": "0,19%",
+      "change": "+0,12 п. п.",
+      "threshold": "±0,05 п. п.",
       "strength": 100,
       "status": "active",
       "direction": "negative",
-      "source": "MOEX ISS, ОФЗ-ПД 04.12.2026 · MOEX ISS, ОФЗ-ПД 10.12.2026",
-      "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities.json?date=2026-12-04&iss.meta=off",
-      "effect": "Смещение консенсуса ставки повышает процентное давление; репо и флоатеры имеют смешанный эффект",
-      "description": "Равновзвешенное среднее изменения YIELDCLOSE по 30 выпускам ОФЗ-ПД, присутствующим в обеих датах; 4 и 10 декабря. Период: 04.12 → 10.12. Изменение: +15 б. п.; порог ±10 б. п. (допущение).",
-      "mechanism": "Смещение консенсуса ставки повышает процентное давление; репо и флоатеры имеют смешанный эффект. Для самих ОФЗ это рыночный результат, а не дополнительный сигнал; для других активов — внешний процентный канал."
+      "source": "Росстат через Ведомости, 09.12.2026",
+      "url": "https://www.vedomosti.ru/economics/news/2026/12/09/1419416-inflyatsiya-uskorilas",
+      "effect": "Ставка дольше высокой",
+      "description": "Индекс потребительских цен Росстата за неделю. Период: 1–7.12 против 24–30.11. Изменение: +0,12 п. п.; порог ±0,05 п. п..",
+      "mechanism": "Ставка дольше высокой"
     }
   ],
   "assets": [
@@ -184,34 +206,64 @@
   ],
   "edges": [
     {
-      "variableId": "inflation",
+      "variableId": "rate-expectations",
       "assetId": "lqdt",
-      "score": 1,
-      "rationale": "Ставка дольше высокой"
+      "score": 0,
+      "rationale": "Нет самостоятельного сигнала"
     },
     {
-      "variableId": "inflation",
+      "variableId": "rate-expectations",
       "assetId": "ofz",
-      "score": -2,
-      "rationale": "Ставка дольше высокой"
+      "score": -1,
+      "rationale": "Ключевая ставка высокая более долгий период"
     },
     {
-      "variableId": "inflation",
+      "variableId": "rate-expectations",
       "assetId": "corporate",
       "score": -1,
-      "rationale": "Ставка дольше высокой"
+      "rationale": "Ключевая ставка высокая более долгий период"
     },
     {
-      "variableId": "inflation",
+      "variableId": "rate-expectations",
       "assetId": "currency",
       "score": 0,
       "rationale": "Нет самостоятельного сигнала"
     },
     {
-      "variableId": "inflation",
+      "variableId": "rate-expectations",
       "assetId": "stocks",
       "score": -1,
-      "rationale": "Ставка дольше высокой"
+      "rationale": "Ключевая ставка высокая более долгий период"
+    },
+    {
+      "variableId": "ofz-yields",
+      "assetId": "lqdt",
+      "score": 0,
+      "rationale": "Порог не превышен"
+    },
+    {
+      "variableId": "ofz-yields",
+      "assetId": "ofz",
+      "score": 0,
+      "rationale": "Порог не превышен"
+    },
+    {
+      "variableId": "ofz-yields",
+      "assetId": "corporate",
+      "score": 0,
+      "rationale": "Порог не превышен"
+    },
+    {
+      "variableId": "ofz-yields",
+      "assetId": "currency",
+      "score": 0,
+      "rationale": "Порог не превышен"
+    },
+    {
+      "variableId": "ofz-yields",
+      "assetId": "stocks",
+      "score": 0,
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "brent",
@@ -274,34 +326,34 @@
       "rationale": "Порог не превышен"
     },
     {
-      "variableId": "ofz-yields",
+      "variableId": "inflation",
       "assetId": "lqdt",
-      "score": 0,
-      "rationale": "Нет самостоятельного сигнала"
+      "score": 1,
+      "rationale": "Ставка дольше высокой"
     },
     {
-      "variableId": "ofz-yields",
+      "variableId": "inflation",
       "assetId": "ofz",
-      "score": 0,
-      "rationale": "Нет самостоятельного сигнала"
+      "score": -2,
+      "rationale": "Ставка дольше высокой"
     },
     {
-      "variableId": "ofz-yields",
+      "variableId": "inflation",
       "assetId": "corporate",
       "score": -1,
-      "rationale": "Смещение консенсуса ставки повышает процентное давление; репо и флоатеры имеют смешанный эффект"
+      "rationale": "Ставка дольше высокой"
     },
     {
-      "variableId": "ofz-yields",
+      "variableId": "inflation",
       "assetId": "currency",
       "score": 0,
       "rationale": "Нет самостоятельного сигнала"
     },
     {
-      "variableId": "ofz-yields",
+      "variableId": "inflation",
       "assetId": "stocks",
       "score": -1,
-      "rationale": "Смещение консенсуса ставки повышает процентное давление; репо и флоатеры имеют смешанный эффект"
+      "rationale": "Ставка дольше высокой"
     }
   ],
   "variableLinks": [

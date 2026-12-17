@@ -9,7 +9,7 @@
     "rawIfxItems": 4351,
     "candidateRows": 14,
     "selectedFactors": 9,
-    "selectedVariables": 4,
+    "selectedVariables": 5,
     "focusFactorIds": [
       "cbr-survey-rates",
       "geopolitics-oil",
@@ -21,23 +21,51 @@
   },
   "variables": [
     {
-      "id": "inflation",
-      "name": "Инфляция за неделю",
-      "period": "1–7.12 против 24–30.11",
-      "start": 0.19,
-      "end": 0.31,
+      "id": "rate-expectations",
+      "name": "Ожидаемая средняя ключевая ставка на 2027 год",
+      "period": "Опрос Банка России, 09.12.2026",
+      "start": 12.8,
+      "end": 13.5,
       "unit": "%",
-      "change": "+0,12 п. п.",
-      "threshold": "±0,05 п. п.",
+      "change": "+0,7 п. п.",
+      "threshold": "смещение консенсуса",
       "signal": "active",
-      "definition": "Индекс потребительских цен Росстата за неделю",
+      "direction": "negative",
+      "definition": "Медианный прогноз аналитиков: ключевая ставка останется высокой более долгий период",
       "sources": [
         {
-          "name": "Росстат через Ведомости, 09.12.2026",
-          "url": "https://www.vedomosti.ru/economics/news/2026/12/09/1419416-inflyatsiya-uskorilas"
+          "name": "Банк России / опрос аналитиков, 09.12.2026",
+          "url": "https://www.cbr.ru/statistics/ddkp/mo_br/",
+          "ifxId": "cd5d9cb3-8298-4c97-9f34-9b5db5caaf0e"
         }
       ],
       "verified": true
+    },
+    {
+      "id": "ofz-yields",
+      "name": "Доходности длинных ОФЗ-ПД",
+      "subVariableOf": "rate-expectations",
+      "period": "04.12 → 10.12",
+      "start": null,
+      "end": null,
+      "unit": "bp",
+      "change": "+15 б. п.",
+      "threshold": "±10 б. п. (допущение)",
+      "signal": "observation",
+      "direction": "negative",
+      "definition": "Равновзвешенное среднее изменения YIELDCLOSE по 30 выпускам ОФЗ-ПД, присутствующим в обеих датах; рыночный показатель, а не отдельный сигнал для самих ОФЗ",
+      "sources": [
+        {
+          "name": "MOEX ISS, ОФЗ-ПД 04.12.2026",
+          "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities.json?date=2026-12-04&iss.meta=off"
+        },
+        {
+          "name": "MOEX ISS, ОФЗ-ПД 10.12.2026",
+          "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities.json?date=2026-12-10&iss.meta=off"
+        }
+      ],
+      "verified": true,
+      "replacesV19Value": "+18 б. п. без опубликованного состава корзины"
     },
     {
       "id": "brent",
@@ -94,28 +122,23 @@
       "verified": true
     },
     {
-      "id": "ofz-yields",
-      "name": "Доходности ОФЗ-ПД",
-      "period": "04.12 → 10.12",
-      "start": null,
-      "end": null,
-      "unit": "bp",
-      "change": "+15 б. п.",
-      "threshold": "±10 б. п. (допущение)",
+      "id": "inflation",
+      "name": "Инфляция за неделю",
+      "period": "1–7.12 против 24–30.11",
+      "start": 0.19,
+      "end": 0.31,
+      "unit": "%",
+      "change": "+0,12 п. п.",
+      "threshold": "±0,05 п. п.",
       "signal": "active",
-      "definition": "Равновзвешенное среднее изменения YIELDCLOSE по 30 выпускам ОФЗ-ПД, присутствующим в обеих датах; 4 и 10 декабря",
+      "definition": "Индекс потребительских цен Росстата за неделю",
       "sources": [
         {
-          "name": "MOEX ISS, ОФЗ-ПД 04.12.2026",
-          "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities.json?date=2026-12-04&iss.meta=off"
-        },
-        {
-          "name": "MOEX ISS, ОФЗ-ПД 10.12.2026",
-          "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities.json?date=2026-12-10&iss.meta=off"
+          "name": "Росстат через Ведомости, 09.12.2026",
+          "url": "https://www.vedomosti.ru/economics/news/2026/12/09/1419416-inflyatsiya-uskorilas"
         }
       ],
-      "verified": true,
-      "replacesV19Value": "+18 б. п. без опубликованного состава корзины"
+      "verified": true
     }
   ],
   "news": [
@@ -343,8 +366,7 @@
       "importance": "high",
       "selected": true,
       "mapRole": "explanatory_factor",
-      "variableId": "ofz-yields",
-      "selectionReason": "Более высокая ожидаемая ставка давит на цены ОФЗ; доходности ОФЗ-ПД выросли на 15 б. п.",
+      "variableId": "rate-expectations",
       "source": {
         "name": "Банк России / опрос аналитиков",
         "url": "https://www.cbr.ru/statistics/ddkp/mo_br/",
@@ -435,18 +457,32 @@
     },
     {
       "factorIds": [
-        "minfin-floaters",
         "cbr-survey-rates"
       ],
       "pendingFactorIds": [],
-      "variableId": "ofz-yields",
-      "effect": "Смещение консенсуса ставки повышает процентное давление; репо и флоатеры имеют смешанный эффект",
+      "variableId": "rate-expectations",
+      "effect": "Ключевая ставка высокая более долгий период",
       "impacts": {
         "lqdt": 0,
-        "ofz": 0,
+        "ofz": -1,
         "corporate": -1,
         "currency": 0,
         "stocks": -1
+      }
+    },
+    {
+      "factorIds": [
+        "minfin-floaters"
+      ],
+      "pendingFactorIds": [],
+      "variableId": "ofz-yields",
+      "effect": "Доходности длинных ОФЗ: рыночный показатель, а не отдельный сигнал для самих ОФЗ; репо и флоатеры имеют смешанный эффект",
+      "impacts": {
+        "lqdt": 0,
+        "ofz": 0,
+        "corporate": 0,
+        "currency": 0,
+        "stocks": 0
       }
     }
   ]

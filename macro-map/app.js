@@ -86,7 +86,7 @@
 
   function renderVariables() {
     $("#variables").innerHTML = state.data.variables.map((variable) => `
-      <button ${cardAttributes("variable", variable.id)} data-direction="${variable.direction}">
+      <button ${cardAttributes("variable", variable.id)} data-direction="${variable.direction}" data-parent-id="${variable.subVariableOf || ""}">
         <span class="card-topline">
           <span class="card-label">${escapeHtml(variable.label)}</span>
           <span class="change-pill ${variable.direction}">${escapeHtml(variable.change)}</span>
