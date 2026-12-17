@@ -8,7 +8,7 @@
     "status": "test_review",
     "rawIfxItems": 4351,
     "candidateRows": 13,
-    "selectedFactors": 9,
+    "selectedFactors": 8,
     "selectedVariables": 4,
     "method": "Сначала новости и отбор важных, затем цепочка фактор → переменная → эффект → класс актива. Факторы объясняют переменные и не добавляют очки поверх их эффекта. Направление фактора не зависит от его текущей реализации.",
     "reviewNote": "Тестовая редакция. Карту обновлять только после согласования этой таблицы."
@@ -234,8 +234,8 @@
       "kind": "event",
       "direction": "positive",
       "importance": "high",
-      "selected": true,
-      "mapRole": "pending_factor",
+      "selected": false,
+      "mapRole": "watchlist",
       "variableId": null,
       "expectedVariable": "Будущее предложение ОФЗ",
       "expectedEffect": "Снижение давления на ОФЗ",
@@ -413,11 +413,9 @@
         "minfin-floaters",
         "cbr-survey-rates"
       ],
-      "pendingFactorIds": [
-        "ofz-auctions-cancelled"
-      ],
+      "pendingFactorIds": [],
       "variableId": "ofz-yields",
-      "effect": "Смещение консенсуса ставки повышает процентное давление; репо и флоатеры имеют смешанный эффект, а пауза размещений остаётся отдельным позитивным ожиданием",
+      "effect": "Смещение консенсуса ставки повышает процентное давление; репо и флоатеры имеют смешанный эффект",
       "impacts": {
         "lqdt": 0,
         "ofz": 0,
