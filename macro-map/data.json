@@ -10,6 +10,21 @@
   },
   "factors": [
     {
+      "id": "cbr-survey-rates",
+      "kind": "expectation",
+      "title": "Опрос ЦБ: прогноз средней ключевой ставки на 2027 год повышен до 13,5% с 12,8%",
+      "date": "2026-12-09",
+      "source": "Банк России / опрос аналитиков",
+      "url": "https://www.cbr.ru/statistics/ddkp/mo_br/",
+      "status": "Фактор недели",
+      "direction": "negative",
+      "horizon": "Неделя",
+      "variableId": "ofz-yields",
+      "expectedVariable": null,
+      "effective": true,
+      "description": "Более высокая ожидаемая ставка давит на цены ОФЗ; доходности ОФЗ-ПД выросли на 15 б. п."
+    },
+    {
       "id": "geopolitics-oil",
       "kind": "event",
       "title": "Снижение риска односторонних ударов по Ирану уменьшило геополитическую премию в нефти",
@@ -38,21 +53,6 @@
       "expectedVariable": null,
       "effective": false,
       "description": "Укрепление доллара может ослабить рубль; порог USD/RUB ±1% пока не пройден"
-    },
-    {
-      "id": "cbr-survey-rates",
-      "kind": "expectation",
-      "title": "Опрос ЦБ: прогноз средней ключевой ставки на 2027 год повышен до 13,5% с 12,8%",
-      "date": "2026-12-09",
-      "source": "Банк России / опрос аналитиков",
-      "url": "https://www.cbr.ru/statistics/ddkp/mo_br/",
-      "status": "Фактор недели",
-      "direction": "negative",
-      "horizon": "Неделя",
-      "variableId": "ofz-yields",
-      "expectedVariable": null,
-      "effective": true,
-      "description": "Более высокая ожидаемая ставка давит на цены ОФЗ; доходности ОФЗ-ПД выросли на 15 б. п."
     }
   ],
   "variables": [
