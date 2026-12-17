@@ -128,16 +128,17 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .map-actions .button { min-height: 34px; padding: 0 12px; font-size: 10px; }
 .map-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .9fr); gap: 54px; }
 .connections { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; pointer-events: none; }
-.connection-path { fill: none; stroke-width: 1.5; opacity: .38; transition: opacity .22s, stroke-width .22s; }
+.connection-path { fill: none; stroke-width: 2.7; opacity: .82; filter: drop-shadow(0 0 3px rgba(255, 255, 255, .08)); transition: opacity .22s, stroke-width .22s; }
 .connection-path.positive { stroke: var(--positive); }
 .connection-path.negative { stroke: var(--negative); }
-.connection-path.factor-path { stroke: #67809f; stroke-width: 1.5; }
+.connection-path.factor-path { stroke: #7893b4; stroke-width: 2.4; }
 .connection-path.factor-path.positive { stroke: var(--positive); }
 .connection-path.factor-path.negative { stroke: var(--negative); }
 .connection-path.factor-path.neutral { stroke: var(--neutral); }
-.connection-path.is-active { opacity: .95; stroke-width: 2.1; }
-.connection-path.is-dimmed { opacity: .055; }
-.connection-label { font-size: 9px; font-weight: 750; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #0a1423; stroke-width: 4px; stroke-linejoin: round; opacity: .8; }
+.connection-path.variable-path { stroke-width: 3.4; }
+.connection-path.is-active { opacity: 1; stroke-width: 4; }
+.connection-path.is-dimmed { opacity: .07; }
+.connection-label { font-size: 10px; font-weight: 750; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #0a1423; stroke-width: 5px; stroke-linejoin: round; opacity: .95; }
 .connection-label.positive { fill: var(--positive); }
 .connection-label.negative { fill: var(--negative); }
 .connection-label.is-active { opacity: 1; }
@@ -259,6 +260,34 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .decision-status.success { color: var(--positive); }
 .dialog-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 15px; }
 .local-note { margin: 17px 0 0; color: #637891; font-size: 9px; line-height: 1.5; text-align: center; }
+
+.factor-card { overflow: hidden; }
+.factor-card .card-topline { padding-right: 82px; }
+.factor-card .card-title, .factor-card .card-description { padding-right: 70px; }
+.factor-weather { position: absolute; top: 8px; right: 12px; width: 72px; height: 54px; pointer-events: none; }
+.weather-icon { overflow: visible; }
+.weather-cloud { fill: #3c4a5e; stroke: #7c8da3; stroke-width: 1.5; }
+.weather-icon.negative .weather-cloud { fill: #463b4a; stroke: var(--negative); }
+.weather-icon.positive .weather-cloud { fill: #254c51; stroke: var(--positive); }
+.weather-rain { fill: none; stroke: var(--negative); stroke-width: 3; stroke-linecap: round; }
+.weather-sun { fill: var(--warning); stroke: #ffe1a3; stroke-width: 1.5; }
+.weather-sun-rays { fill: none; stroke: var(--warning); stroke-width: 1.5; stroke-linecap: round; }
+.variable-card { padding: 12px 14px; }
+.variable-card .card-topline { margin-bottom: 6px; }
+.variable-card .card-title { font-size: 12px; }
+.variable-value { margin: 8px 0 6px; }
+.variable-value strong { font-size: 21px; }
+.variable-value span { font-size: 10px; }
+.effect-line { margin-top: 10px; padding-top: 9px; font-size: 9px; }
+.threshold { margin-top: 9px; }
+.asset-card { overflow: hidden; }
+.asset-main, .weight-track, .asset-impact { position: relative; z-index: 1; }
+.asset-weather { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.asset-contours { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .42; }
+.asset-contours path { fill: none; stroke: #7f95ae; stroke-width: 1; }
+.asset-weather.negative .asset-contours path { stroke: var(--negative); }
+.asset-weather.positive .asset-contours path { stroke: var(--positive); }
+.asset-weather .weather-icon { position: absolute; right: 7px; bottom: 1px; width: 58px; height: 44px; opacity: .68; }
 
 @media (max-width: 1180px) {
   .hero { align-items: flex-start; }

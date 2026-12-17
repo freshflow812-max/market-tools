@@ -39,6 +39,23 @@
     return `type="button" class="map-card ${type}-card" data-type="${type}" data-id="${id}" id="card-${type}-${id}"`;
   }
 
+  function weatherIcon(tone) {
+    const rain = tone === "negative" ? '<path d="M29 57l-4 9M49 57l-4 9M69 57l-4 9" class="weather-rain"/>' : "";
+    const sun = tone === "positive" ? '<circle cx="72" cy="16" r="9" class="weather-sun"/><path d="M72 0v4M72 28v4M56 16h-4M92 16h-4M61 5l-3-3M83 27l3 3M61 27l-3 3M83 5l3-3" class="weather-sun-rays"/>' : "";
+    return `<svg class="weather-icon ${tone}" viewBox="0 0 96 72" aria-hidden="true">
+      ${sun}<path class="weather-cloud" d="M22 54h49c13 0 21-7 21-16s-8-16-18-16C70 11 62 4 51 4 37 4 28 14 26 27 13 27 5 33 5 42c0 8 7 12 17 12z"/>${rain}
+    </svg>`;
+  }
+
+  function assetWeather(tone) {
+    return `<span class="asset-weather ${tone}" aria-hidden="true"><svg class="asset-contours" viewBox="0 0 220 100" preserveAspectRatio="xMaxYMid slice">
+      <path d="M-20 83C25 31 66 112 124 63s97-23 128-50"/>
+      <path d="M-20 95C25 43 66 124 124 75s97-23 128-50"/>
+      <path d="M-20 69C25 17 66 98 124 49s97-23 128-50"/>
+      <path d="M-20 57C25 5 66 86 124 37s97-23 128-50"/>
+    </svg>${weatherIcon(tone)}</span>`;
+  }
+
   function renderMeta() {
     const [year, month, day] = state.data.meta.date.split("-").map(Number);
     const months = ("января февраля марта апреля мая июня июля августа сентября октября ноября декабря").split(" ");
@@ -52,6 +69,7 @@
   function renderDrivers() {
     $("#factors").innerHTML = state.data.factors.length ? state.data.factors.map((factor) => `
       <button ${cardAttributes("factor", factor.id)} data-variable-id="${factor.variableId}" data-direction="${factor.direction}">
+        <span class="factor-weather">${weatherIcon(factor.direction)}</span>
         <span class="card-topline">
           <span class="card-label">${factorKind(factor)}${factor.status ? ` · ${escapeHtml(factor.status)}` : ""}</span>
           <span class="card-date">${escapeHtml(factor.date)}</span>
@@ -125,6 +143,7 @@
       const impact = assetImpact(asset.id);
       return `
         <button ${cardAttributes("asset", asset.id)} style="--asset-color:${asset.color}" data-direction="${direction(impact.score)}">
+          ${assetWeather(direction(impact.score))}
           <span class="asset-main">
             <span class="asset-symbol">${escapeHtml(asset.symbol)}</span>
             <span class="asset-name">
@@ -281,8 +300,27 @@
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     path.setAttribute("class", className);
     path.setAttribute("d", d);
+    const tone = ["positive", "negative", "neutral"].find((item) => className.split(" ").includes(item));
+    if (tone) path.setAttribute("marker-end", `url(#weather-arrow-${tone})`);
     Object.entries(dataset).forEach(([key, value]) => { path.dataset[key] = value; });
     return path;
+  }
+
+  function arrowMarker(tone) {
+    const marker = document.createElementNS("http://www.w3.org/2000/svg", "marker");
+    marker.setAttribute("id", `weather-arrow-${tone}`);
+    marker.setAttribute("viewBox", "0 0 10 10");
+    marker.setAttribute("refX", 8);
+    marker.setAttribute("refY", 5);
+    marker.setAttribute("markerWidth", 8);
+    marker.setAttribute("markerHeight", 8);
+    marker.setAttribute("orient", "auto");
+    marker.setAttribute("markerUnits", "userSpaceOnUse");
+    const arrowhead = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    arrowhead.setAttribute("d", "M 0 0 L 10 5 L 0 10 z");
+    arrowhead.setAttribute("fill", tone === "positive" ? "#72dfd1" : tone === "negative" ? "#ff8b82" : "#8f9fb5");
+    marker.append(arrowhead);
+    return marker;
   }
 
   function labelElement(edge, source, target, mapRect) {
@@ -334,6 +372,7 @@
     const mapRect = $("#impact-map").getBoundingClientRect();
     svg.setAttribute("viewBox", `0 0 ${mapRect.width} ${mapRect.height}`);
     const fragment = document.createDocumentFragment();
+    ["positive", "negative", "neutral"].forEach((tone) => fragment.append(arrowMarker(tone)));
     state.data.factors.forEach((factor) => {
       const source = $(`#card-factor-${factor.id}`)?.getBoundingClientRect();
       const target = $(`#card-variable-${factor.variableId}`)?.getBoundingClientRect();
