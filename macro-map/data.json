@@ -303,5 +303,13 @@
       "score": -1,
       "rationale": "Смещение консенсуса ставки повышает процентное давление; репо и флоатеры имеют смешанный эффект"
     }
+  ],
+  "variableLinks": [
+    {
+      "sourceVariableId": "brent",
+      "targetVariableId": "usd-rub",
+      "direction": "negative",
+      "label": "Порог ±5%"
+    }
   ]
 }

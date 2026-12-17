@@ -143,22 +143,39 @@
     }).join("");
   }
 
+  function variableChain(ids) {
+    const chain = new Set(ids);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      (state.data.variableLinks || []).forEach((link) => {
+        if (chain.has(link.sourceVariableId) && !chain.has(link.targetVariableId)) {
+          chain.add(link.targetVariableId);
+          changed = true;
+        }
+      });
+    }
+    return [...chain];
+  }
+
   function relatedForSelection() {
     const selection = state.selection;
     if (!selection) return { factors: [], variables: [], assets: [] };
     if (selection.type === "factor") {
       const factor = byId(state.data.factors, selection.id);
+      const variables = variableChain(factor.variableId ? [factor.variableId] : []);
       return {
         factors: [factor.id],
-        variables: factor.variableId ? [factor.variableId] : [],
-        assets: factor.effective === false || factor.direction === "neutral" || !factor.variableId ? [] : state.data.edges.filter((edge) => edge.variableId === factor.variableId && edge.score !== 0).map((edge) => edge.assetId),
+        variables,
+        assets: factor.effective === false || factor.direction === "neutral" || !factor.variableId ? [] : state.data.edges.filter((edge) => variables.includes(edge.variableId) && edge.score !== 0).map((edge) => edge.assetId),
       };
     }
     if (selection.type === "variable") {
+      const variables = variableChain([selection.id]);
       return {
         factors: state.data.factors.filter((factor) => factor.variableId === selection.id).map((factor) => factor.id),
-        variables: [selection.id],
-        assets: state.data.edges.filter((edge) => edge.variableId === selection.id && edge.score !== 0).map((edge) => edge.assetId),
+        variables,
+        assets: state.data.edges.filter((edge) => variables.includes(edge.variableId) && edge.score !== 0).map((edge) => edge.assetId),
       };
     }
     const variables = state.data.edges.filter((edge) => edge.assetId === selection.id && edge.score !== 0).map((edge) => edge.variableId);
@@ -236,6 +253,8 @@
       if (path.classList.contains("factor-path")) {
         const variableId = path.dataset.variable;
         active = related.factors.includes(path.dataset.factor) && related.variables.includes(variableId);
+      } else if (path.classList.contains("variable-path")) {
+        active = related.variables.includes(path.dataset.sourceVariable) && related.variables.includes(path.dataset.targetVariable);
       } else {
         active = related.variables.includes(path.dataset.variable) && related.assets.includes(path.dataset.asset);
       }
@@ -286,6 +305,26 @@
     return `M ${x1} ${y1} C ${x1 + bend} ${y1}, ${x2 - bend} ${y2}, ${x2} ${y2}`;
   }
 
+  function verticalCurve(source, target, mapRect) {
+    const x1 = source.left + source.width / 2 - mapRect.left;
+    const y1 = source.bottom - mapRect.top;
+    const x2 = target.left + target.width / 2 - mapRect.left;
+    const y2 = target.top - mapRect.top;
+    const bend = Math.max(25, Math.abs(y2 - y1) * .55);
+    return `M ${x1} ${y1} C ${x1} ${y1 + bend}, ${x2} ${y2 - bend}, ${x2} ${y2}`;
+  }
+
+  function variableLabelElement(link, source, target, mapRect) {
+    const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    label.setAttribute("class", `connection-label variable-path ${link.direction}`);
+    label.setAttribute("x", (source.left + target.left) / 2 + source.width / 2 - mapRect.left + 12);
+    label.setAttribute("y", (source.bottom + target.top) / 2 - mapRect.top - 4);
+    label.dataset.sourceVariable = link.sourceVariableId;
+    label.dataset.targetVariable = link.targetVariableId;
+    label.textContent = link.label;
+    return label;
+  }
+
   function drawConnections() {
     const svg = $("#connections");
     if (!state.data || window.matchMedia("(max-width: 900px)").matches) {
@@ -301,6 +340,15 @@
       if (source && target) fragment.append(pathElement(`connection-path factor-path ${factor.direction}`, {
         factor: factor.id, variable: factor.variableId,
       }, curve(source, target, mapRect)));
+    });
+    (state.data.variableLinks || []).forEach((link) => {
+      const source = $(`#card-variable-${link.sourceVariableId}`)?.getBoundingClientRect();
+      const target = $(`#card-variable-${link.targetVariableId}`)?.getBoundingClientRect();
+      if (!source || !target) return;
+      fragment.append(pathElement(`connection-path variable-path ${link.direction}`, {
+        sourceVariable: link.sourceVariableId, targetVariable: link.targetVariableId,
+      }, verticalCurve(source, target, mapRect)));
+      fragment.append(variableLabelElement(link, source, target, mapRect));
     });
     state.data.edges.forEach((edge) => {
       if (edge.score === 0) return;
