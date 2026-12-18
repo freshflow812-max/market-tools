@@ -14,16 +14,20 @@ INSTRUMENTS = {
     "RUCBTRNS": {"path": "history/engines/stock/markets/index/securities/RUCBTRNS.json", "decimals": 2},
     "RUCEU": {"path": "history/engines/stock/markets/index/securities/RUCEU.json", "decimals": 2},
     "MCFTR": {"path": "history/engines/stock/markets/index/securities/MCFTR.json", "decimals": 2},
-    "LQDT": {"path": "history/engines/stock/markets/shares/boards/TQBR/securities/LQDT.json", "decimals": 6},
+    "LQDT": {
+        "path": "history/engines/stock/markets/shares/boards/TQBR/securities/LQDT.json",
+        "fallbackPath": "history/engines/stock/markets/shares/boards/TQTF/securities/LQDT.json",
+        "decimals": 6,
+    },
 }
 
 
-def history(secid, date_from, date_to):
+def history_path(path, date_from, date_to):
     rows = []
     start = 0
     while True:
         params = {"iss.meta": "off", "from": date_from, "till": date_to, "start": start, "history.columns": "TRADEDATE,CLOSE"}
-        response = get(f"{ISS_URL}/{INSTRUMENTS[secid]['path']}", params)
+        response = get(f"{ISS_URL}/{path}", params)
         block = response.json()["history"]
         part = [dict(zip(block["columns"], row)) for row in block["data"]]
         rows.extend((row["TRADEDATE"], row["CLOSE"]) for row in part if row["CLOSE"] is not None)
@@ -33,8 +37,19 @@ def history(secid, date_from, date_to):
     return rows
 
 
+def history(secid, date_from, date_to):
+    return history_path(INSTRUMENTS[secid]["path"], date_from, date_to)
+
+
 def collect(date_from, date_to):
-    return {secid: dict(history(secid, date_from, date_to)) for secid in INSTRUMENTS}
+    series = {}
+    for secid, config in INSTRUMENTS.items():
+        values = dict(history(secid, date_from, date_to))
+        if config.get("fallbackPath"):
+            fallback = dict(history_path(config["fallbackPath"], date_from, date_to))
+            values = {**fallback, **values}
+        series[secid] = values
+    return series
 
 
 def write_csv(path, series, last_day):
@@ -51,11 +66,20 @@ def write_csv(path, series, last_day):
     return dates
 
 
-def write_sources(path, date_from, date_to):
-    lines = []
+def source_url(path, date_from, date_to):
+    params = urllib.parse.urlencode({"iss.meta": "off", "from": date_from, "till": date_to, "history.columns": "TRADEDATE,CLOSE"})
+    return f"{ISS_URL}/{path}?{params}"
+
+
+def write_sources(path, date_from, date_to, retrieved_at=None):
+    if retrieved_at is None:
+        retrieved_at = dt.datetime.now(dt.timezone.utc).astimezone(dt.timezone(dt.timedelta(hours=3))).isoformat(timespec="seconds")
+    lines = [f"Время выгрузки: {retrieved_at} (Europe/Moscow)"]
     for secid, config in INSTRUMENTS.items():
-        params = urllib.parse.urlencode({"iss.meta": "off", "from": date_from, "till": date_to, "history.columns": "TRADEDATE,CLOSE"})
-        lines.append(f"{secid}: {ISS_URL}/{config['path']}?{params} ; сессия: основная")
+        lines.append(f"{secid}: {source_url(config['path'], date_from, date_to)} ; сессия: основная")
+        if config.get("fallbackPath"):
+            lines.append(f"{secid} (TQTF, только даты без CLOSE на TQBR): {source_url(config['fallbackPath'], date_from, date_to)} ; сессия: основная")
+    lines.append("LQDT: значения TQBR имеют приоритет; TQTF дополняет ранние даты; пропуски не интерполируются.")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

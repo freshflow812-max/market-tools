@@ -1,5 +1,8 @@
+Время выгрузки: 2026-12-18T11:37:23+03:00 (Europe/Moscow)
 RGBITR: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/RGBITR.json?iss.meta=off&from=2026-01-01&till=2026-12-18&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
 RUCBTRNS: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/RUCBTRNS.json?iss.meta=off&from=2026-01-01&till=2026-12-18&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
 RUCEU: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/RUCEU.json?iss.meta=off&from=2026-01-01&till=2026-12-18&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
 MCFTR: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/MCFTR.json?iss.meta=off&from=2026-01-01&till=2026-12-18&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
 LQDT: https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQBR/securities/LQDT.json?iss.meta=off&from=2026-01-01&till=2026-12-18&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
+LQDT (TQTF, только даты без CLOSE на TQBR): https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQTF/securities/LQDT.json?iss.meta=off&from=2026-01-01&till=2026-12-18&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
+LQDT: значения TQBR имеют приоритет; TQTF дополняет ранние даты; пропуски не интерполируются.
