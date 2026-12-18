@@ -416,7 +416,7 @@
       "effect": "Ставка дольше высокой",
       "impacts": {
         "lqdt": 1,
-        "ofz": -2,
+        "ofz": -1,
         "corporate": -1,
         "currency": 0,
         "stocks": -1
@@ -434,7 +434,7 @@
         "ofz": 0,
         "corporate": 0,
         "currency": 0,
-        "stocks": -2
+        "stocks": -1
       }
     },
     {

@@ -1,0 +1,49 @@
+name: "Данные MOEX: история цен активов"
+
+on:
+  workflow_dispatch:
+    inputs:
+      date_to:
+        description: Последняя дата выгрузки (YYYY-MM-DD); по умолчанию сегодня
+        type: string
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ISSUE_DATE: ${{ inputs.date_to }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Зависимости
+        run: pip install requests pytest
+
+      - name: Собрать историю MOEX
+        run: |
+          if [ -z "$ISSUE_DATE" ]; then ISSUE_DATE=$(date +%F); fi
+          python -m app.moex_history_export 2026-01-01 "$ISSUE_DATE" data/macro-map/history
+
+      - name: Проверить тесты
+        run: python -m pytest -q
+
+      - name: Сохранить CSV и источники
+        run: |
+          git config user.name "pulse-bot"
+          git config user.email "pulse-bot@users.noreply.github.com"
+          git add data/macro-map/history
+          if git diff --cached --quiet; then
+            echo "Изменений нет"
+            exit 0
+          fi
+          git commit -m "Обновить историю закрытий MOEX"
+          git push

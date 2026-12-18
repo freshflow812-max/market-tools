@@ -21,10 +21,6 @@
       <span>Еженедельный срез</span>
       <time id="issue-date" datetime="2026-12-15">15 декабря 2026</time>
     </div>
-    <button class="button button-primary" id="open-portfolio" type="button">
-      <span>Настроить портфель</span>
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-    </button>
   </header>
 
   <main class="shell">
@@ -32,12 +28,11 @@
       <div>
         <p class="eyebrow">MACRO MAP / 7 ДНЕЙ</p>
         <h1>Связи, которые<br><span>движут портфелем.</span></h1>
-        <p class="hero-copy">От фактора к переменной, от переменной — к решению.<br> Нажмите на любой блок, чтобы увидеть цепочку влияния.</p>
+        <p class="hero-copy">От фактора к переменной, от переменной — к влиянию.<br> Нажмите на любой блок, чтобы увидеть цепочку влияния.</p>
       </div>
       <div class="hero-stats" aria-label="Сводка сигналов">
         <div class="stat-card stat-signal"><strong id="signal-count">3</strong><span>активных<br>сигнала</span></div>
         <div class="stat-card"><strong id="neutral-count">1</strong><span>переменная<br>в норме</span></div>
-        <div class="stat-card stat-balance"><strong>100<span>%</span></strong><span>сумма<br>весов</span></div>
       </div>
     </section>
 
@@ -81,7 +76,6 @@
             <div><h3 id="assets-title">Классы активов</h3><p>Где это отражается</p></div>
           </div>
           <div class="cards" id="assets"></div>
-          <button class="portfolio-link" id="open-portfolio-secondary" type="button">Проверить веса портфеля <span>→</span></button>
         </section>
       </div>
     </section>
@@ -119,24 +113,6 @@
     </footer>
   </main>
 
-  <dialog class="portfolio-dialog" id="portfolio-dialog">
-    <div class="dialog-header">
-      <div><p class="section-kicker">РЕШЕНИЕ НЕДЕЛИ</p><h2>Веса портфеля</h2></div>
-      <button class="icon-button" id="close-portfolio" type="button" aria-label="Закрыть">×</button>
-    </div>
-    <div class="portfolio-summary">
-      <div class="total-ring" id="total-ring"><strong id="weight-total">100%</strong><span>итого</span></div>
-      <div><h3>Пять позиций, один баланс</h3><p>Меняйте веса с шагом 1 п. п. Сумма должна оставаться равной 100%.</p></div>
-    </div>
-    <div class="weight-list" id="weight-list"></div>
-    <div class="decision-status" id="decision-status"></div>
-    <div class="dialog-actions">
-      <button class="button button-ghost" id="reset-weights" type="button">Модельные веса</button>
-      <button class="button button-primary" id="save-decision" type="button">Зафиксировать решение</button>
-    </div>
-    <p class="local-note">Решение сохраняется только на этом устройстве. Общий журнал решений будет подключён отдельно.</p>
-  </dialog>
-
-  <script src="app.js?v=20261217-observation" defer></script>
+  <script src="app.js?v=20261217-public-clean" defer></script>
 </body>
 </html>

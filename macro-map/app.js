@@ -96,7 +96,6 @@
         <span class="variable-value"><strong>${escapeHtml(variable.displayValue)}</strong><span>пред. ${escapeHtml(variable.displayPrevious)}</span></span>
         <span class="threshold">
           <span>Порог ${escapeHtml(variable.threshold)}</span>
-          <span class="threshold-track"><i class="${variable.direction}" style="width:${Math.min(variable.strength, 100)}%"></i></span>
         </span>
         <span class="effect-line">${escapeHtml(variable.effect)}</span>
         ${observationsFor(variable.id).map((observation) => `<span class="variable-observation">
@@ -135,17 +134,15 @@
 
   function assetImpact(assetId) {
     const score = state.data.edges
-      .filter((edge) => edge.assetId === assetId && byId(state.data.variables, edge.variableId).status === "active")
-      .reduce((sum, edge) => sum + edge.score, 0);
-    if (score > 0) return { score, text: `Поддержка +${score}` };
-    if (score < 0) return { score, text: `Давление ${sign(score)}` };
+      .filter((edge) => edge.to === assetId && byId(state.data.variables, edge.from).status === "active")
+      .reduce((sum, edge) => sum + edge.sign, 0);
+    if (score > 0) return { score, text: "Поддержка" };
+    if (score < 0) return { score, text: "Давление" };
     return { score, text: "Нейтральный фон" };
   }
 
   function renderAssets() {
     $("#assets").innerHTML = state.data.assets.map((asset) => {
-      const weight = state.weights[asset.id];
-      const delta = weight - asset.baseWeight;
       const impact = assetImpact(asset.id);
       return `
         <button ${cardAttributes("asset", asset.id)} style="--asset-color:${asset.color}" data-direction="${direction(impact.score)}">
@@ -156,13 +153,8 @@
               <span class="card-title">${escapeHtml(asset.name)}</span>
               <span class="card-label">${escapeHtml(asset.label)}</span>
             </span>
-            <span class="asset-weight">
-              <strong>${weight}%</strong>
-              <span class="${direction(delta)}">${delta ? `${sign(delta)} п. п.` : "без изменений"}</span>
-            </span>
           </span>
-          <span class="weight-track"><i style="width:${weight}%"></i></span>
-          <span class="asset-impact ${direction(impact.score)}">${escapeHtml(impact.text)} · ${escapeHtml(asset.benchmark)} · модель ${asset.modelWeight}%</span>
+          <span class="asset-impact ${direction(impact.score)}">${escapeHtml(impact.text)} · ${escapeHtml(asset.benchmark)}</span>
         </button>
       `;
     }).join("");
@@ -192,7 +184,7 @@
       return {
         factors: [factor.id],
         variables,
-        assets: factor.effective === false || factor.direction === "neutral" || !factor.variableId ? [] : state.data.edges.filter((edge) => variables.includes(edge.variableId) && edge.score !== 0).map((edge) => edge.assetId),
+        assets: factor.effective === false || factor.direction === "neutral" || !factor.variableId ? [] : state.data.edges.filter((edge) => variables.includes(edge.from) && edge.sign !== 0).map((edge) => edge.to),
       };
     }
     if (selection.type === "variable") {
@@ -200,10 +192,10 @@
       return {
         factors: state.data.factors.filter((factor) => factor.variableId === selection.id).map((factor) => factor.id),
         variables,
-        assets: state.data.edges.filter((edge) => variables.includes(edge.variableId) && edge.score !== 0).map((edge) => edge.assetId),
+        assets: state.data.edges.filter((edge) => variables.includes(edge.from) && edge.sign !== 0).map((edge) => edge.to),
       };
     }
-    const variables = state.data.edges.filter((edge) => edge.assetId === selection.id && edge.score !== 0).map((edge) => edge.variableId);
+    const variables = state.data.edges.filter((edge) => edge.to === selection.id && edge.sign !== 0).map((edge) => edge.from);
     return {
       factors: state.data.factors.filter((factor) => variables.includes(factor.variableId)).map((factor) => factor.id),
       variables,
@@ -247,12 +239,12 @@
       };
     } else {
       const asset = byId(state.data.assets, selection.id);
-      const impacts = state.data.edges.filter((edge) => edge.assetId === asset.id && edge.score !== 0).map((edge) => {
-        const variable = byId(state.data.variables, edge.variableId);
-        return `${variable.name}: ${edge.rationale} (${sign(edge.score)})`;
+      const impacts = state.data.edges.filter((edge) => edge.to === asset.id && edge.sign !== 0).map((edge) => {
+        const variable = byId(state.data.variables, edge.from);
+        return `${variable.name}: ${variable.effect} (${sign(edge.sign)})`;
       }).join("; ");
       detail = {
-        kicker: `${asset.label} · ВЕС ${state.weights[asset.id]}%`,
+        kicker: asset.label,
         title: asset.name,
         description: asset.description,
         mechanism: impacts || "Активных связей на этом срезе нет.",
@@ -331,12 +323,12 @@
 
   function labelElement(edge, source, target, mapRect) {
     const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
-    label.setAttribute("class", `connection-label ${direction(edge.score)}`);
+    label.setAttribute("class", `connection-label ${direction(edge.sign)}`);
     label.setAttribute("x", (source.right + target.left) / 2 - mapRect.left);
     label.setAttribute("y", (source.top + source.height / 2 + target.top + target.height / 2) / 2 - mapRect.top - 5);
-    label.dataset.variable = edge.variableId;
-    label.dataset.asset = edge.assetId;
-    label.textContent = sign(edge.score);
+    label.dataset.variable = edge.from;
+    label.dataset.asset = edge.to;
+    label.textContent = sign(edge.sign);
     return label;
   }
 
@@ -396,12 +388,12 @@
       fragment.append(variableLabelElement(link, source, target, mapRect));
     });
     state.data.edges.forEach((edge) => {
-      if (edge.score === 0) return;
-      const source = $(`#card-variable-${edge.variableId}`)?.getBoundingClientRect();
-      const target = $(`#card-asset-${edge.assetId}`)?.getBoundingClientRect();
+      if (edge.sign === 0) return;
+      const source = $(`#card-variable-${edge.from}`)?.getBoundingClientRect();
+      const target = $(`#card-asset-${edge.to}`)?.getBoundingClientRect();
       if (!source || !target) return;
-      fragment.append(pathElement(`connection-path ${direction(edge.score)}`, {
-        variable: edge.variableId, asset: edge.assetId,
+      fragment.append(pathElement(`connection-path ${direction(edge.sign)}`, {
+        variable: edge.from, asset: edge.to,
       }, curve(source, target, mapRect)));
       fragment.append(labelElement(edge, source, target, mapRect));
     });
@@ -526,8 +518,6 @@
       ]);
       if (!response.ok || !svetResponse.ok) throw new Error(`HTTP ${response.status}/${svetResponse.status}`);
       [state.data, state.svet] = await Promise.all([response.json(), svetResponse.json()]);
-      const saved = readDecision();
-      state.weights = saved ? saved.weights : modelWeights();
       $("#signal-count").textContent = state.data.variables.filter((item) => item.status === "active").length;
       $("#neutral-count").textContent = state.data.variables.filter((item) => item.status === "neutral").length;
       renderMeta();
@@ -536,7 +526,6 @@
       renderAssets();
       renderRateOutlook();
       bindMap();
-      bindPortfolio();
       state.selection = null;
       updateSelection();
       requestAnimationFrame(() => requestAnimationFrame(drawConnections));
