@@ -144,6 +144,7 @@
   function renderAssets() {
     $("#assets").innerHTML = state.data.assets.map((asset) => {
       const impact = assetImpact(asset.id);
+      const delta = asset.weeklyChange;
       return `
         <button ${cardAttributes("asset", asset.id)} style="--asset-color:${asset.color}" data-direction="${direction(impact.score)}">
           ${assetWeather(direction(impact.score))}
@@ -153,7 +154,12 @@
               <span class="card-title">${escapeHtml(asset.name)}</span>
               <span class="card-label">${escapeHtml(asset.label)}</span>
             </span>
+            <span class="asset-weight">
+              <strong>${asset.modelWeight}%</strong>
+              <span class="${direction(delta)}">${delta ? `${sign(delta)} п. п.` : "без изменений"}</span>
+            </span>
           </span>
+          <span class="weight-track"><i style="width:${asset.modelWeight}%"></i></span>
           <span class="asset-impact ${direction(impact.score)}">${escapeHtml(impact.text)} · ${escapeHtml(asset.benchmark)}</span>
         </button>
       `;

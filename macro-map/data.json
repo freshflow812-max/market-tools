@@ -150,7 +150,10 @@
       "symbol": "LQ",
       "benchmark": "LQDT",
       "color": "#72dfd1",
-      "description": "Краткие инструменты денежного рынка с минимальной процентной дюрацией."
+      "description": "Краткие инструменты денежного рынка с минимальной процентной дюрацией.",
+      "baseWeight": 20,
+      "modelWeight": 25,
+      "weeklyChange": 5
     },
     {
       "id": "ofz",
@@ -159,7 +162,10 @@
       "symbol": "ОФЗ",
       "benchmark": "RGBITR",
       "color": "#8aa7ff",
-      "description": "Рублёвые государственные облигации, чувствительные к изменению доходностей."
+      "description": "Рублёвые государственные облигации, чувствительные к изменению доходностей.",
+      "baseWeight": 20,
+      "modelWeight": 18,
+      "weeklyChange": -2
     },
     {
       "id": "corporate",
@@ -168,7 +174,10 @@
       "symbol": "КО",
       "benchmark": "RUCBTRNS",
       "color": "#c4a3ff",
-      "description": "Рублёвый корпоративный долг: процентный риск плюс кредитный спред."
+      "description": "Рублёвый корпоративный долг: процентный риск плюс кредитный спред.",
+      "baseWeight": 20,
+      "modelWeight": 19,
+      "weeklyChange": -1
     },
     {
       "id": "currency",
@@ -177,7 +186,10 @@
       "symbol": "FX",
       "benchmark": "RUCEU",
       "color": "#efc778",
-      "description": "Облигации в иностранной валюте: процентный и валютный источники доходности."
+      "description": "Облигации в иностранной валюте: процентный и валютный источники доходности.",
+      "baseWeight": 20,
+      "modelWeight": 20,
+      "weeklyChange": 0
     },
     {
       "id": "stocks",
@@ -186,7 +198,10 @@
       "symbol": "EQ",
       "benchmark": "MCFTR",
       "color": "#7eb5f5",
-      "description": "Российский фондовый рынок, измеряемый индексом полной доходности MCFTR."
+      "description": "Российский фондовый рынок, измеряемый индексом полной доходности MCFTR.",
+      "baseWeight": 20,
+      "modelWeight": 18,
+      "weeklyChange": -2
     }
   ],
   "edges": [

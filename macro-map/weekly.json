@@ -485,5 +485,42 @@
         "stocks": 0
       }
     }
+  ],
+  "assets": [
+    {
+      "id": "lqdt",
+      "benchmark": "LQDT",
+      "baseWeight": 20,
+      "modelWeight": 25,
+      "weeklyChange": 5
+    },
+    {
+      "id": "ofz",
+      "benchmark": "RGBITR",
+      "baseWeight": 20,
+      "modelWeight": 18,
+      "weeklyChange": -2
+    },
+    {
+      "id": "corporate",
+      "benchmark": "RUCBTRNS",
+      "baseWeight": 20,
+      "modelWeight": 19,
+      "weeklyChange": -1
+    },
+    {
+      "id": "currency",
+      "benchmark": "RUCEU",
+      "baseWeight": 20,
+      "modelWeight": 20,
+      "weeklyChange": 0
+    },
+    {
+      "id": "stocks",
+      "benchmark": "MCFTR",
+      "baseWeight": 20,
+      "modelWeight": 18,
+      "weeklyChange": -2
+    }
   ]
 }
