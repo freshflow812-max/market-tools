@@ -2,6 +2,7 @@ import csv
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from app import moex_history_export
 
@@ -23,6 +24,25 @@ class MoexHistoryExportTests(unittest.TestCase):
         self.assertEqual(rows[0], ["date", "RGBITR", "RUCBTRNS", "RUCEU", "MCFTR", "LQDT"])
         self.assertEqual(rows[1], ["2026-12-04", "773.79", "215.42", "60.76", "6550.11", "2.150700"])
         self.assertEqual(rows[-1], ["2026-12-17", "", "", "", "", ""])
+
+    @mock.patch.object(moex_history_export, "history_path")
+    @mock.patch.object(moex_history_export, "history")
+    def test_lqdt_fallback_fills_only_missing_dates(self, history, history_path):
+        history.return_value = [("2026-06-22", 2.0197)]
+        history_path.return_value = [("2026-01-05", 1.889), ("2026-06-22", 2.0)]
+        series = moex_history_export.collect("2026-01-01", "2026-12-18")
+        self.assertEqual(series["LQDT"]["2026-01-05"], 1.889)
+        self.assertEqual(series["LQDT"]["2026-06-22"], 2.0197)
+
+    def test_sources_include_export_time_and_both_lqdt_boards(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "history.sources.txt"
+            moex_history_export.write_sources(path, "2026-01-01", "2026-12-18", "2026-12-18T11:00:00+03:00")
+            text = path.read_text(encoding="utf-8")
+        self.assertIn("Время выгрузки: 2026-12-18T11:00:00+03:00", text)
+        self.assertIn("boards/TQBR/", text)
+        self.assertIn("boards/TQTF/", text)
+        self.assertIn("пропуски не интерполируются", text)
 
 
 if __name__ == "__main__":
