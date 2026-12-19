@@ -362,31 +362,31 @@
         "variableId": "brent",
         "assetId": "lqdt",
         "score": 0,
-        "rationale": "Снижение геополитической премии поддерживает российский рынок"
+        "rationale": "Нефтегаз: давление на выручку"
       },
       {
         "variableId": "brent",
         "assetId": "ofz",
         "score": 0,
-        "rationale": "Снижение геополитической премии поддерживает российский рынок"
+        "rationale": "Нефтегаз: давление на выручку"
       },
       {
         "variableId": "brent",
         "assetId": "corporate",
         "score": 0,
-        "rationale": "Снижение геополитической премии поддерживает российский рынок"
+        "rationale": "Нефтегаз: давление на выручку"
       },
       {
         "variableId": "brent",
         "assetId": "currency",
         "score": 0,
-        "rationale": "Снижение геополитической премии поддерживает российский рынок"
+        "rationale": "Нефтегаз: давление на выручку"
       },
       {
         "variableId": "brent",
         "assetId": "stocks",
-        "score": 1,
-        "rationale": "Снижение геополитической премии поддерживает российский рынок"
+        "score": -1,
+        "rationale": "Нефтегаз: давление на выручку"
       },
       {
         "variableId": "usd-rub",
