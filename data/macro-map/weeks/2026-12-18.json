@@ -15,7 +15,8 @@
       "change": "+0,7 п. п.",
       "source": "Банк России, опрос 09.12.2026 · Банк России, решение 18.12.2026",
       "url": "https://www.cbr.ru/statistics/ddkp/mo_br/",
-      "sourceTime": "Опрос 4–8.12, опубликован 09.12; решение ЦБ 18.12 13:30 МСК"
+      "sourceTime": "Опрос 4–8.12, опубликован 09.12; решение ЦБ 18.12 13:30 МСК",
+      "previousDate": "октябрь 2026"
     },
     {
       "id": "ofz-yields",
@@ -25,7 +26,8 @@
       "change": "+16 б. п.",
       "source": "MOEX ISS, SU26240RMFS0, 11.12 и 18.12",
       "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities/SU26240RMFS0.json?iss.meta=off&from=2026-12-11&till=2026-12-18&history.columns=TRADEDATE%2CYIELDCLOSE",
-      "sourceTime": "Основная сессия 11.12 и 18.12"
+      "sourceTime": "Основная сессия 11.12 и 18.12",
+      "previousDate": "11.12.2026"
     },
     {
       "id": "brent",
@@ -35,7 +37,8 @@
       "change": "+6,0%",
       "source": "MOEX ISS, BRF7, 11.12 и 18.12",
       "url": "https://iss.moex.com/iss/history/engines/futures/markets/forts/securities/BRF7.json?iss.meta=off&from=2026-12-11&till=2026-12-18&history.columns=TRADEDATE%2CSETTLEPRICE",
-      "sourceTime": "Основная сессия 11.12 и 18.12"
+      "sourceTime": "Основная сессия 11.12 и 18.12",
+      "previousDate": "11.12.2026"
     },
     {
       "id": "usd-rub",
@@ -45,7 +48,8 @@
       "change": "+0,62%",
       "source": "Банк России, 11.12.2026 · Банк России, 18.12.2026",
       "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=11/12/2026",
-      "sourceTime": "Официальные курсы ЦБ 11.12 и 18.12"
+      "sourceTime": "Официальные курсы ЦБ 11.12 и 18.12",
+      "previousDate": "11.12.2026"
     },
     {
       "id": "inflation",
@@ -55,7 +59,8 @@
       "change": "−0,06 п. п.; годовая 7,29% → 7,78%",
       "source": "Росстат / Интерфакс, 16.12.2026",
       "url": "https://www.interfax.ru/business/1136080",
-      "sourceTime": "Росстат, 16.12.2026; неделя 8–14.12"
+      "sourceTime": "Росстат, 16.12.2026; неделя 8–14.12",
+      "previousDate": "1–7.12.2026"
     }
   ],
   "focusEvents": [
