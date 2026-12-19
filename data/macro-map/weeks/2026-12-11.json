@@ -150,5 +150,338 @@
       "modelWeight": 20,
       "weeklyChange": 0
     }
-  ]
+  ],
+  "card": {
+    "meta": {
+      "date": "2026-12-11",
+      "period": "5–11 декабря 2026",
+      "mode": "веса утверждены"
+    },
+    "factors": [
+      {
+        "id": "iran-oil",
+        "title": "Снижение риска ударов по Ирану уменьшило геополитическую премию в нефти",
+        "date": "2026-12-11",
+        "source": "Конгресс США / Интерфакс, 11.12.2026",
+        "url": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/126/text",
+        "status": "Фактор недели",
+        "direction": "positive",
+        "horizon": "Неделя",
+        "variableId": "brent",
+        "effective": true,
+        "description": "Ранг 4 среди одобренных событий недели Снижение геополитической премии поддерживает рынок, но давит на нефтяную выручку"
+      },
+      {
+        "id": "cbr-survey-rates",
+        "title": "Опрос ЦБ: ожидаемая ставка на 2027 год 13,5% (было 12,8%)",
+        "date": "2026-12-09",
+        "source": "Банк России, 09.12.2026",
+        "url": "https://www.cbr.ru/statistics/ddkp/mo_br/",
+        "status": "Фактор недели",
+        "direction": "negative",
+        "horizon": "Неделя",
+        "variableId": "rate-expectations",
+        "effective": true,
+        "description": "Ранг 5 среди одобренных событий недели Ключевая ставка высокая более долгий период"
+      },
+      {
+        "id": "rosstat-inflation",
+        "title": "Инфляция за неделю 0,31% (было 0,19%)",
+        "date": "2026-12-09",
+        "source": "Росстат, 09.12.2026",
+        "url": "https://www.rosstat.gov.ru/storage/mediabank/184_09-12-2026.pdf",
+        "status": "Фактор недели",
+        "direction": "negative",
+        "horizon": "Неделя",
+        "variableId": "inflation",
+        "effective": true,
+        "description": "Ранг 5 среди одобренных событий недели Ставка дольше высокой"
+      }
+    ],
+    "variables": [
+      {
+        "id": "rate-expectations",
+        "name": "Ожидаемая средняя ключевая ставка на 2027 год",
+        "displayValue": "13,5%",
+        "displayPrevious": "12,8% · октябрь 2026",
+        "change": "+0,7 п. п.",
+        "source": "Банк России, опрос 09.12.2026 · Банк России, комментарий 05.11.2026",
+        "url": "https://www.cbr.ru/statistics/ddkp/mo_br/",
+        "description": "Медианный прогноз аналитиков повышен; прежний октябрьский результат 12,8%. Период: Октябрьский опрос ЦБ → опрос 4–8.12. Изменение: +0,7 п. п.; порог смещение консенсуса."
+      },
+      {
+        "id": "ofz-yields",
+        "name": "Доходность ОФЗ 26240",
+        "displayValue": "16,9%",
+        "displayPrevious": "16,79% · 04.12.2026",
+        "change": "+11 б. п.",
+        "source": "MOEX ISS, SU26240RMFS0, 04.12 и 11.12",
+        "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities/SU26240RMFS0.json?iss.meta=off&from=2026-12-04&till=2026-12-11&history.columns=TRADEDATE%2CYIELDCLOSE",
+        "description": "YIELDCLOSE ОФЗ 26240; базовый рыночный индикатор без отдельного события. Период: Закрытие 04.12 → 11.12. Изменение: +11 б. п.; порог ±10 б. п.."
+      },
+      {
+        "id": "brent",
+        "name": "Нефть Brent, BR-1.27 (BRF7)",
+        "displayValue": "$85,25",
+        "displayPrevious": "$90,84 · 04.12.2026",
+        "change": "−6,2%",
+        "source": "MOEX ISS, BRF7, 04.12 и 11.12",
+        "url": "https://iss.moex.com/iss/history/engines/futures/markets/forts/securities/BRF7.json?iss.meta=off&from=2026-12-04&till=2026-12-11&history.columns=TRADEDATE%2CSETTLEPRICE",
+        "description": "SETTLEPRICE BR-1.27, основная сессия. Период: Закрытие 04.12 → 11.12. Изменение: −6,2%; порог ±5%."
+      },
+      {
+        "id": "usd-rub",
+        "name": "USD/RUB, официальный курс ЦБ",
+        "displayValue": "₽82,7717",
+        "displayPrevious": "₽82,838 · 04.12.2026",
+        "change": "−0,08%",
+        "source": "Банк России, 04.12.2026 · Банк России, 11.12.2026",
+        "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=04/12/2026",
+        "description": "Официальный курс ЦБ; порог недели не пройден. Период: 04.12 → 11.12. Изменение: −0,08%; порог ±1%."
+      },
+      {
+        "id": "inflation",
+        "name": "Инфляция за неделю",
+        "displayValue": "0,31%",
+        "displayPrevious": "0,19% · 24–30.11.2026",
+        "change": "+0,12 п. п.",
+        "source": "Росстат, 09.12.2026",
+        "url": "https://www.rosstat.gov.ru/storage/mediabank/184_09-12-2026.pdf",
+        "description": "Индекс потребительских цен Росстата за неделю 1–7.12. Период: 24–30.11 → 1–7.12. Изменение: +0,12 п. п.; порог ±0,05 п. п.."
+      }
+    ],
+    "assets": [
+      {
+        "id": "lqdt",
+        "name": "Денежный рынок",
+        "benchmark": "LQDT",
+        "color": "#72dfd1",
+        "description": "Краткие инструменты денежного рынка с минимальной процентной дюрацией.",
+        "baseWeight": 20,
+        "modelWeight": 20
+      },
+      {
+        "id": "ofz",
+        "name": "ОФЗ",
+        "benchmark": "RGBITR",
+        "color": "#8aa7ff",
+        "description": "Рублёвые государственные облигации, чувствительные к изменению доходностей.",
+        "baseWeight": 20,
+        "modelWeight": 20
+      },
+      {
+        "id": "corporate",
+        "name": "Корпоративные облигации",
+        "benchmark": "RUCBTRNS",
+        "color": "#c4a3ff",
+        "description": "Рублёвый корпоративный долг: процентный риск плюс кредитный спред.",
+        "baseWeight": 20,
+        "modelWeight": 20
+      },
+      {
+        "id": "currency",
+        "name": "Валютные облигации",
+        "benchmark": "RUCEU",
+        "color": "#efc778",
+        "description": "Облигации в иностранной валюте: процентный и валютный источники доходности.",
+        "baseWeight": 20,
+        "modelWeight": 20
+      },
+      {
+        "id": "stocks",
+        "name": "Акции РФ",
+        "benchmark": "MCFTR",
+        "color": "#7eb5f5",
+        "description": "Российский фондовый рынок, измеряемый индексом полной доходности MCFTR.",
+        "baseWeight": 20,
+        "modelWeight": 20
+      }
+    ],
+    "edges": [
+      {
+        "variableId": "rate-expectations",
+        "assetId": "lqdt",
+        "score": 0,
+        "rationale": "Ключевая ставка высокая более долгий период"
+      },
+      {
+        "variableId": "rate-expectations",
+        "assetId": "ofz",
+        "score": -1,
+        "rationale": "Ключевая ставка высокая более долгий период"
+      },
+      {
+        "variableId": "rate-expectations",
+        "assetId": "corporate",
+        "score": -1,
+        "rationale": "Ключевая ставка высокая более долгий период"
+      },
+      {
+        "variableId": "rate-expectations",
+        "assetId": "currency",
+        "score": 0,
+        "rationale": "Ключевая ставка высокая более долгий период"
+      },
+      {
+        "variableId": "rate-expectations",
+        "assetId": "stocks",
+        "score": -1,
+        "rationale": "Ключевая ставка высокая более долгий период"
+      },
+      {
+        "variableId": "ofz-yields",
+        "assetId": "lqdt",
+        "score": 0,
+        "rationale": "Базовый рыночный индикатор без отдельного события"
+      },
+      {
+        "variableId": "ofz-yields",
+        "assetId": "ofz",
+        "score": 0,
+        "rationale": "Базовый рыночный индикатор без отдельного события"
+      },
+      {
+        "variableId": "ofz-yields",
+        "assetId": "corporate",
+        "score": 0,
+        "rationale": "Базовый рыночный индикатор без отдельного события"
+      },
+      {
+        "variableId": "ofz-yields",
+        "assetId": "currency",
+        "score": 0,
+        "rationale": "Базовый рыночный индикатор без отдельного события"
+      },
+      {
+        "variableId": "ofz-yields",
+        "assetId": "stocks",
+        "score": 0,
+        "rationale": "Базовый рыночный индикатор без отдельного события"
+      },
+      {
+        "variableId": "brent",
+        "assetId": "lqdt",
+        "score": 0,
+        "rationale": "Снижение геополитической премии поддерживает российский рынок"
+      },
+      {
+        "variableId": "brent",
+        "assetId": "ofz",
+        "score": 0,
+        "rationale": "Снижение геополитической премии поддерживает российский рынок"
+      },
+      {
+        "variableId": "brent",
+        "assetId": "corporate",
+        "score": 0,
+        "rationale": "Снижение геополитической премии поддерживает российский рынок"
+      },
+      {
+        "variableId": "brent",
+        "assetId": "currency",
+        "score": 0,
+        "rationale": "Снижение геополитической премии поддерживает российский рынок"
+      },
+      {
+        "variableId": "brent",
+        "assetId": "stocks",
+        "score": 1,
+        "rationale": "Снижение геополитической премии поддерживает российский рынок"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "lqdt",
+        "score": 0,
+        "rationale": "Порог USD/RUB не пройден"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "ofz",
+        "score": 0,
+        "rationale": "Порог USD/RUB не пройден"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "corporate",
+        "score": 0,
+        "rationale": "Порог USD/RUB не пройден"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "currency",
+        "score": 0,
+        "rationale": "Порог USD/RUB не пройден"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "stocks",
+        "score": 0,
+        "rationale": "Порог USD/RUB не пройден"
+      },
+      {
+        "variableId": "inflation",
+        "assetId": "lqdt",
+        "score": 1,
+        "rationale": "Ставка дольше высокой"
+      },
+      {
+        "variableId": "inflation",
+        "assetId": "ofz",
+        "score": -1,
+        "rationale": "Ставка дольше высокой"
+      },
+      {
+        "variableId": "inflation",
+        "assetId": "corporate",
+        "score": -1,
+        "rationale": "Ставка дольше высокой"
+      },
+      {
+        "variableId": "inflation",
+        "assetId": "currency",
+        "score": 0,
+        "rationale": "Ставка дольше высокой"
+      },
+      {
+        "variableId": "inflation",
+        "assetId": "stocks",
+        "score": -1,
+        "rationale": "Ставка дольше высокой"
+      }
+    ],
+    "variableLinks": [],
+    "thr": {
+      "rate-expectations": [
+        0.7,
+        1,
+        0
+      ],
+      "ofz-yields": [
+        11.0,
+        10.0,
+        11
+      ],
+      "brent": [
+        -6.2,
+        5.0,
+        -6
+      ],
+      "usd-rub": [
+        -0.08,
+        1.0,
+        0
+      ],
+      "inflation": [
+        0.12,
+        0.05,
+        0
+      ]
+    },
+    "short": {
+      "iran-oil": "Снижение риска ударов",
+      "cbr-survey-rates": "Опрос ЦБ: ожидаемая",
+      "rosstat-inflation": "Инфляция за неделю"
+    },
+    "names": {}
+  }
 }

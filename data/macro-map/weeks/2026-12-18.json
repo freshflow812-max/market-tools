@@ -150,5 +150,338 @@
       "modelWeight": 19,
       "weeklyChange": -1
     }
-  ]
+  ],
+  "card": {
+    "meta": {
+      "date": "2026-12-18",
+      "period": "12–18 декабря 2026",
+      "mode": "веса утверждены"
+    },
+    "factors": [
+      {
+        "id": "cbr-hold-hawkish",
+        "title": "Банк России сохранил ставку 14,00%; будет оценивать повышение на ближайших заседаниях",
+        "date": "2026-12-18",
+        "source": "Банк России, 18.12.2026",
+        "url": "https://www.cbr.ru/press/pr/?file=18122026_133000key.htm",
+        "status": "Фактор недели",
+        "direction": "negative",
+        "horizon": "Неделя",
+        "variableId": "rate-expectations",
+        "effective": true,
+        "description": "Решение ЦБ и жёсткий сигнал; фактическое событие недели Ставка остаётся высокой; ЦБ допускает повышение"
+      },
+      {
+        "id": "rosstat-inflation",
+        "title": "Инфляция в ноябре 0,81% м/м, годовая 7,29%; неделя 8–14.12 — 0,25%",
+        "date": "2026-12-16",
+        "source": "Росстат / Интерфакс, 16.12.2026",
+        "url": "https://www.interfax.ru/business/1136080",
+        "status": "Фактор недели",
+        "direction": "negative",
+        "horizon": "Неделя",
+        "variableId": "inflation",
+        "effective": true,
+        "description": "Ценовое давление сохраняется несмотря на замедление недельного роста Ставка может оставаться высокой дольше"
+      },
+      {
+        "id": "inflation-expectations",
+        "title": "Инфляционные ожидания населения в декабре выросли до 13,8% с 13,5%",
+        "date": "2026-12-16",
+        "source": "Интерфакс, 16.12.2026",
+        "url": "https://www.interfax.ru/business/1136026",
+        "status": "Фактор недели",
+        "direction": "negative",
+        "horizon": "Неделя",
+        "variableId": "inflation",
+        "effective": true,
+        "description": "Рост ожиданий усиливает инфляционный канал Давление на ОФЗ и корпоративные облигации"
+      }
+    ],
+    "variables": [
+      {
+        "id": "rate-expectations",
+        "name": "Ожидаемая средняя ключевая ставка на 2027 год",
+        "displayValue": "13,5%",
+        "displayPrevious": "12,8% · октябрь 2026",
+        "change": "+0,7 п. п.",
+        "source": "Банк России, опрос 09.12.2026 · Банк России, решение 18.12.2026",
+        "url": "https://www.cbr.ru/statistics/ddkp/mo_br/",
+        "description": "Прежний октябрьский прогноз 12,8%; решение ЦБ 18.12 — сохранить текущую ставку 14,00% и оценивать повышение. Период: Октябрьский опрос ЦБ → опрос 4–8.12. Изменение: +0,7 п. п.; порог смещение консенсуса."
+      },
+      {
+        "id": "ofz-yields",
+        "name": "Доходность ОФЗ 26240",
+        "displayValue": "17,06%",
+        "displayPrevious": "16,9% · 11.12.2026",
+        "change": "+16 б. п.",
+        "source": "MOEX ISS, SU26240RMFS0, 11.12 и 18.12",
+        "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities/SU26240RMFS0.json?iss.meta=off&from=2026-12-11&till=2026-12-18&history.columns=TRADEDATE%2CYIELDCLOSE",
+        "description": "YIELDCLOSE ОФЗ 26240 (SU26240RMFS0), основная сессия. Период: Закрытие 11.12 → 18.12. Изменение: +16 б. п.; порог ±10 б. п.."
+      },
+      {
+        "id": "brent",
+        "name": "Нефть Brent, BR-1.27 (BRF7)",
+        "displayValue": "$90,34",
+        "displayPrevious": "$85,25 · 11.12.2026",
+        "change": "+6,0%",
+        "source": "MOEX ISS, BRF7, 11.12 и 18.12",
+        "url": "https://iss.moex.com/iss/history/engines/futures/markets/forts/securities/BRF7.json?iss.meta=off&from=2026-12-11&till=2026-12-18&history.columns=TRADEDATE%2CSETTLEPRICE",
+        "description": "SETTLEPRICE фьючерса BR-1.27 на Мосбирже, основная сессия. Период: Закрытие 11.12 → 18.12. Изменение: +6,0%; порог ±5%."
+      },
+      {
+        "id": "usd-rub",
+        "name": "USD/RUB, официальный курс ЦБ",
+        "displayValue": "₽83,2852",
+        "displayPrevious": "₽82,7717 · 11.12.2026",
+        "change": "+0,62%",
+        "source": "Банк России, 11.12.2026 · Банк России, 18.12.2026",
+        "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=11/12/2026",
+        "description": "Официальный курс доллара США Банка России; порог недели не пройден. Период: 11.12 → 18.12. Изменение: +0,62%; порог ±1%."
+      },
+      {
+        "id": "inflation",
+        "name": "Инфляция за неделю",
+        "displayValue": "0,25%",
+        "displayPrevious": "0,31% · 1–7.12.2026",
+        "change": "−0,06 п. п.; годовая 7,29% → 7,78%",
+        "source": "Росстат / Интерфакс, 16.12.2026",
+        "url": "https://www.interfax.ru/business/1136080",
+        "description": "Недельный рост замедлился, но ноябрьский месячный рост 0,81% и годовая оценка 7,78% сохраняют ценовое давление. Период: 1–7.12 → 8–14.12. Изменение: −0,06 п. п.; годовая 7,29% → 7,78%; порог ±0,05 п. п.."
+      }
+    ],
+    "assets": [
+      {
+        "id": "lqdt",
+        "name": "Денежный рынок",
+        "benchmark": "LQDT",
+        "color": "#72dfd1",
+        "description": "Краткие инструменты денежного рынка с минимальной процентной дюрацией.",
+        "baseWeight": 20,
+        "modelWeight": 22
+      },
+      {
+        "id": "ofz",
+        "name": "ОФЗ",
+        "benchmark": "RGBITR",
+        "color": "#8aa7ff",
+        "description": "Рублёвые государственные облигации, чувствительные к изменению доходностей.",
+        "baseWeight": 20,
+        "modelWeight": 19
+      },
+      {
+        "id": "corporate",
+        "name": "Корпоративные облигации",
+        "benchmark": "RUCBTRNS",
+        "color": "#c4a3ff",
+        "description": "Рублёвый корпоративный долг: процентный риск плюс кредитный спред.",
+        "baseWeight": 20,
+        "modelWeight": 20
+      },
+      {
+        "id": "currency",
+        "name": "Валютные облигации",
+        "benchmark": "RUCEU",
+        "color": "#efc778",
+        "description": "Облигации в иностранной валюте: процентный и валютный источники доходности.",
+        "baseWeight": 20,
+        "modelWeight": 20
+      },
+      {
+        "id": "stocks",
+        "name": "Акции РФ",
+        "benchmark": "MCFTR",
+        "color": "#7eb5f5",
+        "description": "Российский фондовый рынок, измеряемый индексом полной доходности MCFTR.",
+        "baseWeight": 20,
+        "modelWeight": 19
+      }
+    ],
+    "edges": [
+      {
+        "variableId": "rate-expectations",
+        "assetId": "lqdt",
+        "score": 0,
+        "rationale": "Ключевая ставка высокая более долгий период; ЦБ допускает повышение"
+      },
+      {
+        "variableId": "rate-expectations",
+        "assetId": "ofz",
+        "score": -1,
+        "rationale": "Ключевая ставка высокая более долгий период; ЦБ допускает повышение"
+      },
+      {
+        "variableId": "rate-expectations",
+        "assetId": "corporate",
+        "score": -1,
+        "rationale": "Ключевая ставка высокая более долгий период; ЦБ допускает повышение"
+      },
+      {
+        "variableId": "rate-expectations",
+        "assetId": "currency",
+        "score": 0,
+        "rationale": "Ключевая ставка высокая более долгий период; ЦБ допускает повышение"
+      },
+      {
+        "variableId": "rate-expectations",
+        "assetId": "stocks",
+        "score": -1,
+        "rationale": "Ключевая ставка высокая более долгий период; ЦБ допускает повышение"
+      },
+      {
+        "variableId": "ofz-yields",
+        "assetId": "lqdt",
+        "score": 0,
+        "rationale": "Доходность длинных ОФЗ растёт; давление на облигации и чувствительные акции"
+      },
+      {
+        "variableId": "ofz-yields",
+        "assetId": "ofz",
+        "score": 0,
+        "rationale": "Доходность длинных ОФЗ растёт; давление на облигации и чувствительные акции"
+      },
+      {
+        "variableId": "ofz-yields",
+        "assetId": "corporate",
+        "score": 0,
+        "rationale": "Доходность длинных ОФЗ растёт; давление на облигации и чувствительные акции"
+      },
+      {
+        "variableId": "ofz-yields",
+        "assetId": "currency",
+        "score": 0,
+        "rationale": "Доходность длинных ОФЗ растёт; давление на облигации и чувствительные акции"
+      },
+      {
+        "variableId": "ofz-yields",
+        "assetId": "stocks",
+        "score": 0,
+        "rationale": "Доходность длинных ОФЗ растёт; давление на облигации и чувствительные акции"
+      },
+      {
+        "variableId": "brent",
+        "assetId": "lqdt",
+        "score": 0,
+        "rationale": "Нефтегаз: поддержка выручки и акций экспортёров"
+      },
+      {
+        "variableId": "brent",
+        "assetId": "ofz",
+        "score": 0,
+        "rationale": "Нефтегаз: поддержка выручки и акций экспортёров"
+      },
+      {
+        "variableId": "brent",
+        "assetId": "corporate",
+        "score": 0,
+        "rationale": "Нефтегаз: поддержка выручки и акций экспортёров"
+      },
+      {
+        "variableId": "brent",
+        "assetId": "currency",
+        "score": 0,
+        "rationale": "Нефтегаз: поддержка выручки и акций экспортёров"
+      },
+      {
+        "variableId": "brent",
+        "assetId": "stocks",
+        "score": 0,
+        "rationale": "Нефтегаз: поддержка выручки и акций экспортёров"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "lqdt",
+        "score": 0,
+        "rationale": "Рубль ослаб на 0,62%, но порог ±1% не пройден"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "ofz",
+        "score": 0,
+        "rationale": "Рубль ослаб на 0,62%, но порог ±1% не пройден"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "corporate",
+        "score": 0,
+        "rationale": "Рубль ослаб на 0,62%, но порог ±1% не пройден"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "currency",
+        "score": 0,
+        "rationale": "Рубль ослаб на 0,62%, но порог ±1% не пройден"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "stocks",
+        "score": 0,
+        "rationale": "Рубль ослаб на 0,62%, но порог ±1% не пройден"
+      },
+      {
+        "variableId": "inflation",
+        "assetId": "lqdt",
+        "score": 1,
+        "rationale": "Ценовое давление и высокие ожидания поддерживают жёсткую денежно-кредитную политику"
+      },
+      {
+        "variableId": "inflation",
+        "assetId": "ofz",
+        "score": -1,
+        "rationale": "Ценовое давление и высокие ожидания поддерживают жёсткую денежно-кредитную политику"
+      },
+      {
+        "variableId": "inflation",
+        "assetId": "corporate",
+        "score": -1,
+        "rationale": "Ценовое давление и высокие ожидания поддерживают жёсткую денежно-кредитную политику"
+      },
+      {
+        "variableId": "inflation",
+        "assetId": "currency",
+        "score": 0,
+        "rationale": "Ценовое давление и высокие ожидания поддерживают жёсткую денежно-кредитную политику"
+      },
+      {
+        "variableId": "inflation",
+        "assetId": "stocks",
+        "score": -1,
+        "rationale": "Ценовое давление и высокие ожидания поддерживают жёсткую денежно-кредитную политику"
+      }
+    ],
+    "variableLinks": [],
+    "thr": {
+      "rate-expectations": [
+        0.7,
+        1,
+        0
+      ],
+      "ofz-yields": [
+        16.0,
+        10.0,
+        16
+      ],
+      "brent": [
+        6.0,
+        5.0,
+        6
+      ],
+      "usd-rub": [
+        0.62,
+        1.0,
+        0
+      ],
+      "inflation": [
+        -0.06,
+        0.05,
+        0
+      ]
+    },
+    "short": {
+      "cbr-hold-hawkish": "Банк России сохранил",
+      "rosstat-inflation": "Инфляция в ноябре",
+      "inflation-expectations": "Инфляционные ожидания населения"
+    },
+    "names": {}
+  }
 }
