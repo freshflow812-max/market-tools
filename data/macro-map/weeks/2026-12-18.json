@@ -4,8 +4,8 @@
     "to": "2026-12-18",
     "label": "12–18 декабря 2026"
   },
-  "status": "draft",
-  "weightsStatus": "pending_owner",
+  "status": "approved",
+  "weightsStatus": "approved",
   "indicators": [
     {
       "id": "rate-expectations",
@@ -93,9 +93,9 @@
         "direction": "positive",
         "label": "Поддержка"
       },
-      "baseWeight": null,
-      "modelWeight": null,
-      "weeklyChange": null
+      "baseWeight": 20,
+      "modelWeight": 22,
+      "weeklyChange": 2
     },
     {
       "id": "ofz",
@@ -105,9 +105,9 @@
         "direction": "negative",
         "label": "Давление"
       },
-      "baseWeight": null,
-      "modelWeight": null,
-      "weeklyChange": null
+      "baseWeight": 20,
+      "modelWeight": 19,
+      "weeklyChange": -1
     },
     {
       "id": "corporate",
@@ -117,9 +117,9 @@
         "direction": "negative",
         "label": "Давление"
       },
-      "baseWeight": null,
-      "modelWeight": null,
-      "weeklyChange": null
+      "baseWeight": 20,
+      "modelWeight": 20,
+      "weeklyChange": 0
     },
     {
       "id": "currency",
@@ -129,9 +129,9 @@
         "direction": "neutral",
         "label": "Нейтральный фон"
       },
-      "baseWeight": null,
-      "modelWeight": null,
-      "weeklyChange": null
+      "baseWeight": 20,
+      "modelWeight": 20,
+      "weeklyChange": 0
     },
     {
       "id": "stocks",
@@ -141,9 +141,9 @@
         "direction": "negative",
         "label": "Давление"
       },
-      "baseWeight": null,
-      "modelWeight": null,
-      "weeklyChange": null
+      "baseWeight": 20,
+      "modelWeight": 19,
+      "weeklyChange": -1
     }
   ]
 }
