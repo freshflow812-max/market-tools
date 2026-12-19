@@ -68,20 +68,20 @@
       "url": "https://www.cbr.ru/press/pr/?file=18122026_133000key.htm"
     },
     {
-      "id": "oil-inventories",
-      "date": "2026-12-16",
-      "title": "Запасы нефти в США за неделю снизились на 2,07 млн баррелей",
-      "sign": 1,
-      "source": "Интерфакс, 16.12.2026",
-      "url": "https://www.interfax.ru/business/1136072"
-    },
-    {
       "id": "rosstat-inflation",
       "date": "2026-12-16",
       "title": "Инфляция в ноябре 0,81% м/м, годовая 7,29%; неделя 8–14.12 — 0,25%",
       "sign": -1,
       "source": "Росстат / Интерфакс, 16.12.2026",
       "url": "https://www.interfax.ru/business/1136080"
+    },
+    {
+      "id": "inflation-expectations",
+      "date": "2026-12-16",
+      "title": "Инфляционные ожидания населения в декабре выросли до 13,8% с 13,5%",
+      "sign": -1,
+      "source": "Интерфакс, 16.12.2026",
+      "url": "https://www.interfax.ru/business/1136026"
     }
   ],
   "assets": [

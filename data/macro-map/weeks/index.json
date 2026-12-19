@@ -1,6 +1,12 @@
 {
   "weeks": [
     {
+      "date": "2026-12-11",
+      "from": "2026-12-05",
+      "status": "draft",
+      "file": "2026-12-11.json"
+    },
+    {
       "date": "2026-12-18",
       "from": "2026-12-12",
       "status": "approved",
