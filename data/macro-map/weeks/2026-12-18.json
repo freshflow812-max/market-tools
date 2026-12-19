@@ -301,7 +301,7 @@
       {
         "variableId": "rate-expectations",
         "assetId": "lqdt",
-        "score": 0,
+        "score": 1,
         "rationale": "Ключевая ставка высокая более долгий период; ЦБ допускает повышение"
       },
       {
