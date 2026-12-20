@@ -1,143 +1,350 @@
-<!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08111f">
-  <meta name="description" content="Интерактивная карта влияния макрособытий и рыночных переменных на портфель.">
-  <title>Карта влияния — Пульс</title>
-  <link rel="stylesheet" href="styles.css?v=20261217-weather">
-</head>
-<body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="../" aria-label="На главную Пульса">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>ПУЛЬС<span class="brand-dot">.</span></span>
-    </a>
-    <div class="topbar-meta">
-      <span class="live-dot"></span>
-      <span>Еженедельный срез</span>
-      <time id="issue-date" datetime="2026-12-15">15 декабря 2026</time>
-    </div>
-    <button class="button button-primary" id="open-portfolio" type="button">
-      <span>Настроить портфель</span>
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-    </button>
-  </header>
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Карта влияния</title>
+<style>
+:root{--bg:#0e1116;--card:#171b22;--line:#252b36;--tx:#e8ecf2;--mut:#8b94a5;--acc:#4c8dff;--red:#f0524f;--grn:#2ebd85;--amb:#e6a23c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.3 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--bg);padding:10px 14px 8px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+h1{margin:0;font-size:17px;font-weight:600}
+.per{font-size:12px;color:var(--mut);text-align:right}
+.mode:empty{display:none} .mode{font-size:10px;color:var(--amb);border:1px solid #5a4620;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+#app{max-width:520px;margin:0 auto;padding:4px 56px 24px 34px}
+.leg{display:flex;gap:12px;font-size:11px;color:var(--mut);padding:6px 2px 0;flex-wrap:wrap}
+.leg i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
+#map{position:relative}
+#lines{transition:opacity .25s ease;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.sec{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s ease,opacity .3s ease}.sec>.in{min-height:0;overflow:hidden}.sub{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);padding:8px 14px 2px;opacity:.85}
+body.open .sub{display:none}
+.sec.gone{grid-template-rows:0fr;opacity:0;pointer-events:none}
+h2{margin:10px 2px 5px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:42px;max-height:72px;overflow:hidden;transition:max-height .4s ease,opacity .3s ease,padding .4s ease,min-height .4s ease,border-width .4s ease,background .25s}
+.row:last-child{border-bottom:0}
+.row.gone{max-height:0;opacity:0;padding-top:0;padding-bottom:0;min-height:0;border-bottom-width:0;pointer-events:none}
+.row.sel{background:#1c2432;box-shadow:inset 3px 0 0 var(--acc)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.main{flex:1;min-width:0}
+.t{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t.w2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px}
+.s{font-size:11.5px;color:var(--mut);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r{text-align:right;flex:none}
+.v{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.c{font-size:11.5px;font-variant-numeric:tabular-nums}
+.up{color:var(--grn)}.dn{color:var(--red)}.nt{color:var(--mut)}
+.pill{display:inline-block;padding:1px 6px;border-radius:6px;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+.pill.up{background:#12332a}.pill.dn{background:#3a1b1b}.pill.nt{background:#232a35}
+.w{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+#info{max-height:0;opacity:0;overflow:hidden;margin:0;padding:0 12px;border-width:0;transform:translateY(-6px);transition:max-height .4s ease,opacity .3s ease,margin .4s ease,padding .4s ease,transform .3s ease;background:#1a1f28;border:1px solid var(--line);border-radius:12px;padding:10px 12px;position:relative}
+body.open #info{max-height:700px;opacity:1;margin-top:12px;padding:10px 12px;border-width:1px;transform:none}
+#info h3{margin:0 30px 4px 0;font-size:14px}
+#info p{margin:4px 0;font-size:12.5px;color:#c5ccd8}
+#info a{color:var(--acc)}
+.x{position:absolute;right:8px;top:8px;width:28px;height:28px;border:0;border-radius:50%;background:#262d39;color:#fff;font-size:16px}
+.tag{display:inline-block;padding:2px 7px;border-radius:6px;background:#232a35;font-size:11.5px;color:var(--mut);margin:0 4px 3px 0}
+.lk{display:flex;gap:6px;align-items:baseline;margin:3px 0;font-size:12.5px}
+.lk b{width:16px;flex:none;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{padding:3px 9px;border-radius:999px;background:#232a35;border:1px solid var(--line);font-size:12px;cursor:pointer}
+#more{display:none}#info.exp #more{display:block}
+.tg{color:var(--acc);font-size:12px;cursor:pointer;margin-top:4px;display:inline-block}
+#var .r{width:74px;flex:none}#var svg{flex:none;display:block}
+#ast .r{width:74px}
+.ai{flex:none;width:32px;height:32px;border-radius:9px;border:1px solid;display:flex;align-items:center;justify-content:center}
 
-  <main class="shell">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">MACRO MAP / 7 ДНЕЙ</p>
-        <h1>Связи, которые<br><span>движут портфелем.</span></h1>
-        <p class="hero-copy">От фактора к переменной, от переменной — к решению.<br> Нажмите на любой блок, чтобы увидеть цепочку влияния.</p>
-      </div>
-      <div class="hero-stats" aria-label="Сводка сигналов">
-        <div class="stat-card stat-signal"><strong id="signal-count">3</strong><span>активных<br>сигнала</span></div>
-        <div class="stat-card"><strong id="neutral-count">1</strong><span>переменная<br>в норме</span></div>
-        <div class="stat-card stat-balance"><strong>100<span>%</span></strong><span>сумма<br>весов</span></div>
-      </div>
-    </section>
+.chartbox{padding:12px 12px 14px}
+.cperiods{display:flex;gap:6px;margin-bottom:10px}
+.cperiods button,.clegend button{font:inherit;font-size:12px;color:var(--tx);cursor:pointer;border:1px solid var(--line);background:#1c2230;border-radius:999px;padding:5px 11px}
+.cperiods button.on{background:#1c2c45;border-color:var(--acc)}
+.cplot{position:relative}
+.cplot svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.cg{stroke:#252b36}.cz{stroke:#5a6475}
+.ca{fill:var(--mut);font-size:10px}
+.cl{fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.cc{stroke:#6a7488}
+.ctip{display:none;position:absolute;top:4px;pointer-events:none;padding:8px 10px;border-radius:10px;background:#0e1116ee;border:1px solid var(--line);font-size:11.5px;line-height:1.55;white-space:nowrap;transform:translateX(10px)}
+.ctip.flip{transform:translateX(calc(-100% - 10px))}
+.ctip span{display:block}
+.ctip i,.clegend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.clegend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.clegend button.off{opacity:.4}
+.cnote{margin:10px 2px 0;font-size:11px;color:var(--mut)}
+.ctoggle{display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.ctoggle .chev{font-size:14px;transition:transform .3s ease}
+.ctoggle.closed .chev{transform:rotate(-90deg)}
+.cwrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s ease,opacity .3s ease}
+.cwrap>.cin{min-height:0;overflow:hidden}
+.cwrap.closed{grid-template-rows:0fr;opacity:0}
+.per{display:flex;align-items:center;gap:6px}
+.wb{font:inherit;font-size:18px;line-height:1;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#1c2230;color:var(--tx);cursor:pointer;padding:0}
+.wb:disabled{opacity:.3;cursor:default}
+</style></head><body>
+<header><h1>Карта влияния<span class="mode" id="mode"></span></h1><div class="per"><button type="button" class="wb" id="wp" aria-label="Предыдущая неделя">‹</button><span id="per"></span><button type="button" class="wb" id="wn" aria-label="Следующая неделя">›</button></div></header>
+<div id="app">
+<div class="leg"><span><i style="background:#f0524f"></i>давит</span><span><i style="background:#2ebd85"></i>поддерживает</span><span><i style="background:#4c8dff"></i>причина → индикатор</span><span>слева: индикатор → индикатор</span></div>
+<div id="map"><svg id="lines"></svg>
+<div class="sec"><div class="in"><h2>Факторы</h2><div class="list" id="fac"></div></div></div>
+<div class="sec"><div class="in"><h2>Индикаторы</h2><div class="list" id="var"></div></div></div>
+<div class="sec"><div class="in"><h2>Классы активов</h2><div class="list" id="ast"></div></div></div>
+</div>
+<div class="sec keep"><div class="in"><h2 class="ctoggle closed" id="ctoggle" role="button" tabindex="0" aria-expanded="false"><span>Графики индексов</span><span class="chev">▾</span></h2><div class="cwrap closed" id="cwrap"><div class="cin"><div class="list chartbox" id="charts"><div class="cperiods"></div><div class="cplot"><p class="cnote">Загрузка…</p></div><div class="clegend"></div><p class="cnote" id="cnote"></p></div></div></div></div></div>
+<div id="info"><button class="x" id="cl">×</button><div id="ib"></div></div>
+</div>
+<script>
+let WEEKS=[{"meta": {"date": "2026-12-11", "period": "5–11 декабря 2026", "mode": "прошлая неделя"}, "factors": [{"id": "iran-oil", "title": "Снижение риска ударов по Ирану уменьшило геополитическую премию в нефти", "date": "2026-12-11", "source": "Конгресс США / Интерфакс", "url": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/126/text", "status": "Фактор недели", "direction": "negative", "horizon": "Неделя", "variableId": "brent", "effective": true, "description": "Снижение геополитической премии давит на нефть: Brent за неделю −6,2%, что оказывает давление на выручку нефтегаза и индекс."}, {"id": "cbr-survey-rates", "title": "Опрос ЦБ: ожидаемая ставка на 2027 год 13,5% (было 12,8%)", "date": "2026-12-09", "source": "Банк России", "url": "https://www.cbr.ru/statistics/ddkp/mo_br/", "status": "Фактор недели", "direction": "negative", "horizon": "Неделя", "variableId": "rate-expectations", "effective": true, "description": "Консенсус-прогноз средней ключевой ставки на 2027 год повышен: ставка останется высокой дольше."}, {"id": "rosstat-inflation", "title": "Инфляция за неделю 0,31% (было 0,19%)", "date": "2026-12-09", "source": "Росстат", "url": "https://www.rosstat.gov.ru/storage/mediabank/184_09-12-2026.pdf", "status": "Фактор недели", "direction": "negative", "horizon": "Неделя", "variableId": "inflation", "effective": true, "description": "Недельная инфляция ускорилась (1–7.12): ставка дольше высокой."}], "variables": [{"id": "brent", "name": "Нефть Brent", "displayValue": "$85,25", "displayPrevious": "$90,84 · 04.12", "change": "−6,2%", "source": "MOEX ISS, BRF7 (BR-1.27), SETTLEPRICE, основная сессия 04.12 и 11.12", "url": "https://iss.moex.com/iss/history/engines/futures/markets/forts/securities/BRF7.json?iss.meta=off&from=2026-12-04&till=2026-12-11&history.columns=TRADEDATE%2CSETTLEPRICE", "description": "Расчётная цена фьючерса BR-1.27 на Мосбирже, закрытие 04.12 → 11.12."}, {"id": "usd-rub", "name": "USD/RUB", "displayValue": "₽82,77", "displayPrevious": "₽82,84 · 04.12", "change": "−0,08%", "source": "Банк России, 04.12 и 11.12.2026", "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=11/12/2026", "description": "Официальный курс ЦБ: 82,8380 → 82,7717. Порог ±1% не пройден."}, {"id": "ofz-yields", "name": "ОФЗ 10 лет", "displayValue": "16,90%", "displayPrevious": "16,79% · 04.12", "change": "+11 б. п.", "source": "MOEX ISS, ОФЗ 26240 (SU26240RMFS0), YIELDCLOSE 04.12 и 11.12", "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities/SU26240RMFS0.json?iss.meta=off&from=2026-12-04&till=2026-12-11&history.columns=TRADEDATE%2CYIELDCLOSE", "description": "Доходность ОФЗ 26240 по закрытию основной сессии. Базовый индикатор без отдельного события, следствие ожиданий по ставке."}, {"id": "rate-expectations", "name": "Ожидаемая средняя ключевая ставка на 2027 год", "displayValue": "13,5%", "displayPrevious": "12,8% · октябрь", "change": "+0,7 п. п.", "source": "Банк России, опрос 4–8.12 (опубликован 09.12.2026); прежний — октябрьский", "url": "https://www.cbr.ru/statistics/ddkp/mo_br/", "description": "Медианный прогноз аналитиков: ключевая ставка останется высокой более долгий период."}, {"id": "inflation", "name": "Инфляция за неделю", "displayValue": "0,31%", "displayPrevious": "0,19% · 24–30.11", "change": "+0,12 п. п.", "source": "Росстат, 09.12.2026: неделя 1–7.12 против 24–30.11", "url": "https://www.rosstat.gov.ru/storage/mediabank/184_09-12-2026.pdf", "description": "Индекс потребительских цен за неделю 1–7.12."}], "assets": [{"id": "lqdt", "name": "Денежный рынок", "benchmark": "LQDT", "color": "#72dfd1", "description": "Краткие инструменты денежного рынка.", "baseWeight": 20, "modelWeight": 20}, {"id": "ofz", "name": "ОФЗ", "benchmark": "RGBITR", "color": "#8aa7ff", "description": "Рублёвые государственные облигации.", "baseWeight": 20, "modelWeight": 20}, {"id": "corporate", "name": "Корпоративные облигации", "benchmark": "RUCBTRNS", "color": "#c4a3ff", "description": "Рублёвый корпоративный долг.", "baseWeight": 20, "modelWeight": 20}, {"id": "currency", "name": "Валютные облигации", "benchmark": "RUCEU", "color": "#efc778", "description": "Облигации в иностранной валюте.", "baseWeight": 20, "modelWeight": 20}, {"id": "stocks", "name": "Акции", "benchmark": "MCFTR", "color": "#7eb5f5", "description": "Российский рынок акций, индекс полной доходности.", "baseWeight": 20, "modelWeight": 20}], "edges": [{"variableId": "rate-expectations", "assetId": "ofz", "score": -1, "rationale": "Ставка высокой дольше"}, {"variableId": "rate-expectations", "assetId": "corporate", "score": -1, "rationale": "Ставка высокой дольше"}, {"variableId": "rate-expectations", "assetId": "stocks", "score": -1, "rationale": "Ставка высокой дольше"}, {"variableId": "brent", "assetId": "stocks", "score": -1, "rationale": "Нефтегаз: давление на выручку"}, {"variableId": "inflation", "assetId": "lqdt", "score": 1, "rationale": "Ставка дольше высокой"}, {"variableId": "inflation", "assetId": "ofz", "score": -1, "rationale": "Ставка дольше высокой"}, {"variableId": "inflation", "assetId": "corporate", "score": -1, "rationale": "Ставка дольше высокой"}, {"variableId": "inflation", "assetId": "stocks", "score": -1, "rationale": "Ставка дольше высокой"}], "variableLinks": [{"sourceVariableId": "rate-expectations", "targetVariableId": "ofz-yields", "score": -1, "rationale": "Ожидание высокой ставки надолго поднимает доходности длинных ОФЗ, цены облигаций давит."}], "thr": {"rate-expectations": [0.7, 0.3, 1], "inflation": [0.12, 0.083563, 1], "brent": [-6.2, 7.214019, -1], "usd-rub": [-0.08, 2.021337, 1], "ofz-yields": [11, 19.18584, 1]}, "short": {"iran-oil": "Иран: меньше премии в нефти", "cbr-survey-rates": "Опрос ЦБ: ставка 2027 выше", "rosstat-inflation": "Инфляция за неделю ускорилась"}}, {"meta": {"date": "2026-12-18", "period": "12–18 декабря 2026", "mode": "веса утверждены"}, "factors": [{"id": "cbr-hold-hawkish", "title": "Банк России сохранил ставку 14,00%; будет оценивать повышение на ближайших заседаниях", "date": "2026-12-18", "source": "Банк России", "url": "https://www.cbr.ru/press/pr/?file=18122026_133000key.htm", "status": "Фактор недели", "direction": "negative", "horizon": "Неделя", "variableId": "rate-expectations", "effective": true, "description": "Ставка осталась высокой, ЦБ допускает повышение. Ожидаемая средняя ставка на 2027 год в опросе ЦБ 4–8.12 — 13,5% (прежний 12,8%)."}, {"id": "rosstat-inflation", "title": "Инфляция в ноябре 0,81% м/м, годовая 7,29%; неделя 8–14.12 — 0,25%", "date": "2026-12-16", "source": "Росстат / Интерфакс", "url": "https://www.interfax.ru/business/1136080", "status": "Фактор недели", "direction": "negative", "horizon": "Неделя", "variableId": "inflation", "effective": true, "description": "Годовая инфляция на 14.12 выросла до 7,78% с 7,29%; недельный рост замедлился до 0,25%, но ноябрьские 0,81% м/м сохраняют давление: ставка может оставаться высокой дольше."}, {"id": "inflation-expectations", "title": "Инфляционные ожидания населения в декабре выросли до 13,8% с 13,5%", "date": "2026-12-16", "source": "Интерфакс / Банк России", "url": "https://www.interfax.ru/business/1136026", "status": "Фактор недели", "direction": "negative", "horizon": "Неделя", "variableId": "inflation", "effective": true, "description": "Рост ожиданий усиливает инфляционный канал и давит на облигации."}], "variables": [{"id": "brent", "name": "Нефть Brent", "displayValue": "$90,34", "displayPrevious": "$85,25 · 11.12", "change": "+6,0%", "source": "MOEX ISS, BRF7 (BR-1.27), закрытие основной сессии 11.12 → 18.12", "url": "https://iss.moex.com/iss/history/engines/futures/markets/forts/securities/BRF7.json?iss.meta=off&from=2026-12-11&till=2026-12-18&history.columns=TRADEDATE%2CSETTLEPRICE", "description": "Фьючерс BR-1.27 (BRF7), расчётная цена SETTLEPRICE основной сессии Мосбиржи."}, {"id": "usd-rub", "name": "USD/RUB", "displayValue": "₽83,29", "displayPrevious": "₽82,77 · 11.12", "change": "+0,62%", "source": "Банк России, 11.12 и 18.12.2026", "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=18/12/2026", "description": "Официальный курс ЦБ. Порог ±1% не пройден, самостоятельного сигнала нет."}, {"id": "ofz-yields", "name": "ОФЗ 10 лет", "displayValue": "17,06%", "displayPrevious": "16,90% · 11.12", "change": "+16 б. п.", "source": "MOEX ISS, ОФЗ 26240 (SU26240RMFS0), доходность закрытия 11.12 → 18.12", "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities/SU26240RMFS0.json?iss.meta=off&from=2026-12-11&till=2026-12-18&history.columns=TRADEDATE%2CYIELDCLOSE", "description": "Доходность ОФЗ 26240 по закрытию основной сессии. Следствие ожиданий по ставке, а не отдельный сигнал для класса ОФЗ."}, {"id": "rate-expectations", "name": "Ожидаемая средняя ключевая ставка на 2027 год", "displayValue": "13,5%", "displayPrevious": "12,8% · октябрь", "change": "+0,7 п. п.", "source": "Банк России, опрос 4–8.12 (опубликован 09.12.2026); прежний — октябрьский", "url": "https://www.cbr.ru/statistics/ddkp/mo_br/", "description": "Медианный прогноз аналитиков: ставка останется высокой дольше. Решение ЦБ 18.12 — сохранить 14,00% и оценивать повышение."}, {"id": "inflation", "name": "Инфляция годовая", "displayValue": "7,78%", "displayPrevious": "7,29% · ноябрь", "change": "+0,49 п. п.", "source": "Росстат / Интерфакс, 16.12.2026: годовая инфляция на 14.12 против ноября", "url": "https://www.interfax.ru/business/1136080", "description": "Годовая инфляция на 14.12 ускорилась до 7,78% с 7,29%. Недельный рост замедлился (0,25% за 8–14.12 против 0,31%), но ноябрьский месячный рост 0,81% и годовое ускорение сохраняют давление на ставку."}], "assets": [{"id": "lqdt", "name": "Денежный рынок", "benchmark": "LQDT", "color": "#72dfd1", "description": "Краткие инструменты денежного рынка.", "baseWeight": 20, "modelWeight": 22}, {"id": "ofz", "name": "ОФЗ", "benchmark": "RGBITR", "color": "#8aa7ff", "description": "Рублёвые государственные облигации.", "baseWeight": 20, "modelWeight": 19}, {"id": "corporate", "name": "Корпоративные облигации", "benchmark": "RUCBTRNS", "color": "#c4a3ff", "description": "Рублёвый корпоративный долг.", "baseWeight": 20, "modelWeight": 20}, {"id": "currency", "name": "Валютные облигации", "benchmark": "RUCEU", "color": "#efc778", "description": "Облигации в иностранной валюте.", "baseWeight": 20, "modelWeight": 20}, {"id": "stocks", "name": "Акции", "benchmark": "MCFTR", "color": "#7eb5f5", "description": "Российский рынок акций, индекс полной доходности.", "baseWeight": 20, "modelWeight": 19}], "edges": [{"variableId": "rate-expectations", "assetId": "ofz", "score": -1, "rationale": "Ставка высокой дольше; ЦБ допускает повышение"}, {"variableId": "rate-expectations", "assetId": "corporate", "score": -1, "rationale": "Ставка высокой дольше; ЦБ допускает повышение"}, {"variableId": "rate-expectations", "assetId": "stocks", "score": -1, "rationale": "Ставка высокой дольше; ЦБ допускает повышение"}, {"variableId": "inflation", "assetId": "lqdt", "score": 1, "rationale": "Ставка дольше высокой"}, {"variableId": "inflation", "assetId": "ofz", "score": -1, "rationale": "Ставка дольше высокой"}, {"variableId": "inflation", "assetId": "corporate", "score": -1, "rationale": "Ставка дольше высокой"}, {"variableId": "inflation", "assetId": "stocks", "score": -1, "rationale": "Ставка дольше высокой"}], "variableLinks": [{"sourceVariableId": "rate-expectations", "targetVariableId": "ofz-yields", "score": -1, "rationale": "Ожидание высокой ставки надолго поднимает доходности длинных ОФЗ, цены облигаций давит."}], "thr": {"rate-expectations": [0.7, 0.3, 1], "inflation": [0.49, 0.165424, 1], "brent": [6, 7.247492, -1], "usd-rub": [0.62, 2.019402, 1], "ofz-yields": [16, 19.171077, 1]}, "short": {"cbr-hold-hawkish": "ЦБ сохранил 14%, допускает повышение", "rosstat-inflation": "Инфляция: давление сохраняется", "inflation-expectations": "Инфляционные ожидания населения выше"}, "names": {"inflation": "Инфляция годовая"}}];
+let wi=WEEKS.length-1,D=WEEKS[wi];
+const NB={"rate-expectations":"Ожидание ставки","inflation":"Инфляция за неделю","brent":"Brent","usd-rub":"USD/RUB","ofz-yields":"ОФЗ 10 лет"};
+const NAMES=new Proxy(NB,{get:(t,k)=>(D.names&&D.names[k])||t[k]});
+const NS="http://www.w3.org/2000/svg";const $=s=>document.querySelector(s);
+const fmtD=d=>d.split("-").reverse().slice(0,2).join(".");
+const sg=n=>n>0?1:n<0?-1:0;
+const cls=n=>n>0?"up":n<0?"dn":"nt";
+const mk=n=>n>0?"▲":n<0?"▼":"●";
 
-    <section class="map-section" aria-labelledby="map-title">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">ФОКУС НЕДЕЛИ · НЕ ПОЛНАЯ КАРТИНА</p>
-          <h2 id="map-title">Карта влияния</h2>
-        </div>
-        <div class="map-actions">
-          <span class="legend"><i class="legend-positive"></i>поддержка</span>
-          <span class="legend"><i class="legend-negative"></i>давление</span>
-          <span class="legend"><i class="legend-neutral"></i>нейтрально</span>
-          <a class="button button-ghost" href="weekly.csv" download>Таблица недели</a>
-          <button class="button button-ghost" id="reset-selection" type="button">Показать всё</button>
-        </div>
-      </div>
+function gauge(id){const t=D.thr[id];const r=Math.max(-2,Math.min(2,t[0]/t[1]));const ang=r/2*80;
+ const rad=a=>(a-90)*Math.PI/180,P=(a,R)=>[50+R*Math.cos(rad(a)),52+R*Math.sin(rad(a))];
+ const cols=["#3f9a78","#85a85a","#b8a24f","#c07c52","#b85d5b"];if(t[2]<0)cols.reverse();
+ let s="";for(let i=0;i<5;i++){const a1=-84+i*33.6+0.8,a2=-84+(i+1)*33.6-0.8,p=P(a1,38),q=P(a2,38);s+='<path d="M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+' A38 38 0 0 1 '+q[0].toFixed(1)+' '+q[1].toFixed(1)+'" stroke="'+cols[i]+'" stroke-width="7" fill="none"/>'}
+ const n=P(ang,31);
+ return '<svg width="44" height="24" viewBox="6 8 88 52" style="flex:none">'+s+'<line x1="50" y1="52" x2="'+n[0].toFixed(1)+'" y2="'+n[1].toFixed(1)+'" stroke="#aeb6c6" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="52" r="4.5" fill="#aeb6c6"/></svg>';}
+let sel=null;
+function nameOf(id){const k=id[0],i=id.slice(2);if(k==="f")return D.short[i]||D.factors.find(x=>x.id===i).title;if(k==="v")return NAMES[i];return D.assets.find(a=>a.id===i).name}
+function chg(v){const m=v.change.replace(/\s/g,"");return m[0]==="+"?"up":(m[0]==="−"||m[0]==="-")?"dn":"nt"}
+const AI={lqdt:'<ellipse cx="12" cy="7" rx="6" ry="2.5"/><path d="M6 7v4c0 1.4 2.7 2.5 6 2.5s6-1.100 6-2.500V7M6 11v4c0 1.400 2.700 2.500 6 2.500s6-1.100 6-2.500v-4"/>',
+ ofz:'<path d="M3 9.500L12 4l9 5.500zM5.500 11v6M10 11v6M14 11v6M18.500 11v6M3.500 20h17"/>',
+ corporate:'<rect x="5" y="3.500" width="14" height="17" rx="1"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10.500 20.500v-4h3v4"/>',
+ currency:'<circle cx="12" cy="12" r="8.500"/><path d="M14.500 9.200c-.5-.9-1.400-1.400-2.500-1.400-1.500 0-2.500.8-2.500 1.900 0 2.800 5.200 1.400 5.200 4.200 0 1.100-1.100 2-2.700 2-1.200 0-2.200-.6-2.700-1.500M12 6v12"/>',
+ stocks:'<path d="M3.500 4v16.500H21M7 15.500l3.500-4 3 2.500L20 7.500M16 7.500h4v4"/>'};
+function aico(a){return '<span class="ai" style="background:'+a.color+'2b;border-color:'+a.color+'80"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="'+a.color+'" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">'+(AI[a.id]||"")+'</svg></span>'}
+function icon(k,sz){const sun='<circle cx="17" cy="17" r="7" fill="#ffc83d"/><g stroke="#ffc83d" stroke-width="2">'+[0,45,90,135,180,225,270,315].map(a=>'<line x1="17" y1="3" x2="17" y2="7" transform="rotate('+a+' 17 17)"/>').join("")+'</g>';
+ const cl=f=>'<path d="M9 28a6 6 0 010-12 8 8 0 0115-2 6 6 0 012 14z" fill="'+f+'"/>';
+ const rain='<g stroke="#5db7ff" stroke-width="2"><line x1="11" y1="31" x2="9" y2="35"/><line x1="18" y1="31" x2="16" y2="35"/><line x1="25" y1="31" x2="23" y2="35"/></g>';
+ const m={sun:sun,part:sun.replace('cx="17" cy="17"','cx="23" cy="12"')+cl("#c9d6ff"),cloud:cl("#aab6dc"),lrain:cl("#aab6dc")+rain,rain:cl("#5f6b94")+rain};
+ return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 34 36" style="flex:none;margin:0 6px;opacity:.8">'+m[k]+'</svg>'}
+function wk(a){const n=netFor(a);return n>=2?"sun":n===1?"part":n===0?"cloud":n>=-2?"lrain":"rain"}
+const WX={"-3":"⛈","-2":"🌧","-1":"🌦","0":"☁","1":"⛅","2":"🌤","3":"☀"};
+function wxs(a){const n=Math.max(-3,Math.min(3,netFor(a)));return WX[n]+" "+(n>0?"+":n<0?"−":"")+Math.abs(n)}
+function netFor(a){return D.edges.filter(e=>e.assetId===a).reduce((s,e)=>s+sg(e.score),0)}
+function render(){
+ $("#per").textContent=D.meta.period;$("#mode").textContent=/утвержд/i.test(D.meta.mode||"")?"":(D.meta.mode||"");
+ $("#fac").innerHTML=D.factors.map(f=>'<div class="row" data-id="f:'+f.id+'"><span class="dot" style="background:'+(f.effective?'var(--red)':'#5b6475')+'"></span><div class="main"><div class="t w2">'+nameOf("f:"+f.id)+'</div><div class="s">'+fmtD(f.date)+'</div></div></div>').join("");
+ $("#var").innerHTML=(()=>{const FX=["brent","usd-rub","ofz-yields"],R=v=>('<div class="row" data-id="v:'+v.id+'"><div class="main"><div class="t">'+NAMES[v.id]+'</div><div class="s">'+v.displayPrevious+'</div></div>'+gauge(v.id)+'<div class="r"><div class="v">'+v.displayValue+'</div><div class="c '+chg(v)+'">'+v.change+'</div></div></div>'),a=D.variables.filter(v=>FX.includes(v.id)),b=D.variables.filter(v=>!FX.includes(v.id));return (a.length?'<div class="sub">Постоянные</div>'+a.map(R).join(""):"")+(b.length?'<div class="sub">Новости недели</div>'+b.map(R).join(""):"")})();
+ $("#ast").innerHTML=D.assets.map(a=>{const d=a.modelWeight-a.baseWeight;
+  return '<div class="row" data-id="a:'+a.id+'">'+aico(a)+'<div class="main"><div class="t">'+a.name+'</div><div class="s">'+a.benchmark+'</div></div>'+icon(wk(a.id),32)+'<div class="r"><div class="w">'+a.modelWeight+'%</div><span class="pill '+cls(d)+'">'+(d?mk(d)+' '+(d>0?'+':'−')+Math.abs(d)+' п.п.':'без изм.')+'</span></div></div>'}).join("");
+ document.querySelectorAll(".row").forEach(n=>n.onclick=e=>{e.stopPropagation();select(n.dataset.id)});}
+function links(){const L=[];
+ D.factors.forEach(f=>L.push({a:"f:"+f.id,b:"v:"+f.variableId,k:"fv"}));
+ (D.variableLinks||[]).forEach(l=>L.push({a:"v:"+l.sourceVariableId,b:"v:"+l.targetVariableId,k:"vv",s:sg(l.score)}));
+ D.edges.filter(e=>e.score!==0).forEach(e=>L.push({a:"v:"+e.variableId,b:"a:"+e.assetId,k:"va",s:sg(e.score)}));return L}
+function reach(id,dir){const L=links(),set=new Set([id]);let ch=true;
+ while(ch){ch=false;L.forEach(l=>{const from=dir>0?l.a:l.b,to=dir>0?l.b:l.a;if(set.has(from)&&!set.has(to)){set.add(to);ch=true}})}
+ set.delete(id);return set}
+function chainSet(id){const s=new Set([id]);reach(id,1).forEach(x=>s.add(x));reach(id,-1).forEach(x=>s.add(x));return s}
+let T;function draw(d){clearTimeout(T);const svg=$("#lines");svg.style.opacity=0;T=setTimeout(()=>{drawNow();svg.style.opacity=1},d==null?420:d)}
+function drawNow(){const svg=$("#lines");svg.innerHTML="";if(!sel)return;
+ const S=chainSet(sel),map=$("#map").getBoundingClientRect();
+ const defs=document.createElementNS(NS,"defs");
+ defs.innerHTML=[["red","#f0524f"],["grn","#2ebd85"],["blu","#4c8dff"],["gry","#5d7bd6"]].map(x=>'<marker id="m'+x[0]+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+x[1]+'"/></marker>').join("");
+ svg.appendChild(defs);
+ const items=links().filter(l=>S.has(l.a)&&S.has(l.b)).map(l=>{
+  const A=document.querySelector('[data-id="'+l.a+'"]'),B=document.querySelector('[data-id="'+l.b+'"]');
+  const a=A.getBoundingClientRect(),b=B.getBoundingClientRect();
+  return{l,ya:a.top+a.height/2-map.top,yb:b.top+b.height/2-map.top,xr:Math.min(a.right,b.right)-map.left,xl:Math.min(a.left,b.left)-map.left}}).sort((p,q)=>Math.abs(p.ya-p.yb)-Math.abs(q.ya-q.yb));
+ let ri=0,li=0;items.forEach((it,i)=>{const l=it.l,left=l.k==="vv";const x=left?it.xl-9-(li++)*4.5:it.xr+7+(ri++)*4.5;
+  const d=left?"M"+it.xl+" "+it.ya+" H"+x+" V"+it.yb+" H"+(it.xl-1):"M"+it.xr+" "+it.ya+" H"+x+" V"+it.yb+" H"+(it.xr+1);
+  const c=l.k==="fv"?"#4c8dff":(l.s<0?"#f0524f":"#2ebd85");
+  const m=l.k==="fv"?"blu":(l.s<0?"red":"grn");
+  const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke",c);p.setAttribute("stroke-width",2.2);p.setAttribute("stroke-linejoin","round");p.setAttribute("marker-end","url(#m"+m+")");
+  svg.appendChild(p);const len=p.getTotalLength();p.style.strokeDasharray=len;p.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:500,easing:"ease-out"});p.style.strokeDashoffset=0;});}
+function lk(u,t){return u?'<p><a href="'+u+'" target="_blank" rel="noopener">'+t+'</a></p>':""}
+function chips(set){return '<div class="chips">'+[...set].map(x=>'<span class="chip" data-go="'+x+'">'+nameOf(x)+'</span>').join("")+'</div>'}
+function layout(){const S=sel?chainSet(sel):null;
+ document.querySelectorAll(".row").forEach(n=>{n.classList.toggle("gone",!!S&&!S.has(n.dataset.id));n.classList.toggle("sel",n.dataset.id===sel)});
+ document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("gone",s.classList.contains("keep")?!!sel:!s.querySelector(".row:not(.gone)")));}
+function VL(i){let s="";
+ (D.variableLinks||[]).filter(l=>l.sourceVariableId===i||l.targetVariableId===i).forEach(l=>{s+='<div class="lk"><b class="'+cls(l.score)+'">'+mk(l.score)+'</b><span><b style="width:auto;color:#c5ccd8">'+NAMES[l.sourceVariableId]+' → '+NAMES[l.targetVariableId]+'.</b> '+l.rationale+'</span></div>'});
+ D.edges.filter(e=>e.variableId===i&&e.score).forEach(e=>{s+='<div class="lk"><b class="'+cls(e.score)+'">'+mk(e.score)+'</b><span><b style="width:auto;color:#c5ccd8">'+nameOf("a:"+e.assetId)+'.</b> '+e.rationale+'</span></div>'});
+ return s||'<div class="lk"><b class="'+cls(0)+'">•</b><span>Пока без значимого влияния: связанных сигналов и новостей нет</span></div>'}
+function select(id){sel=sel===id?null:id;layout();document.body.classList.toggle("open",!!sel);$("#info").classList.remove("exp");
+ if(!sel){draw(260);return}
+ const k=id[0],i=id.slice(2);let h="",more="";
+ if(k==="f"){const f=D.factors.find(x=>x.id===i);h='<h3>'+nameOf(id)+'</h3><span class="tag">'+fmtD(f.date)+'</span><span class="tag">'+f.status+'</span>';more='<p>'+(f.description||"")+'</p><p>Источник: '+f.source+'</p>'+lk(f.url,"Открыть источник")}
+ if(k==="v"){const v=D.variables.find(x=>x.id===i);h='<h3>'+v.name+'</h3><span class="tag">'+v.displayPrevious+' → '+v.displayValue+'</span><span class="tag">'+v.change+'</span>'+VL(i);more='<p>'+v.description+'</p>'+(v.source?'<p>Источник: '+v.source+'</p>':'')+lk(v.url,"Открыть источник")}
+ if(k==="a"){const a=D.assets.find(x=>x.id===i);h='<h3>'+a.name+' · '+a.modelWeight+'%</h3><span class="tag">'+a.benchmark+'</span><span class="tag">погода '+wxs(a.id)+'</span><span class="tag">было '+a.baseWeight+'%</span>'+D.edges.filter(e=>e.assetId===i&&e.score).map(e=>'<div class="lk"><b class="'+cls(e.score)+'">'+mk(e.score)+'</b><span>'+NAMES[e.variableId]+' — '+e.rationale+'</span></div>').join("")+(D.edges.some(e=>e.assetId===i&&e.score)?"":'<div class="lk"><b class="'+cls(0)+'">•</b><span>Пока без значимого влияния: связанных сигналов и новостей на этой неделе нет</span></div>');more='<p>'+a.description+'</p>'}
+ h+='<span class="tg" id="tg">Подробнее</span><div id="more">'+more+'</div>';
+ $("#ib").innerHTML=h;
+ $("#tg").onclick=()=>{const e=$("#info").classList.toggle("exp");$("#tg").textContent=e?"Свернуть":"Подробнее"};
+ draw();}
+function closeAll(){sel=null;layout();document.body.classList.remove("open");draw(260)}
+$("#cl").onclick=e=>{e.stopPropagation();closeAll()};
+document.body.onclick=e=>{if(sel&&!e.target.closest("#info")&&!e.target.closest(".row"))closeAll()};
+addEventListener("resize",()=>drawNow());
+function goWeek(d){const n=wi+d;if(n<0||n>=WEEKS.length)return;wi=n;D=WEEKS[wi];sel=null;document.body.classList.remove("open");$("#lines").innerHTML="";render();layout();navState()}
+function navState(){$("#wp").disabled=wi===0;$("#wn").disabled=wi===WEEKS.length-1}
+$("#wp").onclick=e=>{e.stopPropagation();goWeek(-1)};$("#wn").onclick=e=>{e.stopPropagation();goWeek(1)};
+let tx=null,ty=null;
+document.addEventListener("touchstart",e=>{if(e.target.closest("#charts"))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))goWeek(dx>0?-1:1)},{passive:true});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")goWeek(-1);if(e.key==="ArrowRight")goWeek(1)});
+render();navState();
+(async()=>{
+ const bases=["https://raw.githubusercontent.com/freshflow812-max/market-tools/master/data/macro-map/weeks/"];
+ let idx=null,base=null;
+ for(const b of bases){try{const r=await fetch(b+"index.json",{cache:"no-store"});if(r.ok){idx=await r.json();base=b;break}}catch(_){}}
+ if(!idx||!Array.isArray(idx.weeks))return;
+ const by={};WEEKS.forEach(w=>{by[w.meta.date]=w});
+ for(const it of idx.weeks){try{const r=await fetch(base+it.file,{cache:"no-store"});if(!r.ok)continue;const s=await r.json();if(s.card&&s.card.meta&&s.card.meta.date){const c=s.card,o=by[c.meta.date];if(o&&o.short)c.short=Object.assign({},o.short,c.short);if(c.thr)Object.keys(c.thr).forEach(k=>{c.thr[k][2]=k==="brent"?-1:1});by[c.meta.date]=c}}catch(_){}}
+ const list=Object.keys(by).sort().map(k=>by[k]);
+ if(!list.length)return;
+ WEEKS=list;wi=list.length-1;D=WEEKS[wi];sel=null;document.body.classList.remove("open");$("#lines").innerHTML="";render();layout();navState();
+})();
+</script>
+<script>
+(() => {
+  const URLS = [
+    'https://raw.githubusercontent.com/freshflow812-max/market-tools/master/data/macro-map/history/moex-index-closes-2026-01-01_2026-12-18.csv',
+    '../data/macro-map/history/moex-index-closes-2026-01-01_2026-12-18.csv',
+  ];
+  const SER = [
+    { id: 'LQDT', name: 'Денежный рынок', color: '#72dfd1' },
+    { id: 'RGBITR', name: 'ОФЗ', color: '#8aa7ff' },
+    { id: 'RUCBTRNS', name: 'Корпоративные облигации', color: '#c4a3ff' },
+    { id: 'RUCEU', name: 'Валютные облигации', color: '#efc778' },
+    { id: 'MCFTR', name: 'Акции', color: '#7eb5f5' },
+  ];
+  const PORT = [
+    { id: 'BENCH', name: 'Равновзвешенный портфель', color: '#9aa7bd', style: 'stroke-dasharray:6 4' },
+    { id: 'MODEL', name: 'Модельный портфель', color: '#ffffff', style: 'stroke-width:2.8px' },
+  ];
+  function portfolios(rows) {
+    const ids = SER.map((s) => s.id);
+    const full = (r) => ids.every((id) => r.v[id] !== null && r.v[id] !== undefined);
+    const wkey = (r) => { const d = new Date(r.t); return r.t - ((d.getUTCDay() + 6) % 7) * 86400000; };
+    const snaps = ((typeof WEEKS !== 'undefined' && WEEKS) || []).map((w) => {
+      const wt = {}; let sum = 0;
+      (w.assets || []).forEach((a) => { if (ids.includes(a.benchmark) && Number.isFinite(a.modelWeight)) { wt[a.benchmark] = a.modelWeight; sum += a.modelWeight; } });
+      return Object.keys(wt).length === ids.length && sum > 0 ? { date: w.meta.date, wt: ids.reduce((o, id) => (o[id] = wt[id] / sum, o), {}) } : null;
+    }).filter(Boolean).sort((a, b) => a.date < b.date ? -1 : 1);
+    const run = (key, target) => {
+      let units = null, lvl = 100;
+      rows.forEach((r, i) => {
+        r.v[key] = null;
+        if (!full(r)) return;
+        if (units) lvl = ids.reduce((s, id) => s + units[id] * r.v[id], 0);
+        const w = target(r, i);
+        if (w) { units = ids.reduce((o, id) => (o[id] = lvl * w[id] / r.v[id], o), {}); }
+        if (units) r.v[key] = lvl;
+      });
+    };
+    const eq = ids.reduce((o, id) => (o[id] = 1 / ids.length, o), {});
+    run('BENCH', (r, i) => { const nx = rows[i + 1]; return i === 0 || !nx || wkey(nx) !== wkey(r) ? eq : null; });
+    let k = -1;
+    run('MODEL', (r) => {
+      let hit = -1;
+      snaps.forEach((s, j) => { if (s.date <= r.date && j > k) hit = j; });
+      if (hit < 0) return null;
+      k = hit; return snaps[hit].wt;
+    });
+  }
+  const PER = [{ id: 'w', label: 'Неделя', days: 7 }, { id: 'm', label: 'Месяц', months: 1 }, { id: 'q', label: 'Квартал', months: 3 }, { id: 'ytd', label: 'С начала года', ytd: true }, { id: 'y', label: 'Год', months: 12 }];
+  const W = 520, H = 250, L = 44, R = 10, T = 10, B = 24;
+  const st = { rows: [], per: 'm', off: new Set() };
+  const pct = (v) => v.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'always' }) + '%';
+  const dmy = (s) => s.split('-').reverse().join('.');
+  const dm = (s) => s.slice(8, 10) + '.' + s.slice(5, 7);
+  const tm = (s) => Date.parse(s + 'T00:00:00Z');
+  const box = document.getElementById('charts');
 
-      <div class="map-grid" id="impact-map">
-        <svg class="connections" id="connections" aria-hidden="true"></svg>
-        <section class="map-column factors-column" aria-labelledby="factors-title">
-          <div class="column-heading">
-            <span class="column-number">01</span>
-            <div><h3 id="factors-title">Факторы</h3><p>События и переходы порогов</p></div>
-          </div>
-          <div class="cards" id="factors"></div>
-          <div class="column-note">2–3 ключевых события · остальное — в таблице недели</div>
-        </section>
-
-        <section class="map-column variables-column" aria-labelledby="variables-title">
-          <div class="column-heading">
-            <span class="column-number">02</span>
-            <div><h3 id="variables-title">Переменные</h3><p>Что изменилось в цифрах</p></div>
-          </div>
-          <div class="cards" id="variables"></div>
-        </section>
-
-        <section class="map-column assets-column" aria-labelledby="assets-title">
-          <div class="column-heading">
-            <span class="column-number">03</span>
-            <div><h3 id="assets-title">Классы активов</h3><p>Где это отражается</p></div>
-          </div>
-          <div class="cards" id="assets"></div>
-          <button class="portfolio-link" id="open-portfolio-secondary" type="button">Проверить веса портфеля <span>→</span></button>
-        </section>
-      </div>
-    </section>
-
-    <section class="detail-panel" id="detail-panel" aria-live="polite">
-      <div class="detail-accent"></div>
-      <div class="detail-content">
-        <p class="section-kicker" id="detail-kicker"></p>
-        <h3 id="detail-title"></h3>
-        <p id="detail-description"></p>
-      </div>
-      <div class="detail-mechanism">
-        <span>Механизм влияния</span>
-        <p id="detail-mechanism"></p>
-      </div>
-      <a class="detail-source" id="detail-source" target="_blank" rel="noopener noreferrer">Источник <span>↗</span></a>
-    </section>
-
-    <section class="rate-section" aria-labelledby="rate-title">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">ОТДЕЛЬНЫЙ КОНТУР · СВЕТОФОР ДКП</p>
-          <h2 id="rate-title">Индикаторы ключевой ставки</h2>
-        </div>
-        <a class="detail-source" id="rate-source" href="https://github.com/freshflow812-max/corp-actions/actions/runs/49916783364" target="_blank" rel="noopener noreferrer">Расчёт 17.12.2026 <span>↗</span></a>
-      </div>
-      <div class="rate-summary" id="rate-summary"></div>
-      <div class="rate-grid" id="rate-indicators"></div>
-      <p class="rate-note">Инфляционные индикаторы и ожидания ставки служат общим аналитическим контуром для карты. Кредит, бюджет и рынок труда попадут в основную цепочку после задания периодов и порогов. Итоговый балл ДКП и вероятности свопов не добавляют очки и не меняют веса портфеля.</p>
-    </section>
-
-    <footer class="page-footer">
-      <p id="footer-note">Демонстрационный снимок на 15.12.2026. Не является инвестиционной рекомендацией.</p>
-      <p>Пять классов активов · шаг 1 п. п. · без золота</p>
-    </footer>
-  </main>
-
-  <dialog class="portfolio-dialog" id="portfolio-dialog">
-    <div class="dialog-header">
-      <div><p class="section-kicker">РЕШЕНИЕ НЕДЕЛИ</p><h2>Веса портфеля</h2></div>
-      <button class="icon-button" id="close-portfolio" type="button" aria-label="Закрыть">×</button>
-    </div>
-    <div class="portfolio-summary">
-      <div class="total-ring" id="total-ring"><strong id="weight-total">100%</strong><span>итого</span></div>
-      <div><h3>Пять позиций, один баланс</h3><p>Меняйте веса с шагом 1 п. п. Сумма должна оставаться равной 100%.</p></div>
-    </div>
-    <div class="weight-list" id="weight-list"></div>
-    <div class="decision-status" id="decision-status"></div>
-    <div class="dialog-actions">
-      <button class="button button-ghost" id="reset-weights" type="button">Модельные веса</button>
-      <button class="button button-primary" id="save-decision" type="button">Зафиксировать решение</button>
-    </div>
-    <p class="local-note">Решение сохраняется только на этом устройстве. Общий журнал решений будет подключён отдельно.</p>
-  </dialog>
-
-  <script src="app.js?v=20261217-observation" defer></script>
-  <script src="charts.js?v=20261218-charts" defer></script>
-</body>
-</html>
+  function parse(text) {
+    const lines = text.trim().split('\n');
+    const head = lines.shift().trim().split(',');
+    return lines.map((ln) => {
+      const c = ln.trim().split(',');
+      const r = { date: c[0], t: tm(c[0]), v: {} };
+      let has = false;
+      head.slice(1).forEach((id, i) => {
+        const n = c[i + 1] === undefined || c[i + 1] === '' ? null : Number(c[i + 1]);
+        r.v[id] = Number.isFinite(n) ? n : null;
+        if (r.v[id] !== null) has = true;
+      });
+      return has ? r : null;
+    }).filter(Boolean);
+  }
+  function win() {
+    const p = PER.find((x) => x.id === st.per);
+    if (p.ytd && st.rows.length) { const yr = new Date(st.rows[st.rows.length - 1].t).getUTCFullYear(); return st.rows.filter((r) => new Date(r.t).getUTCFullYear() === yr); } if (p.days && st.rows.length) { const e = st.rows[st.rows.length - 1].t - p.days * 86400000; return st.rows.filter((r) => r.t >= e); } if (!p.months || !st.rows.length) return st.rows;
+    const s = new Date(st.rows[st.rows.length - 1].t);
+    s.setUTCMonth(s.getUTCMonth() - p.months);
+    return st.rows.filter((r) => r.t >= s.getTime());
+  }
+  function ticks(min, max) {
+    const raw = Math.max((max - min) / 4, 0.1);
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 5, 10].find((m) => m * mag >= raw) * mag;
+    const out = [];
+    for (let v = Math.floor(min / step) * step; v <= Math.ceil(max / step) * step + step / 2; v += step) out.push(Math.round(v * 1000) / 1000);
+    return out;
+  }
+  function draw() {
+    portfolios(st.rows);
+    const rows = win();
+    const series = SER.concat(PORT).map((s) => {
+      const base = rows.map((r) => r.v[s.id]).find((v) => v !== null && v !== undefined);
+      const pts = base ? rows.filter((r) => r.v[s.id] !== null).map((r) => ({ t: r.t, date: r.date, p: r.v[s.id] / base * 100 - 100 })) : [];
+      return Object.assign({}, s, { pts, last: pts.length ? pts[pts.length - 1].p : null });
+    });
+    const vis = series.filter((s) => !st.off.has(s.id) && s.pts.length);
+    box.querySelector('.cperiods').innerHTML = PER.map((p) => '<button type="button" data-p="' + p.id + '" class="' + (p.id === st.per ? 'on' : '') + '">' + p.label + '</button>').join('');
+    box.querySelector('.clegend').innerHTML = series.map((s) => '<button type="button" data-s="' + s.id + '" class="' + (st.off.has(s.id) ? 'off' : '') + '"><i style="background:' + s.color + '"></i>' + s.name + (s.last === null ? '' : ' · ' + pct(s.last)) + '</button>').join('');
+    document.getElementById('cnote').textContent = 'Изменение значения индекса с начала периода (' + dmy(rows[0].date) + ' — ' + dmy(rows[rows.length - 1].date) + '). Портфели: расчёт по закрытиям, ребалансировка по пятницам, без комиссий и налогов; модельный считается с даты первого снимка весов. Источник: MOEX ISS, закрытие основной сессии.';
+    const plot = box.querySelector('.cplot');
+    if (!vis.length || rows.length < 2) { plot.innerHTML = '<p class="cnote">Недостаточно данных для графика.</p>'; return; }
+    const all = vis.flatMap((s) => s.pts.map((q) => q.p));
+    const tk = ticks(Math.min(0, ...all), Math.max(0, ...all));
+    const lo = tk[0], hi = tk[tk.length - 1];
+    const t0 = rows[0].t, t1 = rows[rows.length - 1].t;
+    const x = (t) => L + (t - t0) / (t1 - t0) * (W - L - R);
+    const y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+    const grid = tk.map((v) => '<line class="' + (v === 0 ? 'cz' : 'cg') + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '"/><text class="ca" x="' + (L - 6) + '" y="' + (y(v) + 3.5).toFixed(1) + '" text-anchor="end">' + pct(v).replace('+0,0%', '0%') + '</text>').join('');
+    const xl = [0, 1, 2, 3, 4].map((i) => { const t = t0 + i * (t1 - t0) / 4; return '<text class="ca" x="' + x(t).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? 'start' : i === 4 ? 'end' : 'middle') + '">' + dm(new Date(t).toISOString().slice(0, 10)) + '</text>'; }).join('');
+    const lines = vis.map((s) => '<path class="cl" stroke="' + s.color + '"' + (s.style ? ' style="' + s.style + '"' : '') + ' d="' + s.pts.map((q, i) => (i ? 'L' : 'M') + x(q.t).toFixed(1) + ' ' + y(q.p).toFixed(1)).join(' ') + '"/>').join('');
+    plot.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Изменение индексов с начала периода">' + grid + xl + lines + '<line class="cc" y1="' + T + '" y2="' + (H - B) + '" style="display:none"/></svg><div class="ctip"></div>';
+    const svg = plot.querySelector('svg'), cur = plot.querySelector('.cc'), tip = plot.querySelector('.ctip');
+    const move = (e) => {
+      const rc = svg.getBoundingClientRect();
+      const t = t0 + ((e.clientX - rc.left) / rc.width * W - L) / (W - L - R) * (t1 - t0);
+      let b = rows[0];
+      rows.forEach((r) => { if (Math.abs(r.t - t) < Math.abs(b.t - t)) b = r; });
+      const cx = x(b.t);
+      cur.setAttribute('x1', cx); cur.setAttribute('x2', cx); cur.style.display = '';
+      tip.innerHTML = '<b>' + dmy(b.date) + '</b>' + vis.map((s) => { const q = s.pts.find((z) => z.date === b.date); return q ? '<span><i style="background:' + s.color + '"></i>' + s.name + ' ' + pct(q.p) + '</span>' : ''; }).join('');
+      tip.style.display = 'block'; tip.style.left = (cx / W * 100) + '%'; tip.classList.toggle('flip', cx / W > 0.55);
+    };
+    svg.addEventListener('pointermove', move);
+    svg.addEventListener('pointerdown', move);
+    svg.addEventListener('pointerleave', () => { cur.style.display = 'none'; tip.style.display = 'none'; });
+  }
+  box.addEventListener('click', (e) => {
+    const p = e.target.closest('[data-p]'), s = e.target.closest('[data-s]');
+    if (p) st.per = p.dataset.p;
+    if (s) { const id = s.dataset.s; if (st.off.has(id)) st.off.delete(id); else st.off.add(id); }
+    if ((p || s) && st.rows.length) draw();
+  });
+  (async () => {
+    for (const u of URLS) {
+      try { const r = await fetch(u, { cache: 'no-store' }); if (r.ok) { st.rows = parse(await r.text()); draw(); return; } } catch (_) {}
+    }
+    box.querySelector('.cplot').innerHTML = '<p class="cnote">Графики недоступны: не удалось загрузить историю цен.</p>';
+  })();
+})();
+</script><script>
+(() => {
+  const h = document.getElementById('ctoggle'), w = document.getElementById('cwrap');
+  const set = (closed) => { h.classList.toggle('closed', closed); w.classList.toggle('closed', closed); h.setAttribute('aria-expanded', String(!closed)); };
+  set(true);
+  const tg = () => set(!w.classList.contains('closed'));
+  h.addEventListener('click', tg);
+  h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tg(); } });
+})();
+</script></body></html>
