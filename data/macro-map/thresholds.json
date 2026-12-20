@@ -1,0 +1,211 @@
+{
+  "config": {
+    "windowWeeks": 52,
+    "outlierSigma": 3,
+    "standardDeviation": "sample",
+    "fullArrowUnits": 2,
+    "outlierRule": "single_pass_mean_plus_minus_3sigma"
+  },
+  "snapshots": {
+    "2026-12-11": {
+      "indicators": {
+        "brent": {
+          "unit": 7.214019,
+          "rawUnit": 8.003915,
+          "method": "sample_stddev_3sigma",
+          "windowWeeks": 52,
+          "windowStart": "2025-12-12",
+          "windowEnd": "2026-12-11",
+          "weeks": 52,
+          "usedWeeks": 51,
+          "outliers": [
+            {
+              "date": "2026-03-06",
+              "change": 26.488423
+            }
+          ],
+          "source": "MOEX ISS, SETTLEPRICE фьючерса Brent следующего календарного месяца, последнее значение недели",
+          "sourceUrl": "https://iss.moex.com/iss/history/engines/futures/markets/forts/securities.json",
+          "changeUnit": "%"
+        },
+        "usd-rub": {
+          "unit": 2.021337,
+          "rawUnit": 2.244986,
+          "method": "sample_stddev_3sigma",
+          "windowWeeks": 52,
+          "windowStart": "2025-12-12",
+          "windowEnd": "2026-12-11",
+          "weeks": 52,
+          "usedWeeks": 51,
+          "outliers": [
+            {
+              "date": "2026-03-20",
+              "change": 7.298611
+            }
+          ],
+          "source": "Банк России, официальный курс USD/RUB, последнее доступное значение недели",
+          "sourceUrl": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/12/2025&date_req2=18/12/2026&VAL_NM_RQ=R01235",
+          "changeUnit": "%"
+        },
+        "ofz-yields": {
+          "unit": 19.18584,
+          "rawUnit": 23.60679,
+          "method": "sample_stddev_3sigma",
+          "windowWeeks": 52,
+          "windowStart": "2025-12-12",
+          "windowEnd": "2026-12-11",
+          "weeks": 52,
+          "usedWeeks": 51,
+          "outliers": [
+            {
+              "date": "2026-07-24",
+              "change": -94.0
+            }
+          ],
+          "source": "MOEX ISS, YIELDCLOSE ОФЗ 26240 (SU26240RMFS0), последний торговый день недели",
+          "sourceUrl": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities/SU26240RMFS0.json?iss.meta=off&from=2025-12-01&till=2026-12-18&history.columns=TRADEDATE%2CYIELDCLOSE",
+          "changeUnit": "б. п."
+        },
+        "rate-expectations": {
+          "unit": 0.3,
+          "method": "fixed_fallback",
+          "windowWeeks": 52,
+          "windowStart": "2025-12-12",
+          "windowEnd": "2026-12-11",
+          "weeks": 0,
+          "usedWeeks": 0,
+          "outliers": [],
+          "source": "ROISfix прекращён 01.03.2023; макроэкономический опрос ЦБ не образует недельный ряд",
+          "sourceUrl": "https://www.cbr.ru/archive/db/roisfix/",
+          "changeUnit": "п. п.",
+          "note": "Недельный ряд за 52 недели недоступен; сохранена прежняя единица 0,3 п. п. по разрешённому правилу fallback. Опрос ЦБ: https://www.cbr.ru/statistics/ddkp/mo_br/"
+        },
+        "inflation": {
+          "unit": 0.083563,
+          "rawUnit": 0.263264,
+          "method": "sample_stddev_3sigma",
+          "windowWeeks": 52,
+          "windowStart": "2025-12-12",
+          "windowEnd": "2026-12-11",
+          "weeks": 52,
+          "usedWeeks": 48,
+          "outliers": [
+            {
+              "date": "2026-01-16",
+              "change": 1.06
+            },
+            {
+              "date": "2026-01-23",
+              "change": -0.81
+            },
+            {
+              "date": "2026-10-09",
+              "change": 0.84
+            },
+            {
+              "date": "2026-10-16",
+              "change": -0.85
+            }
+          ],
+          "source": "Росстат / Интерфакс, еженедельный ИПЦ и годовая оценка по недельной методике ЦБ; если она не выделена, используется опубликованная оценка",
+          "sourceUrl": "https://rosstat.gov.ru/compendium/document/50798",
+          "changeUnit": "п. п."
+        }
+      }
+    },
+    "2026-12-18": {
+      "indicators": {
+        "brent": {
+          "unit": 7.247492,
+          "rawUnit": 8.024014,
+          "method": "sample_stddev_3sigma",
+          "windowWeeks": 52,
+          "windowStart": "2025-12-19",
+          "windowEnd": "2026-12-18",
+          "weeks": 52,
+          "usedWeeks": 51,
+          "outliers": [
+            {
+              "date": "2026-03-06",
+              "change": 26.488423
+            }
+          ],
+          "source": "MOEX ISS, SETTLEPRICE фьючерса Brent следующего календарного месяца, последнее значение недели",
+          "sourceUrl": "https://iss.moex.com/iss/history/engines/futures/markets/forts/securities.json",
+          "changeUnit": "%"
+        },
+        "usd-rub": {
+          "unit": 2.019402,
+          "rawUnit": 2.243587,
+          "method": "sample_stddev_3sigma",
+          "windowWeeks": 52,
+          "windowStart": "2025-12-19",
+          "windowEnd": "2026-12-18",
+          "weeks": 52,
+          "usedWeeks": 51,
+          "outliers": [
+            {
+              "date": "2026-03-20",
+              "change": 7.298611
+            }
+          ],
+          "source": "Банк России, официальный курс USD/RUB, последнее доступное значение недели",
+          "sourceUrl": "https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/12/2025&date_req2=18/12/2026&VAL_NM_RQ=R01235",
+          "changeUnit": "%"
+        },
+        "ofz-yields": {
+          "unit": 19.171077,
+          "rawUnit": 23.625751,
+          "method": "sample_stddev_3sigma",
+          "windowWeeks": 52,
+          "windowStart": "2025-12-19",
+          "windowEnd": "2026-12-18",
+          "weeks": 52,
+          "usedWeeks": 51,
+          "outliers": [
+            {
+              "date": "2026-07-24",
+              "change": -94.0
+            }
+          ],
+          "source": "MOEX ISS, YIELDCLOSE ОФЗ 26240 (SU26240RMFS0), последний торговый день недели",
+          "sourceUrl": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities/SU26240RMFS0.json?iss.meta=off&from=2025-12-01&till=2026-12-18&history.columns=TRADEDATE%2CYIELDCLOSE",
+          "changeUnit": "б. п."
+        },
+        "rate-expectations": {
+          "unit": 0.3,
+          "method": "fixed_fallback",
+          "windowWeeks": 52,
+          "windowStart": "2025-12-19",
+          "windowEnd": "2026-12-18",
+          "weeks": 0,
+          "usedWeeks": 0,
+          "outliers": [],
+          "source": "ROISfix прекращён 01.03.2023; макроэкономический опрос ЦБ не образует недельный ряд",
+          "sourceUrl": "https://www.cbr.ru/archive/db/roisfix/",
+          "changeUnit": "п. п.",
+          "note": "Недельный ряд за 52 недели недоступен; сохранена прежняя единица 0,3 п. п. по разрешённому правилу fallback. Опрос ЦБ: https://www.cbr.ru/statistics/ddkp/mo_br/"
+        },
+        "inflation": {
+          "unit": 0.165424,
+          "rawUnit": 0.19838,
+          "method": "sample_stddev_3sigma",
+          "windowWeeks": 52,
+          "windowStart": "2025-12-19",
+          "windowEnd": "2026-12-18",
+          "weeks": 52,
+          "usedWeeks": 51,
+          "outliers": [
+            {
+              "date": "2026-10-09",
+              "change": 0.83
+            }
+          ],
+          "source": "Росстат / Интерфакс, еженедельный ИПЦ и годовая оценка по недельной методике ЦБ; если она не выделена, используется опубликованная оценка",
+          "sourceUrl": "https://rosstat.gov.ru/compendium/document/50798",
+          "changeUnit": "п. п."
+        }
+      }
+    }
+  }
+}
