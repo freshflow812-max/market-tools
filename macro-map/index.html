@@ -9,7 +9,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.3 -apple-system,"
 header{background:var(--bg);padding:10px 14px 8px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 h1{margin:0;font-size:17px;font-weight:600}
 .per{font-size:12px;color:var(--mut);text-align:right}
-.mode{font-size:10px;color:var(--amb);border:1px solid #5a4620;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+.mode:empty{display:none} .mode{font-size:10px;color:var(--amb);border:1px solid #5a4620;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}
 #app{max-width:520px;margin:0 auto;padding:4px 56px 24px 34px}
 .leg{display:flex;gap:12px;font-size:11px;color:var(--mut);padding:6px 2px 0;flex-wrap:wrap}
 .leg i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
@@ -127,7 +127,7 @@ const WX={"-3":"⛈","-2":"🌧","-1":"🌦","0":"☁","1":"⛅","2":"🌤","3":
 function wxs(a){const n=Math.max(-3,Math.min(3,netFor(a)));return WX[n]+" "+(n>0?"+":n<0?"−":"")+Math.abs(n)}
 function netFor(a){return D.edges.filter(e=>e.assetId===a).reduce((s,e)=>s+sg(e.score),0)}
 function render(){
- $("#per").textContent=D.meta.period;$("#mode").textContent=D.meta.mode||"";
+ $("#per").textContent=D.meta.period;$("#mode").textContent=/утвержд/i.test(D.meta.mode||"")?"":(D.meta.mode||"");
  $("#fac").innerHTML=D.factors.map(f=>'<div class="row" data-id="f:'+f.id+'"><span class="dot" style="background:'+(f.effective?'var(--red)':'#5b6475')+'"></span><div class="main"><div class="t w2">'+nameOf("f:"+f.id)+'</div><div class="s">'+fmtD(f.date)+'</div></div></div>').join("");
  $("#var").innerHTML=(()=>{const FX=["brent","usd-rub","ofz-yields"],R=v=>('<div class="row" data-id="v:'+v.id+'"><div class="main"><div class="t">'+NAMES[v.id]+'</div><div class="s">'+v.displayPrevious+'</div></div>'+gauge(v.id)+'<div class="r"><div class="v">'+v.displayValue+'</div><div class="c '+chg(v)+'">'+v.change+'</div></div></div>'),a=D.variables.filter(v=>FX.includes(v.id)),b=D.variables.filter(v=>!FX.includes(v.id));return (a.length?'<div class="sub">Постоянные</div>'+a.map(R).join(""):"")+(b.length?'<div class="sub">Новости недели</div>'+b.map(R).join(""):"")})();
  $("#ast").innerHTML=D.assets.map(a=>{const d=a.modelWeight-a.baseWeight;
@@ -213,6 +213,40 @@ render();navState();
     { id: 'RUCEU', name: 'Валютные облигации', color: '#efc778' },
     { id: 'MCFTR', name: 'Акции', color: '#7eb5f5' },
   ];
+  const PORT = [
+    { id: 'BENCH', name: 'Равновзвешенный портфель', color: '#9aa7bd', style: 'stroke-dasharray:6 4' },
+    { id: 'MODEL', name: 'Модельный портфель', color: '#ffffff', style: 'stroke-width:2.8px' },
+  ];
+  function portfolios(rows) {
+    const ids = SER.map((s) => s.id);
+    const full = (r) => ids.every((id) => r.v[id] !== null && r.v[id] !== undefined);
+    const wkey = (r) => { const d = new Date(r.t); return r.t - ((d.getUTCDay() + 6) % 7) * 86400000; };
+    const snaps = ((typeof WEEKS !== 'undefined' && WEEKS) || []).map((w) => {
+      const wt = {}; let sum = 0;
+      (w.assets || []).forEach((a) => { if (ids.includes(a.benchmark) && Number.isFinite(a.modelWeight)) { wt[a.benchmark] = a.modelWeight; sum += a.modelWeight; } });
+      return Object.keys(wt).length === ids.length && sum > 0 ? { date: w.meta.date, wt: ids.reduce((o, id) => (o[id] = wt[id] / sum, o), {}) } : null;
+    }).filter(Boolean).sort((a, b) => a.date < b.date ? -1 : 1);
+    const run = (key, target) => {
+      let units = null, lvl = 100;
+      rows.forEach((r, i) => {
+        r.v[key] = null;
+        if (!full(r)) return;
+        if (units) lvl = ids.reduce((s, id) => s + units[id] * r.v[id], 0);
+        const w = target(r, i);
+        if (w) { units = ids.reduce((o, id) => (o[id] = lvl * w[id] / r.v[id], o), {}); }
+        if (units) r.v[key] = lvl;
+      });
+    };
+    const eq = ids.reduce((o, id) => (o[id] = 1 / ids.length, o), {});
+    run('BENCH', (r, i) => { const nx = rows[i + 1]; return i === 0 || !nx || wkey(nx) !== wkey(r) ? eq : null; });
+    let k = -1;
+    run('MODEL', (r) => {
+      let hit = -1;
+      snaps.forEach((s, j) => { if (s.date <= r.date && j > k) hit = j; });
+      if (hit < 0) return null;
+      k = hit; return snaps[hit].wt;
+    });
+  }
   const PER = [{ id: 'w', label: 'Неделя', days: 7 }, { id: 'm', label: 'Месяц', months: 1 }, { id: 'q', label: 'Квартал', months: 3 }, { id: 'ytd', label: 'С начала года', ytd: true }, { id: 'y', label: 'Год', months: 12 }];
   const W = 520, H = 250, L = 44, R = 10, T = 10, B = 24;
   const st = { rows: [], per: 'm', off: new Set() };
@@ -253,8 +287,9 @@ render();navState();
     return out;
   }
   function draw() {
+    portfolios(st.rows);
     const rows = win();
-    const series = SER.map((s) => {
+    const series = SER.concat(PORT).map((s) => {
       const base = rows.map((r) => r.v[s.id]).find((v) => v !== null && v !== undefined);
       const pts = base ? rows.filter((r) => r.v[s.id] !== null).map((r) => ({ t: r.t, date: r.date, p: r.v[s.id] / base * 100 - 100 })) : [];
       return Object.assign({}, s, { pts, last: pts.length ? pts[pts.length - 1].p : null });
@@ -262,7 +297,7 @@ render();navState();
     const vis = series.filter((s) => !st.off.has(s.id) && s.pts.length);
     box.querySelector('.cperiods').innerHTML = PER.map((p) => '<button type="button" data-p="' + p.id + '" class="' + (p.id === st.per ? 'on' : '') + '">' + p.label + '</button>').join('');
     box.querySelector('.clegend').innerHTML = series.map((s) => '<button type="button" data-s="' + s.id + '" class="' + (st.off.has(s.id) ? 'off' : '') + '"><i style="background:' + s.color + '"></i>' + s.name + (s.last === null ? '' : ' · ' + pct(s.last)) + '</button>').join('');
-    document.getElementById('cnote').textContent = 'Изменение значения индекса с начала периода (' + dmy(rows[0].date) + ' — ' + dmy(rows[rows.length - 1].date) + '). Доходность индекса, не портфеля. Источник: MOEX ISS, закрытие основной сессии.';
+    document.getElementById('cnote').textContent = 'Изменение значения индекса с начала периода (' + dmy(rows[0].date) + ' — ' + dmy(rows[rows.length - 1].date) + '). Портфели: расчёт по закрытиям, ребалансировка по пятницам, без комиссий и налогов; модельный считается с даты первого снимка весов. Источник: MOEX ISS, закрытие основной сессии.';
     const plot = box.querySelector('.cplot');
     if (!vis.length || rows.length < 2) { plot.innerHTML = '<p class="cnote">Недостаточно данных для графика.</p>'; return; }
     const all = vis.flatMap((s) => s.pts.map((q) => q.p));
@@ -273,7 +308,7 @@ render();navState();
     const y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
     const grid = tk.map((v) => '<line class="' + (v === 0 ? 'cz' : 'cg') + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '"/><text class="ca" x="' + (L - 6) + '" y="' + (y(v) + 3.5).toFixed(1) + '" text-anchor="end">' + pct(v).replace('+0,0%', '0%') + '</text>').join('');
     const xl = [0, 1, 2, 3, 4].map((i) => { const t = t0 + i * (t1 - t0) / 4; return '<text class="ca" x="' + x(t).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? 'start' : i === 4 ? 'end' : 'middle') + '">' + dm(new Date(t).toISOString().slice(0, 10)) + '</text>'; }).join('');
-    const lines = vis.map((s) => '<path class="cl" stroke="' + s.color + '" d="' + s.pts.map((q, i) => (i ? 'L' : 'M') + x(q.t).toFixed(1) + ' ' + y(q.p).toFixed(1)).join(' ') + '"/>').join('');
+    const lines = vis.map((s) => '<path class="cl" stroke="' + s.color + '"' + (s.style ? ' style="' + s.style + '"' : '') + ' d="' + s.pts.map((q, i) => (i ? 'L' : 'M') + x(q.t).toFixed(1) + ' ' + y(q.p).toFixed(1)).join(' ') + '"/>').join('');
     plot.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Изменение индексов с начала периода">' + grid + xl + lines + '<line class="cc" y1="' + T + '" y2="' + (H - B) + '" style="display:none"/></svg><div class="ctip"></div>';
     const svg = plot.querySelector('svg'), cur = plot.querySelector('.cc'), tip = plot.querySelector('.ctip');
     const move = (e) => {
