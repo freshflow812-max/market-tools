@@ -1,6 +1,9 @@
 name: "Данные MOEX: история цен активов"
 
 on:
+  schedule:
+    # Пятница 20:00 МСК: после основной сессии и публикации индексов полной доходности.
+    - cron: "0 17 * * 5"
   workflow_dispatch:
     inputs:
       date_to:
@@ -31,7 +34,30 @@ jobs:
       - name: Собрать историю MOEX
         run: |
           if [ -z "$ISSUE_DATE" ]; then ISSUE_DATE=$(date +%F); fi
-          python -m app.moex_history_export 2026-01-01 "$ISSUE_DATE" data/macro-map/history
+          echo "ISSUE_DATE=$ISSUE_DATE" >> "$GITHUB_ENV"
+          python -m app.moex_history_export 2025-01-01 "$ISSUE_DATE" data/macro-map/history
+
+      - name: Проверить полноту истории
+        run: |
+          python - <<'PY'
+          import csv
+          import os
+          from pathlib import Path
+
+          issue = os.environ["ISSUE_DATE"]
+          path = Path(f"data/macro-map/history/moex-index-closes-2025-01-01_{issue}.csv")
+          with path.open(encoding="utf-8", newline="") as handle:
+              rows = list(csv.DictReader(handle))
+          for secid in ("RGBITR", "RUCBTRNS", "RUCEU", "MCFTR", "LQDT"):
+              values = [row for row in rows if row[secid]]
+              if not values:
+                  print(f"::warning::{secid}: индекс не загрузился")
+                  continue
+              last = values[-1]["date"]
+              print(f"{secid}: {len(values)} закрытий, последнее {last}")
+              if last != issue:
+                  print(f"::warning::{secid}: нет закрытия на {issue}, последнее доступное {last}")
+          PY
 
       - name: Проверить тесты
         run: python -m pytest -q
