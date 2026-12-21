@@ -449,7 +449,14 @@
         "rationale": "Ставка дольше высокой"
       }
     ],
-    "variableLinks": [],
+    "variableLinks": [
+      {
+        "sourceVariableId": "rate-expectations",
+        "targetVariableId": "ofz-yields",
+        "score": -1,
+        "rationale": "Ожидание высокой ставки надолго поднимает доходности длинных ОФЗ, цены облигаций давит."
+      }
+    ],
     "thr": {
       "rate-expectations": [
         0.7,
