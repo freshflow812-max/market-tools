@@ -209,8 +209,8 @@ render();navState();
 <script>
 (() => {
   const URLS = [
-    'https://raw.githubusercontent.com/freshflow812-max/market-tools/master/data/macro-map/history/moex-index-closes-2026-01-01_2026-12-18.csv',
-    '../data/macro-map/history/moex-index-closes-2026-01-01_2026-12-18.csv',
+    'https://raw.githubusercontent.com/freshflow812-max/market-tools/master/data/macro-map/history/moex-index-closes-2025-12-30_2026-12-18.csv',
+    '../data/macro-map/history/moex-index-closes-2025-12-30_2026-12-18.csv',
   ];
   const SER = [
     { id: 'LQDT', name: 'Денежный рынок', color: '#72dfd1' },
@@ -279,7 +279,12 @@ render();navState();
   }
   function win() {
     const p = PER.find((x) => x.id === st.per);
-    if (p.ytd && st.rows.length) { const yr = new Date(st.rows[st.rows.length - 1].t).getUTCFullYear(); return st.rows.filter((r) => new Date(r.t).getUTCFullYear() === yr); } if (p.days && st.rows.length) { const e = st.rows[st.rows.length - 1].t - p.days * 86400000; return st.rows.filter((r) => r.t >= e); } if (!p.months || !st.rows.length) return st.rows;
+    if (p.ytd && st.rows.length) {
+      const yr = new Date(st.rows[st.rows.length - 1].t).getUTCFullYear();
+      const current = st.rows.filter((r) => new Date(r.t).getUTCFullYear() === yr);
+      const prior = st.rows.filter((r) => new Date(r.t).getUTCFullYear() < yr).slice(-1);
+      return prior.concat(current);
+    } if (p.days && st.rows.length) { const e = st.rows[st.rows.length - 1].t - p.days * 86400000; return st.rows.filter((r) => r.t >= e); } if (!p.months || !st.rows.length) return st.rows;
     const s = new Date(st.rows[st.rows.length - 1].t);
     s.setUTCMonth(s.getUTCMonth() - p.months);
     return st.rows.filter((r) => r.t >= s.getTime());
