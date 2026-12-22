@@ -31,7 +31,8 @@ jobs:
       - name: Собрать историю MOEX
         run: |
           if [ -z "$ISSUE_DATE" ]; then ISSUE_DATE=$(date +%F); fi
-          python -m app.moex_history_export 2026-01-01 "$ISSUE_DATE" data/macro-map/history
+          BASE_DATE=$(date -d "${ISSUE_DATE:0:4}-01-01 -1 day" +%F)
+          python -m app.moex_history_export "$BASE_DATE" "$ISSUE_DATE" data/macro-map/history
 
       - name: Проверить тесты
         run: python -m pytest -q

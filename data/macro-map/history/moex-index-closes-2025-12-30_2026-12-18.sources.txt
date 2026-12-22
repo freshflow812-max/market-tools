@@ -1,0 +1,9 @@
+Время выгрузки: 2026-12-19T19:26:05+03:00 (Europe/Moscow)
+RGBITR: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/RGBITR.json?iss.meta=off&from=2025-12-30&till=2026-12-18&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
+RUCBTRNS: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/RUCBTRNS.json?iss.meta=off&from=2025-12-30&till=2026-12-18&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
+RUCEU: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/RUCEU.json?iss.meta=off&from=2025-12-30&till=2026-12-18&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
+MCFTR: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/MCFTR.json?iss.meta=off&from=2025-12-30&till=2026-12-18&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
+LQDT: https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQBR/securities/LQDT.json?iss.meta=off&from=2025-12-30&till=2026-12-18&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
+LQDT (TQTF, только даты без CLOSE на TQBR): https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQTF/securities/LQDT.json?iss.meta=off&from=2025-12-30&till=2026-12-18&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
+LQDT: значения TQBR имеют приоритет; TQTF дополняет ранние даты; пропуски не интерполируются.
+Базовая строка для «с начала года»: 30.12.2025, последнее закрытие предыдущего года; 31.12.2025 закрытий в MOEX ISS нет. Значения: RGBITR 742,70; RUCBTRNS 191,41; RUCEU 59,65; MCFTR 7321,15; LQDT 1,8882 (TQTF). Добавлено 22.12.2026, остальные строки не менялись.
