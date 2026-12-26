@@ -25,6 +25,10 @@ on:
         description: "Тикер для полного обновления истории цен (например, T после сплита)"
         type: string
         required: false
+      site_only:
+        description: "Пропустить сбор данных и опубликовать только сайт"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -60,6 +64,7 @@ jobs:
       # Дивиденды с dohod.ru собираем вечером по расписанию и при ручном запуске с галочкой.
       # Утренний запуск и обычный ручной обновляют только котировки — так быстрее и меньше нагрузка на dohod.ru.
       - name: Сбор данных
+        if: ${{ !inputs.site_only }}
         timeout-minutes: 20
         env:
           SKIP_DIVIDENDS: ${{ (github.event_name == 'workflow_dispatch' && !inputs.dividends) || github.event.schedule == '37 3 * * 2-6' }}
@@ -80,7 +85,7 @@ jobs:
           fi
 
       - uses: actions/cache/save@v4
-        if: always()
+        if: always() && !inputs.site_only
         with:
           path: data
           key: divgap-db-${{ github.run_id }}
