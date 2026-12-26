@@ -114,7 +114,7 @@ function gauge(id){const t=D.thr[id];const r=Math.max(-2,Math.min(2,t[0]/t[1]));
  return '<svg width="44" height="24" viewBox="6 8 88 52" style="flex:none">'+s+'<line x1="50" y1="52" x2="'+n[0].toFixed(1)+'" y2="'+n[1].toFixed(1)+'" stroke="#aeb6c6" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="52" r="4.5" fill="#aeb6c6"/></svg>';}
 let sel=null;
 function nameOf(id){const k=id[0],i=id.slice(2);if(k==="f")return D.short[i]||D.factors.find(x=>x.id===i).title;if(k==="v")return NAMES[i];return D.assets.find(a=>a.id===i).name}
-function chg(v){const m=v.change.replace(/\s/g,""),positive=m[0]==="+",negative=m[0]==="−"||m[0]==="-";if(v.id==="ofz-yields")return positive?"dn":negative?"up":"nt";return positive?"up":negative?"dn":"nt"}
+function chg(v){const m=v.change.replace(/\s/g,"");return m[0]==="+"?"up":(m[0]==="−"||m[0]==="-")?"dn":"nt"}
 const AI={lqdt:'<ellipse cx="12" cy="7" rx="6" ry="2.5"/><path d="M6 7v4c0 1.4 2.7 2.5 6 2.5s6-1.100 6-2.500V7M6 11v4c0 1.400 2.700 2.500 6 2.500s6-1.100 6-2.500v-4"/>',
  ofz:'<path d="M3 9.500L12 4l9 5.500zM5.500 11v6M10 11v6M14 11v6M18.500 11v6M3.500 20h17"/>',
  corporate:'<rect x="5" y="3.500" width="14" height="17" rx="1"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10.500 20.500v-4h3v4"/>',
