@@ -314,7 +314,9 @@
     "rosstat-inflation": "Инфляция: годовая ускорилась",
     "budget-deficit": "Бюджет: дефицит ниже плана"
   },
-  "thr": {},
+  "thr": {
+    "ofz-yields": [-23, 19.171077, 1]
+  },
   "factorEdges": [
     {
       "factorId": "budget-deficit",
