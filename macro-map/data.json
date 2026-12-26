@@ -356,5 +356,10 @@
       "rationale": "Порог не превышен"
     }
   ],
-  "variableLinks": []
+  "variableLinks": [],
+  "short": {
+    "gangan-cbr": "ЦБ: смягчение риторики",
+    "rosstat-inflation": "Инфляция: годовая ускорилась",
+    "budget-deficit": "Бюджет: дефицит ниже плана"
+  }
 }
