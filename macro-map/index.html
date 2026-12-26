@@ -133,7 +133,7 @@ function effects(a){const v=D.edges.filter(e=>e.assetId===a).map(e=>({name:NAMES
 function netFor(a){return effects(a).reduce((s,e)=>s+sg(e.score),0)}
 function baseWeight(a){if(wi>0){const prev=WEEKS[wi-1].assets.find(x=>x.id===a.id);if(prev)return prev.modelWeight}return a.baseWeight}
 function render(){
- $("#per").textContent=D.meta.period;$("#mode").textContent=/утвержд/i.test(D.meta.mode||"")?"":(D.meta.mode||"");
+ $("#per").textContent=D.meta.period;$("#mode").textContent=/утвержд|approved/i.test(D.meta.mode||"")?"":(D.meta.mode||"");
  $("#fac").innerHTML=D.factors.map(f=>'<div class="row" data-id="f:'+f.id+'"><span class="dot" style="background:'+(!f.effective?'#5b6475':f.direction==='positive'?'var(--grn)':f.direction==='negative'?'var(--red)':'#5b6475')+'"></span><div class="main"><div class="t w2">'+nameOf("f:"+f.id)+'</div><div class="s">'+fmtD(f.date)+'</div></div></div>').join("");
  $("#var").innerHTML=(()=>{const FX=["brent","usd-rub","ofz-yields"],R=v=>('<div class="row" data-id="v:'+v.id+'"><div class="main"><div class="t">'+NAMES[v.id]+'</div><div class="s">'+v.displayPrevious+'</div></div>'+gauge(v.id)+'<div class="r"><div class="v">'+v.displayValue+'</div><div class="c '+chg(v)+'">'+v.change+'</div></div></div>'),a=D.variables.filter(v=>FX.includes(v.id)),b=D.variables.filter(v=>!FX.includes(v.id));return (a.length?'<div class="sub">Постоянные</div>'+a.map(R).join(""):"")+(b.length?'<div class="sub">Новости недели</div>'+b.map(R).join(""):"")})();
  $("#ast").innerHTML=D.assets.map(a=>{const d=a.modelWeight-baseWeight(a);
