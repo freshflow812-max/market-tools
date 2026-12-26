@@ -97,8 +97,10 @@ def main():
     base = f"moex-index-closes-{args.date_from}_{args.date_to}"
     csv_path = out / f"{base}.csv"
     dates = write_csv(csv_path, series, args.date_to)
+    latest_csv_path = out / "moex-index-closes-latest.csv"
+    write_csv(latest_csv_path, series, args.date_to)
     write_sources(out / f"{base}.sources.txt", args.date_from, args.date_to)
-    print(f"CSV: {csv_path}; дат: {len(dates)}")
+    print(f"CSV: {csv_path}; дат: {len(dates)}; актуальный файл: {latest_csv_path}")
     for day in ("2026-12-04", "2026-12-10"):
         print(day, json.dumps({secid: series[secid].get(day) for secid in INSTRUMENTS}, ensure_ascii=False))
 

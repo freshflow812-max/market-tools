@@ -2,8 +2,8 @@
   'use strict';
 
   const CSV_URLS = [
-    '../data/macro-map/history/moex-index-closes-2026-01-01_2026-12-18.csv',
-    'https://raw.githubusercontent.com/freshflow812-max/market-tools/perplexity/macro-map-2026-12-18/data/macro-map/history/moex-index-closes-2026-01-01_2026-12-18.csv',
+    '../data/macro-map/history/moex-index-closes-latest.csv',
+    'https://raw.githubusercontent.com/freshflow812-max/market-tools/master/data/macro-map/history/moex-index-closes-latest.csv',
   ];
   const SERIES = [
     { id: 'LQDT', name: 'Денежный рынок', color: '#72dfd1' },

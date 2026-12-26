@@ -1,14 +1,18 @@
 name: "Данные MOEX: история цен активов"
 
 on:
+  schedule:
+    # Суббота 06:40 МСК (03:40 UTC): окончательные закрытия пятницы, включая MCFTR.
+    - cron: "40 3 * * 6"
   workflow_dispatch:
     inputs:
       date_to:
-        description: Последняя дата выгрузки (YYYY-MM-DD); по умолчанию сегодня
+        description: Последняя дата выгрузки (YYYY-MM-DD); по умолчанию прошлая пятница
         type: string
         required: false
 
 permissions:
+  actions: write
   contents: write
 
 jobs:
@@ -30,7 +34,7 @@ jobs:
 
       - name: Собрать историю MOEX
         run: |
-          if [ -z "$ISSUE_DATE" ]; then ISSUE_DATE=$(date +%F); fi
+          if [ -z "$ISSUE_DATE" ]; then ISSUE_DATE=$(TZ=Europe/Moscow date -d 'last friday' +%F); fi
           BASE_DATE=$(date -d "${ISSUE_DATE:0:4}-01-01 -1 day" +%F)
           python -m app.moex_history_export "$BASE_DATE" "$ISSUE_DATE" data/macro-map/history
 
@@ -48,3 +52,8 @@ jobs:
           fi
           git commit -m "Обновить историю закрытий MOEX"
           git push
+
+      - name: Опубликовать сайт
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run update.yml --repo ${{ github.repository }} --ref master -f dividends=false -f site_only=true
