@@ -100,15 +100,15 @@
       "displayValue": "₽81,904",
       "displayPrevious": "₽83,2852",
       "change": "−1,66%",
-      "threshold": "±1%",
-      "strength": 100,
-      "status": "active",
-      "direction": "positive",
+      "threshold": "±3%",
+      "strength": 30,
+      "status": "neutral",
+      "direction": "neutral",
       "source": "Банк России, 18.12.2026 и 26.12.2026",
       "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=26/12/2026",
-      "effect": "Рубль укрепился",
-      "description": "Официальный курс доллара США Банка России; рубль укрепился больше чем на 1%. Период: 18.12 → 26.12 (курс опубликован 25.12). Изменение: −1,66%; порог ±1%.",
-      "mechanism": "Рубль укрепился"
+      "effect": "Рубль укрепился, но самостоятельного сигнала для классов активов нет",
+      "description": "Официальный курс доллара США Банка России; отклонение не формирует самостоятельный сигнал. Период: 18.12 → 26.12 (курс опубликован 25.12). Изменение: −1,66%; порог ±3%.",
+      "mechanism": "Рубль укрепился, но самостоятельного сигнала для классов активов нет"
     },
     {
       "id": "inflation",
@@ -251,31 +251,31 @@
       "variableId": "usd-rub",
       "assetId": "lqdt",
       "score": 0,
-      "rationale": "Нет самостоятельного сигнала"
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "usd-rub",
       "assetId": "ofz",
       "score": 0,
-      "rationale": "Нет самостоятельного сигнала"
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "usd-rub",
       "assetId": "corporate",
       "score": 0,
-      "rationale": "Нет самостоятельного сигнала"
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "usd-rub",
       "assetId": "currency",
-      "score": 1,
-      "rationale": "Рубль укрепился"
+      "score": 0,
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "usd-rub",
       "assetId": "stocks",
-      "score": 1,
-      "rationale": "Рубль укрепился"
+      "score": 0,
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "inflation",
