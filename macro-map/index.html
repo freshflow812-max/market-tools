@@ -131,11 +131,12 @@ const WX={"-3":"⛈","-2":"🌧","-1":"🌦","0":"☁","1":"⛅","2":"🌤","3":
 function wxs(a){const n=Math.max(-3,Math.min(3,netFor(a)));return WX[n]+" "+(n>0?"+":n<0?"−":"")+Math.abs(n)}
 function effects(a){const v=D.edges.filter(e=>e.assetId===a).map(e=>({name:NAMES[e.variableId],...e})),f=(D.factorEdges||[]).filter(e=>e.assetId===a).map(e=>({name:nameOf("f:"+e.factorId),...e}));return v.concat(f)}
 function netFor(a){return effects(a).reduce((s,e)=>s+sg(e.score),0)}
+function baseWeight(a){if(wi>0){const prev=WEEKS[wi-1].assets.find(x=>x.id===a.id);if(prev)return prev.modelWeight}return a.baseWeight}
 function render(){
  $("#per").textContent=D.meta.period;$("#mode").textContent=/утвержд/i.test(D.meta.mode||"")?"":(D.meta.mode||"");
  $("#fac").innerHTML=D.factors.map(f=>'<div class="row" data-id="f:'+f.id+'"><span class="dot" style="background:'+(!f.effective?'#5b6475':f.direction==='positive'?'var(--grn)':f.direction==='negative'?'var(--red)':'#5b6475')+'"></span><div class="main"><div class="t w2">'+nameOf("f:"+f.id)+'</div><div class="s">'+fmtD(f.date)+'</div></div></div>').join("");
  $("#var").innerHTML=(()=>{const FX=["brent","usd-rub","ofz-yields"],R=v=>('<div class="row" data-id="v:'+v.id+'"><div class="main"><div class="t">'+NAMES[v.id]+'</div><div class="s">'+v.displayPrevious+'</div></div>'+gauge(v.id)+'<div class="r"><div class="v">'+v.displayValue+'</div><div class="c '+chg(v)+'">'+v.change+'</div></div></div>'),a=D.variables.filter(v=>FX.includes(v.id)),b=D.variables.filter(v=>!FX.includes(v.id));return (a.length?'<div class="sub">Постоянные</div>'+a.map(R).join(""):"")+(b.length?'<div class="sub">Новости недели</div>'+b.map(R).join(""):"")})();
- $("#ast").innerHTML=D.assets.map(a=>{const d=a.modelWeight-a.baseWeight;
+ $("#ast").innerHTML=D.assets.map(a=>{const d=a.modelWeight-baseWeight(a);
   return '<div class="row" data-id="a:'+a.id+'">'+aico(a)+'<div class="main"><div class="t">'+a.name+'</div><div class="s">'+a.benchmark+'</div></div>'+icon(wk(a.id),32)+'<div class="r"><div class="w">'+a.modelWeight+'%</div><span class="pill '+cls(d)+'">'+(d?mk(d)+' '+(d>0?'+':'−')+Math.abs(d)+' п.п.':'без изм.')+'</span></div></div>'}).join("");
  document.querySelectorAll(".row").forEach(n=>n.onclick=e=>{e.stopPropagation();select(n.dataset.id)});}
 function links(){const L=[];
@@ -179,7 +180,7 @@ function select(id){sel=sel===id?null:id;const hn=document.getElementById("hint"
  const k=id[0],i=id.slice(2);let h="",more="";
  if(k==="f"){const f=D.factors.find(x=>x.id===i);h='<h3>'+nameOf(id)+'</h3><span class="tag">'+fmtD(f.date)+'</span><span class="tag">'+f.status+'</span>';more='<p>'+(f.description||"")+'</p><p>Источник: '+f.source+'</p>'+lk(f.url,"Открыть источник")}
  if(k==="v"){const v=D.variables.find(x=>x.id===i);h='<h3>'+v.name+'</h3><span class="tag">'+v.displayPrevious+' → '+v.displayValue+'</span><span class="tag">'+v.change+'</span>'+VL(i);more='<p>'+v.description+'</p>'+(v.source?'<p>Источник: '+v.source+'</p>':'')+lk(v.url,"Открыть источник")}
- if(k==="a"){const a=D.assets.find(x=>x.id===i);h='<h3>'+a.name+' · '+a.modelWeight+'%</h3><span class="tag">'+a.benchmark+'</span><span class="tag">погода '+wxs(a.id)+'</span><span class="tag">было '+a.baseWeight+'%</span>'+effects(i).filter(e=>e.score).map(e=>'<div class="lk"><b class="'+cls(e.score)+'">'+mk(e.score)+'</b><span>'+e.name+' — '+e.rationale+'</span></div>').join("")+(effects(i).some(e=>e.score)?"":'<div class="lk"><b class="'+cls(0)+'">•</b><span>Пока без значимого влияния: связанных сигналов и новостей на этой неделе нет</span></div>');more='<p>'+a.description+'</p>'}
+ if(k==="a"){const a=D.assets.find(x=>x.id===i);h='<h3>'+a.name+' · '+a.modelWeight+'%</h3><span class="tag">'+a.benchmark+'</span><span class="tag">погода '+wxs(a.id)+'</span><span class="tag">было '+baseWeight(a)+'%</span>'+effects(i).filter(e=>e.score).map(e=>'<div class="lk"><b class="'+cls(e.score)+'">'+mk(e.score)+'</b><span>'+e.name+' — '+e.rationale+'</span></div>').join("")+(effects(i).some(e=>e.score)?"":'<div class="lk"><b class="'+cls(0)+'">•</b><span>Пока без значимого влияния: связанных сигналов и новостей на этой неделе нет</span></div>');more='<p>'+a.description+'</p>'}
  h+='<span class="tg" id="tg">Подробнее</span><div id="more">'+more+'</div>';
  $("#ib").innerHTML=h;
  $("#tg").onclick=()=>{const e=$("#info").classList.toggle("exp");$("#tg").textContent=e?"Свернуть":"Подробнее"};
