@@ -139,7 +139,7 @@
       "color": "#72dfd1",
       "description": "Краткие инструменты денежного рынка с минимальной процентной дюрацией.",
       "baseWeight": 20,
-      "modelWeight": 23
+      "modelWeight": 25
     },
     {
       "id": "ofz",
@@ -161,7 +161,7 @@
       "color": "#c4a3ff",
       "description": "Рублёвый корпоративный долг: процентный риск плюс кредитный спред.",
       "baseWeight": 20,
-      "modelWeight": 20
+      "modelWeight": 19
     },
     {
       "id": "currency",
@@ -183,7 +183,7 @@
       "color": "#7eb5f5",
       "description": "Российский фондовый рынок, измеряемый индексом полной доходности MCFTR.",
       "baseWeight": 20,
-      "modelWeight": 18
+      "modelWeight": 17
     }
   ],
   "edges": [
