@@ -1,4 +1,4 @@
-Время выгрузки: 2026-12-25T19:06:06+03:00 (Europe/Moscow)
+Время выгрузки: 2026-12-26T21:20:39+03:00 (Europe/Moscow)
 RGBITR: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/RGBITR.json?iss.meta=off&from=2025-12-31&till=2026-12-25&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
 RUCBTRNS: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/RUCBTRNS.json?iss.meta=off&from=2025-12-31&till=2026-12-25&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
 RUCEU: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/RUCEU.json?iss.meta=off&from=2025-12-31&till=2026-12-25&history.columns=TRADEDATE%2CCLOSE ; сессия: основная
