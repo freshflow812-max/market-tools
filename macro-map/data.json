@@ -361,5 +361,8 @@
     "gangan-cbr": "ЦБ: смягчение риторики",
     "rosstat-inflation": "Инфляция: годовая ускорилась",
     "budget-deficit": "Бюджет: дефицит ниже плана"
+  },
+  "thr": {
+    "rate-expectations": [1, 1, 1]
   }
 }
