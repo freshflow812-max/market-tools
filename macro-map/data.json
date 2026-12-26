@@ -1,150 +1,150 @@
 {
   "meta": {
-    "date": "2026-12-15",
-    "period": "9–15 декабря 2026",
+    "date": "2026-12-25",
+    "period": "19–25 декабря 2026",
     "title": "Карта влияния",
-    "mode": "test_review",
-    "note": "Тестовая редакция. Карту обновлять только после согласования этой таблицы.",
+    "mode": "approved",
+    "note": "События 1, 2 и 11 одобрены владельцем; остальные кандидаты отклонены.",
     "source": "corp-actions",
-    "focusNote": "Фокус на потенциальной ребалансировке, а не полная картина недели. Остальные события — в таблице."
+    "focusNote": "Три одобренных события недели; остальные — в таблице наблюдения."
   },
   "factors": [
     {
-      "id": "cbr-survey-rates",
+      "id": "gangan-cbr",
       "kind": "expectation",
-      "title": "Опрос ЦБ: прогноз средней ключевой ставки на 2027 год повышен до 13,5% с 12,8%",
-      "date": "2026-12-09",
-      "source": "Банк России / опрос аналитиков",
-      "url": "https://www.cbr.ru/statistics/ddkp/mo_br/",
+      "title": "Ганган: базовый сценарий сохраняется; нейтральный сигнал обсуждался, повышение не предрешено",
+      "date": "2026-12-23",
+      "source": "Интерфакс / Андрей Ганган",
+      "url": "https://www.interfax.ru/interview/1138498",
       "status": "Фактор недели",
-      "direction": "negative",
+      "direction": "positive",
       "horizon": "Неделя",
       "variableId": "rate-expectations",
       "expectedVariable": null,
       "effective": true,
-      "description": ""
+      "description": "Смягчение трактовки декабрьского сигнала ЦБ; поддержка ОФЗ и акций"
     },
     {
-      "id": "geopolitics-oil",
-      "kind": "event",
-      "title": "Снижение риска односторонних ударов по Ирану уменьшило геополитическую премию в нефти",
-      "date": "2026-12-11",
-      "source": "Интерфакс",
-      "url": "https://www.interfax.ru/business/1135072",
+      "id": "rosstat-inflation",
+      "kind": "statistic",
+      "title": "Недельная инфляция 0,26%; годовая ускорилась до 7,87% с 7,78%",
+      "date": "2026-12-23",
+      "source": "Росстат / Интерфакс",
+      "url": "https://www.interfax.ru/business/1138552",
       "status": "Фактор недели",
       "direction": "negative",
       "horizon": "Неделя",
-      "variableId": "brent",
+      "variableId": "inflation",
       "expectedVariable": null,
       "effective": true,
-      "description": "Снижение геополитической премии давит на нефть; Brent за неделю упал на 8,0%"
+      "description": "Годовая инфляция превысила прогноз ЦБ 7,1–7,6%; давление на ОФЗ и акции"
     },
     {
-      "id": "fed-hike",
-      "kind": "event",
-      "title": "ФРС повысила ставку на 25 б. п. до 4–4,25%",
-      "date": "2026-12-09",
-      "source": "Интерфакс",
-      "url": "https://www.interfax.ru/world/1134531",
-      "status": "Ещё не сработал",
-      "direction": "negative",
+      "id": "budget-deficit",
+      "kind": "statistic",
+      "title": "Путин: дефицит бюджета РФ в 2026 году составит 2,7% ВВП — ниже плана",
+      "date": "2026-12-25",
+      "source": "Интерфакс / Владимир Путин",
+      "url": "https://www.interfax.ru/business/1138945",
+      "status": "Фактор недели",
+      "direction": "positive",
       "horizon": "Неделя",
       "variableId": "usd-rub",
       "expectedVariable": null,
-      "effective": false,
-      "description": "Укрепление доллара может ослабить рубль; порог USD/RUB ±1% пока не пройден"
+      "effective": true,
+      "description": "Сентябрьская оценка 3,2% ВВП снижена; умеренная поддержка рубля"
     }
   ],
   "variables": [
     {
       "id": "rate-expectations",
-      "name": "Ожидаемая средняя ключевая ставка на 2027 год",
+      "name": "Ожидания ключевой ставки",
       "label": "ОЖИДАНИЕ КЛЮЧЕВОЙ СТАВКИ",
       "subVariableOf": null,
-      "displayValue": "13,5%",
-      "displayPrevious": "12,8%",
-      "change": "+0,7 п. п.",
-      "threshold": "смещение консенсуса",
-      "strength": 100,
-      "status": "active",
-      "direction": "negative",
-      "source": "Банк России / опрос аналитиков, 09.12.2026",
-      "url": "https://www.cbr.ru/statistics/ddkp/mo_br/",
-      "effect": "Ключевая ставка высокая более долгий период",
-      "description": "Медианный прогноз аналитиков: ключевая ставка останется высокой более долгий период. Период: Опрос Банка России, 09.12.2026. Изменение: +0,7 п. п.; порог смещение консенсуса.",
-      "mechanism": "Ключевая ставка высокая более долгий период"
+      "displayValue": "Смешанный сигнал: повышение обсуждается, но не предрешено",
+      "displayPrevious": "18.12 → 25.12",
+      "change": "Смешанный сигнал: повышение обсуждается, но не предрешено",
+      "threshold": "Качественный сигнал",
+      "strength": 50,
+      "status": "observation",
+      "direction": "neutral",
+      "source": "Банк России / Ганган, 23.12.2026",
+      "url": "https://www.interfax.ru/interview/1138498",
+      "effect": "Смешанный сигнал по ставке; смягчение трактовки без изменения численного консенсуса",
+      "description": "Смягчение трактовки 23.12; повтор прежней жёсткой позиции 25.12, без нового решения. Период: 18.12 → 25.12. Изменение: Смешанный сигнал: повышение обсуждается, но не предрешено; порог Качественный сигнал.",
+      "mechanism": "Смешанный сигнал по ставке; смягчение трактовки без изменения численного консенсуса"
     },
     {
       "id": "ofz-yields",
-      "name": "Доходности длинных ОФЗ-ПД",
+      "name": "Доходность ОФЗ 26240",
       "label": "РЕЗУЛЬТАТ ОФЗ · СТАВКА ДЛЯ ДРУГИХ АКТИВОВ",
       "subVariableOf": "rate-expectations",
-      "displayValue": "+15 б. п.",
-      "displayPrevious": "04.12 → 10.12",
-      "change": "+15 б. п.",
+      "displayValue": "16,83%",
+      "displayPrevious": "17,06%",
+      "change": "−23 б. п.",
       "threshold": "±10 б. п. (допущение)",
       "strength": 50,
       "status": "observation",
-      "direction": "negative",
-      "source": "MOEX ISS, ОФЗ-ПД 04.12.2026 · MOEX ISS, ОФЗ-ПД 10.12.2026",
-      "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities.json?date=2026-12-04&iss.meta=off",
-      "effect": "Доходности длинных ОФЗ: рыночный показатель, а не отдельный сигнал для самих ОФЗ; репо и флоатеры имеют смешанный эффект",
-      "description": "Равновзвешенное среднее изменения YIELDCLOSE по 30 выпускам ОФЗ-ПД, присутствующим в обеих датах; рыночный показатель, а не отдельный сигнал для самих ОФЗ. Период: 04.12 → 10.12. Изменение: +15 б. п.; порог ±10 б. п. (допущение).",
-      "mechanism": "Доходности длинных ОФЗ: рыночный показатель, а не отдельный сигнал для самих ОФЗ; репо и флоатеры имеют смешанный эффект. Для самих ОФЗ это рыночный результат, а не дополнительный сигнал; для других активов — внешний процентный канал."
+      "direction": "positive",
+      "source": "MOEX ISS, SU26240RMFS0, 18.12 и 25.12",
+      "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities/SU26240RMFS0.json?iss.meta=off&from=2026-12-18&till=2026-12-25&history.columns=TRADEDATE%2CYIELDCLOSE",
+      "effect": "Доходности ОФЗ снизились; рыночный результат, а не отдельный сигнал для самих ОФЗ",
+      "description": "YIELDCLOSE ОФЗ 26240; рыночный результат, а не отдельный сигнал для самих ОФЗ. Период: 18.12 → 25.12. Изменение: −23 б. п.; порог ±10 б. п. (допущение).",
+      "mechanism": "Доходности ОФЗ снизились; рыночный результат, а не отдельный сигнал для самих ОФЗ. Для самих ОФЗ это рыночный результат, а не дополнительный сигнал; для других активов — внешний процентный канал."
     },
     {
       "id": "brent",
-      "name": "Нефть Brent, февральский фьючерс ICE",
+      "name": "Нефть Brent, BR-1.27 (BRF7)",
       "label": "СЫРЬЕВОЙ КАНАЛ",
       "subVariableOf": null,
-      "displayValue": "$83,51",
-      "displayPrevious": "$90,75",
-      "change": "−8,0%",
+      "displayValue": "$90,72",
+      "displayPrevious": "$90,34",
+      "change": "+0,42%",
       "threshold": "±5%",
-      "strength": 100,
-      "status": "active",
-      "direction": "negative",
-      "source": "Интерфакс: закрытие 08.12 $90,75 · Интерфакс: 15.12 18:12 мск $83,51",
-      "url": "https://www.interfax.ru/world/1134571",
-      "effect": "Нефтегаз: давление на выручку",
-      "description": "Февральский фьючерс Brent на ICE; конечная точка внутридневная, не официальное закрытие. Период: Закрытие 08.12 → 15.12 18:12 мск. Изменение: −8,0%; порог ±5%.",
-      "mechanism": "Нефтегаз: давление на выручку"
+      "strength": 30,
+      "status": "neutral",
+      "direction": "neutral",
+      "source": "MOEX ISS, BRF7, 18.12 и 25.12",
+      "url": "https://iss.moex.com/iss/history/engines/futures/markets/forts/securities/BRF7.json?iss.meta=off&from=2026-12-18&till=2026-12-25&history.columns=TRADEDATE%2CSETTLEPRICE",
+      "effect": "Brent почти не изменилась; порог недели не пройден",
+      "description": "SETTLEPRICE фьючерса BR-1.27 на Мосбирже; порог недели не пройден. Период: 18.12 → 25.12. Изменение: +0,42%; порог ±5%.",
+      "mechanism": "Brent почти не изменилась; порог недели не пройден"
     },
     {
       "id": "usd-rub",
       "name": "USD/RUB, официальный курс ЦБ",
       "label": "ВАЛЮТНЫЙ КАНАЛ",
       "subVariableOf": null,
-      "displayValue": "₽83,4818",
-      "displayPrevious": "₽83,2502",
-      "change": "+0,28%",
+      "displayValue": "₽81,904",
+      "displayPrevious": "₽83,2852",
+      "change": "−1,66%",
       "threshold": "±1%",
-      "strength": 30,
-      "status": "neutral",
-      "direction": "neutral",
-      "source": "Банк России, 08.12.2026 · Банк России, 15.12.2026",
-      "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=08/12/2026",
-      "effect": "Курс рубля: без сигнала; месячное сокращение текущего счёта давит, его накопленный рост и операции Минфина поддерживают рубль, но порог USD/RUB не пройден",
-      "description": "Официальный курс доллара США Банка России. Период: 08.12 → 15.12. Изменение: +0,28%; порог ±1%.",
-      "mechanism": "Курс рубля: без сигнала; месячное сокращение текущего счёта давит, его накопленный рост и операции Минфина поддерживают рубль, но порог USD/RUB не пройден"
+      "strength": 100,
+      "status": "active",
+      "direction": "positive",
+      "source": "Банк России, 18.12.2026 и 26.12.2026",
+      "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=26/12/2026",
+      "effect": "Рубль укрепился; бюджетный фактор поддерживает, но не объясняет всё движение",
+      "description": "Официальный курс доллара США Банка России; рубль укрепился больше чем на 1%. Период: 18.12 → 26.12 (курс опубликован 25.12). Изменение: −1,66%; порог ±1%.",
+      "mechanism": "Рубль укрепился; бюджетный фактор поддерживает, но не объясняет всё движение"
     },
     {
       "id": "inflation",
       "name": "Инфляция за неделю",
       "label": "ЦЕНОВОЕ ДАВЛЕНИЕ",
       "subVariableOf": null,
-      "displayValue": "0,31%",
-      "displayPrevious": "0,19%",
-      "change": "+0,12 п. п.",
+      "displayValue": "0,26%",
+      "displayPrevious": "0,25%",
+      "change": "+0,01 п. п.; годовая 7,78% → 7,87%",
       "threshold": "±0,05 п. п.",
-      "strength": 100,
-      "status": "active",
+      "strength": 30,
+      "status": "neutral",
       "direction": "negative",
-      "source": "Росстат через Ведомости, 09.12.2026",
-      "url": "https://www.vedomosti.ru/economics/news/2026/12/09/1419416-inflyatsiya-uskorilas",
-      "effect": "Ставка дольше высокой",
-      "description": "Индекс потребительских цен Росстата за неделю. Период: 1–7.12 против 24–30.11. Изменение: +0,12 п. п.; порог ±0,05 п. п..",
-      "mechanism": "Ставка дольше высокой"
+      "source": "Росстат / Интерфакс, 23.12.2026",
+      "url": "https://www.interfax.ru/business/1138552",
+      "effect": "Годовая инфляция выше прогноза ЦБ, но недельный порог не пройден",
+      "description": "Недельная инфляция ускорилась незначительно; годовая выросла с 7,78% до 7,87%, выше прогноза ЦБ 7,1–7,6%. Период: 8–14.12 → 15–21.12. Изменение: +0,01 п. п.; годовая 7,78% → 7,87%; порог ±0,05 п. п..",
+      "mechanism": "Годовая инфляция выше прогноза ЦБ, но недельный порог не пройден"
     }
   ],
   "assets": [
@@ -209,31 +209,31 @@
       "variableId": "rate-expectations",
       "assetId": "lqdt",
       "score": 0,
-      "rationale": "Нет самостоятельного сигнала"
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "rate-expectations",
       "assetId": "ofz",
-      "score": -1,
-      "rationale": "Ключевая ставка высокая более долгий период"
+      "score": 0,
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "rate-expectations",
       "assetId": "corporate",
-      "score": -1,
-      "rationale": "Ключевая ставка высокая более долгий период"
+      "score": 0,
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "rate-expectations",
       "assetId": "currency",
       "score": 0,
-      "rationale": "Нет самостоятельного сигнала"
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "rate-expectations",
       "assetId": "stocks",
-      "score": -1,
-      "rationale": "Ключевая ставка высокая более долгий период"
+      "score": 0,
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "ofz-yields",
@@ -269,99 +269,92 @@
       "variableId": "brent",
       "assetId": "lqdt",
       "score": 0,
-      "rationale": "Нет самостоятельного сигнала"
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "brent",
       "assetId": "ofz",
       "score": 0,
-      "rationale": "Нет самостоятельного сигнала"
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "brent",
       "assetId": "corporate",
       "score": 0,
-      "rationale": "Нет самостоятельного сигнала"
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "brent",
       "assetId": "currency",
       "score": 0,
-      "rationale": "Нет самостоятельного сигнала"
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "brent",
       "assetId": "stocks",
-      "score": -2,
-      "rationale": "Нефтегаз: давление на выручку"
+      "score": 0,
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "usd-rub",
       "assetId": "lqdt",
       "score": 0,
-      "rationale": "Порог не превышен"
+      "rationale": "Нет самостоятельного сигнала"
     },
     {
       "variableId": "usd-rub",
       "assetId": "ofz",
       "score": 0,
-      "rationale": "Порог не превышен"
+      "rationale": "Нет самостоятельного сигнала"
     },
     {
       "variableId": "usd-rub",
       "assetId": "corporate",
       "score": 0,
-      "rationale": "Порог не превышен"
+      "rationale": "Нет самостоятельного сигнала"
     },
     {
       "variableId": "usd-rub",
       "assetId": "currency",
-      "score": 0,
-      "rationale": "Порог не превышен"
-    },
-    {
-      "variableId": "usd-rub",
-      "assetId": "stocks",
-      "score": 0,
-      "rationale": "Порог не превышен"
-    },
-    {
-      "variableId": "inflation",
-      "assetId": "lqdt",
       "score": 1,
-      "rationale": "Ставка дольше высокой"
+      "rationale": "Рубль укрепился; бюджетный фактор поддерживает, но не объясняет всё движение"
+    },
+    {
+      "variableId": "usd-rub",
+      "assetId": "stocks",
+      "score": 1,
+      "rationale": "Рубль укрепился; бюджетный фактор поддерживает, но не объясняет всё движение"
+    },
+    {
+      "variableId": "inflation",
+      "assetId": "lqdt",
+      "score": 0,
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "inflation",
       "assetId": "ofz",
-      "score": -2,
-      "rationale": "Ставка дольше высокой"
+      "score": 0,
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "inflation",
       "assetId": "corporate",
-      "score": -1,
-      "rationale": "Ставка дольше высокой"
+      "score": 0,
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "inflation",
       "assetId": "currency",
       "score": 0,
-      "rationale": "Нет самостоятельного сигнала"
+      "rationale": "Порог не превышен"
     },
     {
       "variableId": "inflation",
       "assetId": "stocks",
-      "score": -1,
-      "rationale": "Ставка дольше высокой"
+      "score": 0,
+      "rationale": "Порог не превышен"
     }
   ],
-  "variableLinks": [
-    {
-      "sourceVariableId": "brent",
-      "targetVariableId": "usd-rub",
-      "direction": "negative",
-      "label": "Порог ±5%"
-    }
-  ]
+  "variableLinks": []
 }
