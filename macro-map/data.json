@@ -157,7 +157,7 @@
       "color": "#72dfd1",
       "description": "Краткие инструменты денежного рынка с минимальной процентной дюрацией.",
       "baseWeight": 20,
-      "modelWeight": 25
+      "modelWeight": 23
     },
     {
       "id": "ofz",
@@ -168,7 +168,7 @@
       "color": "#8aa7ff",
       "description": "Рублёвые государственные облигации, чувствительные к изменению доходностей.",
       "baseWeight": 20,
-      "modelWeight": 18
+      "modelWeight": 19
     },
     {
       "id": "corporate",
@@ -179,7 +179,7 @@
       "color": "#c4a3ff",
       "description": "Рублёвый корпоративный долг: процентный риск плюс кредитный спред.",
       "baseWeight": 20,
-      "modelWeight": 19
+      "modelWeight": 20
     },
     {
       "id": "currency",
