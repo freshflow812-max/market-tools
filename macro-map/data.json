@@ -57,28 +57,10 @@
   ],
   "variables": [
     {
-      "id": "rate-expectations",
-      "name": "Ожидания ключевой ставки",
-      "label": "ОЖИДАНИЕ КЛЮЧЕВОЙ СТАВКИ",
-      "subVariableOf": null,
-      "displayValue": "",
-      "displayPrevious": "",
-      "change": "",
-      "threshold": "",
-      "strength": 50,
-      "status": "observation",
-      "direction": "neutral",
-      "source": "Банк России / Ганган, 23.12.2026",
-      "url": "https://www.interfax.ru/interview/1138498",
-      "effect": "",
-      "description": "",
-      "mechanism": ""
-    },
-    {
       "id": "ofz-yields",
       "name": "Доходность ОФЗ 26240",
       "label": "РЕЗУЛЬТАТ ОФЗ · СТАВКА ДЛЯ ДРУГИХ АКТИВОВ",
-      "subVariableOf": "rate-expectations",
+      "subVariableOf": null,
       "displayValue": "16,83%",
       "displayPrevious": "17,06%",
       "change": "−23 б. п.",
@@ -134,7 +116,7 @@
       "label": "ЦЕНОВОЕ ДАВЛЕНИЕ",
       "subVariableOf": null,
       "displayValue": "7,87%",
-      "displayPrevious": "7,78% · 14.12.2026",
+      "displayPrevious": "7,78%",
       "change": "+0,09 п. п.",
       "threshold": "±0,05 п. п.",
       "strength": 30,
@@ -205,36 +187,6 @@
     }
   ],
   "edges": [
-    {
-      "variableId": "rate-expectations",
-      "assetId": "lqdt",
-      "score": 0,
-      "rationale": "Порог не превышен"
-    },
-    {
-      "variableId": "rate-expectations",
-      "assetId": "ofz",
-      "score": 0,
-      "rationale": "Порог не превышен"
-    },
-    {
-      "variableId": "rate-expectations",
-      "assetId": "corporate",
-      "score": 0,
-      "rationale": "Порог не превышен"
-    },
-    {
-      "variableId": "rate-expectations",
-      "assetId": "currency",
-      "score": 0,
-      "rationale": "Порог не превышен"
-    },
-    {
-      "variableId": "rate-expectations",
-      "assetId": "stocks",
-      "score": 0,
-      "rationale": "Порог не превышен"
-    },
     {
       "variableId": "ofz-yields",
       "assetId": "lqdt",
@@ -362,13 +314,7 @@
     "rosstat-inflation": "Инфляция: годовая ускорилась",
     "budget-deficit": "Бюджет: дефицит ниже плана"
   },
-  "thr": {
-    "rate-expectations": [
-      1,
-      1,
-      1
-    ]
-  },
+  "thr": {},
   "factorEdges": [
     {
       "factorId": "budget-deficit",
