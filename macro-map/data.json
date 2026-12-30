@@ -60,6 +60,24 @@
       "mechanism": "Возможная пауза размещений сокращает будущее предложение длинных ОФЗ и поддерживает их цены"
     },
     {
+      "id": "brent",
+      "name": "Нефть Brent, BR-1.27 (BRF7)",
+      "label": "СЫРЬЕВОЙ КАНАЛ",
+      "subVariableOf": null,
+      "displayValue": "$90,21",
+      "displayPrevious": "$90,72",
+      "change": "−0,56%",
+      "threshold": "±5%",
+      "strength": 30,
+      "status": "neutral",
+      "direction": "neutral",
+      "source": "MOEX ISS, BRF7, 25.12 и 29.12",
+      "url": "https://iss.moex.com/iss/history/engines/futures/markets/forts/securities/BRF7.json?iss.meta=off&from=2026-12-25&till=2026-12-29&history.columns=TRADEDATE%2CSETTLEPRICE",
+      "effect": "Brent почти не изменилась; порог недели не пройден",
+      "description": "SETTLEPRICE фьючерса BR-1.27 на Мосбирже; порог недели не пройден. Период: 25.12 → 29.12. Изменение: −0,56%; порог ±5%.",
+      "mechanism": "Brent почти не изменилась; порог недели не пройден"
+    },
+    {
       "id": "usd-rub",
       "name": "USD/RUB, официальный курс ЦБ",
       "label": "ВАЛЮТНЫЙ КАНАЛ",
@@ -167,6 +185,36 @@
       "rationale": "Порог не превышен"
     },
     {
+      "variableId": "brent",
+      "assetId": "lqdt",
+      "score": 0,
+      "rationale": "Порог не превышен"
+    },
+    {
+      "variableId": "brent",
+      "assetId": "ofz",
+      "score": 0,
+      "rationale": "Порог не превышен"
+    },
+    {
+      "variableId": "brent",
+      "assetId": "corporate",
+      "score": 0,
+      "rationale": "Порог не превышен"
+    },
+    {
+      "variableId": "brent",
+      "assetId": "currency",
+      "score": 0,
+      "rationale": "Порог не превышен"
+    },
+    {
+      "variableId": "brent",
+      "assetId": "stocks",
+      "score": 0,
+      "rationale": "Порог не превышен"
+    },
+    {
       "variableId": "usd-rub",
       "assetId": "lqdt",
       "score": 0,
@@ -203,5 +251,21 @@
     "minfin-ofz-pause": "Минфин: пауза по 17,5%",
     "cbr-fx-operations": "ЦБ: больше покупок валюты"
   },
-  "thr": {}
+  "thr": {
+    "ofz-yields": [
+      3,
+      19.171077,
+      1
+    ],
+    "brent": [
+      -0.56,
+      7.247492,
+      -1
+    ],
+    "usd-rub": [
+      -0.09,
+      2.019402,
+      1
+    ]
+  }
 }

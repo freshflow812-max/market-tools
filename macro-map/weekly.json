@@ -8,7 +8,7 @@
     "status": "approved",
     "candidateRows": 2,
     "selectedFactors": 2,
-    "selectedVariables": 2,
+    "selectedVariables": 3,
     "focusFactorIds": [
       "minfin-ofz-pause",
       "cbr-fx-operations"
@@ -30,11 +30,41 @@
       "threshold": "±10 б. п. (допущение)",
       "signal": "observation",
       "direction": "positive",
+      "gauge": [
+        3,
+        19.171077,
+        1
+      ],
       "definition": "YIELDCLOSE ОФЗ 26240; рыночный результат, а не отдельный сигнал для самих ОФЗ",
       "sources": [
         {
           "name": "MOEX ISS, SU26240RMFS0, 25.12 и 29.12",
           "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities/SU26240RMFS0.json?iss.meta=off&from=2026-12-18&till=2026-12-29&history.columns=TRADEDATE%2CYIELDCLOSE"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "brent",
+      "name": "Нефть Brent, BR-1.27 (BRF7)",
+      "period": "25.12 → 29.12",
+      "start": 90.72,
+      "end": 90.21,
+      "unit": "USD/bbl",
+      "change": "−0,56%",
+      "threshold": "±5%",
+      "signal": "neutral",
+      "direction": "neutral",
+      "gauge": [
+        -0.56,
+        7.247492,
+        -1
+      ],
+      "definition": "SETTLEPRICE фьючерса BR-1.27 на Мосбирже; порог недели не пройден",
+      "sources": [
+        {
+          "name": "MOEX ISS, BRF7, 25.12 и 29.12",
+          "url": "https://iss.moex.com/iss/history/engines/futures/markets/forts/securities/BRF7.json?iss.meta=off&from=2026-12-25&till=2026-12-29&history.columns=TRADEDATE%2CSETTLEPRICE"
         }
       ],
       "verified": true
@@ -50,6 +80,11 @@
       "threshold": "±3%",
       "signal": "neutral",
       "direction": "neutral",
+      "gauge": [
+        -0.09,
+        2.019402,
+        1
+      ],
       "definition": "Официальный курс доллара США Банка России; отклонение не формирует самостоятельный сигнал",
       "sources": [
         {
@@ -124,6 +159,20 @@
       "rationales": {
         "ofz": "Возможный отказ от новых аукционов → меньше предложения длинных ОФЗ → поддержка цен выпусков"
       }
+    },
+    {
+      "factorIds": [],
+      "pendingFactorIds": [],
+      "variableId": "brent",
+      "effect": "Brent почти не изменилась; порог недели не пройден",
+      "impacts": {
+        "lqdt": 0,
+        "ofz": 0,
+        "corporate": 0,
+        "currency": 0,
+        "stocks": 0
+      },
+      "rationales": {}
     },
     {
       "factorIds": [
