@@ -98,6 +98,8 @@ jobs:
           python -m app.export_static --out _site --standalone
           python -m app.export_static --single _site/dividend-gap.html
           cp -r macro-map _site/macro-map
+          mkdir -p _site/data
+          cp -r data/macro-map _site/data/macro-map
           test -f _site/macro-map/index.html
           test -f _site/macro-map/data.json
 
