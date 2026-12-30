@@ -198,7 +198,7 @@ document.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedT
 document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")goWeek(-1);if(e.key==="ArrowRight")goWeek(1)});
 render();navState();
 (async()=>{
- const bases=["https://raw.githubusercontent.com/freshflow812-max/market-tools/master/data/macro-map/weeks/"];
+ const bases=["../data/macro-map/weeks/","https://raw.githubusercontent.com/freshflow812-max/market-tools/master/data/macro-map/weeks/"];
  let idx=null,base=null;
  for(const b of bases){try{const r=await fetch(b+"index.json",{cache:"no-store"});if(r.ok){idx=await r.json();base=b;break}}catch(_){}}
  if(!idx||!Array.isArray(idx.weeks))return;
