@@ -140,7 +140,7 @@ function render(){
   return '<div class="row" data-id="a:'+a.id+'">'+aico(a)+'<div class="main"><div class="t">'+a.name+'</div><div class="s">'+a.benchmark+'</div></div>'+icon(wk(a.id),32)+'<div class="r"><div class="w">'+a.modelWeight+'%</div><span class="pill '+cls(d)+'">'+(d?mk(d)+' '+(d>0?'+':'−')+Math.abs(d)+' п.п.':'без изм.')+'</span></div></div>'}).join("");
  document.querySelectorAll(".row").forEach(n=>n.onclick=e=>{e.stopPropagation();select(n.dataset.id)});}
 function links(){const L=[];
- D.factors.forEach(f=>L.push({a:"f:"+f.id,b:"v:"+f.variableId,k:"fv"}));
+ D.factors.forEach(f=>L.push({a:"f:"+f.id,b:"v:"+f.variableId,k:"fv",s:f.direction==="positive"?1:f.direction==="negative"?-1:0}));
  (D.variableLinks||[]).forEach(l=>L.push({a:"v:"+l.sourceVariableId,b:"v:"+l.targetVariableId,k:"vv",s:sg(l.score)}));
  (D.factorEdges||[]).filter(e=>e.score!==0).forEach(e=>L.push({a:"f:"+e.factorId,b:"a:"+e.assetId,k:"fa",s:sg(e.score)}));
  D.edges.filter(e=>e.score!==0).forEach(e=>L.push({a:"v:"+e.variableId,b:"a:"+e.assetId,k:"va",s:sg(e.score)}));return L}
@@ -162,8 +162,8 @@ function drawNow(na){const svg=$("#lines");svg.innerHTML="";if(!sel)return;
  Object.values(att).forEach(arr=>{arr.sort((p,q)=>p.o-q.o);const n=arr.length;arr.forEach((r,i)=>{const off=(i-(n-1)/2)*6;if(r.e==="a")r.it.ya+=off;else r.it.yb+=off})});
  let ri=0,li=0;items.forEach((it,i)=>{const l=it.l,left=l.k==="vv";const x=left?it.xl-9-(li++)*4.5:it.xr+7+(ri++)*4.5;
   const d=left?"M"+it.xl+" "+it.ya+" H"+x+" V"+it.yb+" H"+(it.xl-1):"M"+it.xr+" "+it.ya+" H"+x+" V"+it.yb+" H"+(it.xr+1);
-  const c=l.k==="fv"?"#4c8dff":(l.s<0?"#f0524f":"#2ebd85");
-  const m=l.k==="fv"?"blu":(l.s<0?"red":"grn");
+  const c=l.s<0?"#f0524f":l.s>0?"#2ebd85":"#4c8dff";
+  const m=l.s<0?"red":l.s>0?"grn":"blu";
   const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke",c);p.setAttribute("stroke-width",2.2);p.setAttribute("stroke-linejoin","round");p.setAttribute("marker-end","url(#m"+m+")");
   svg.appendChild(p);const len=p.getTotalLength();p.style.strokeDasharray=len;if(!na)p.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:500,easing:"ease-out"});p.style.strokeDashoffset=0;});}
 function lk(u,t){return u?'<p><a href="'+u+'" target="_blank" rel="noopener">'+t+'</a></p>':""}
