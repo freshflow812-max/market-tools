@@ -97,6 +97,7 @@ jobs:
         run: |
           python -m app.export_static --out _site --standalone
           python -m app.export_static --single _site/dividend-gap.html
+          git restore --source=HEAD --worktree -- data/macro-map
           cp -r macro-map _site/macro-map
           mkdir -p _site/data
           cp -r data/macro-map _site/data/macro-map
