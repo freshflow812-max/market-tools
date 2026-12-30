@@ -6,16 +6,17 @@
       "label": "26–30 декабря 2026"
     },
     "status": "approved",
-    "candidateRows": 2,
-    "selectedFactors": 2,
+    "candidateRows": 3,
+    "selectedFactors": 3,
     "selectedVariables": 3,
     "focusFactorIds": [
       "minfin-ofz-pause",
-      "cbr-fx-operations"
+      "cbr-fx-operations",
+      "cbr-key-rate-summary"
     ],
-    "focusNote": "Две одобренные темы недели; PMI будет добавлен после проверки.",
+    "focusNote": "Три одобренные темы недели: ОФЗ, валютные операции и резюме ЦБ по ключевой ставке.",
     "method": "Сначала новости и отбор важных, затем цепочка фактор → переменная → эффект → класс актива. Факторы объясняют переменные и не добавляют очки поверх их эффекта. Направление фактора не зависит от его текущей реализации.",
-    "reviewNote": "Минфин и операции Банка России одобрены владельцем; PMI пока вне фокуса."
+    "reviewNote": "Минфин, валютные операции и резюме Банка России одобрены владельцем."
   },
   "variables": [
     {
@@ -139,16 +140,39 @@
       "factorState": "active",
       "addsScore": false,
       "shortTitle": "ЦБ: больше покупок валюты"
+    },
+    {
+      "id": "cbr-key-rate-summary",
+      "date": "2026-12-30",
+      "headline": "Резюме ЦБ: ставка сохранена на 14%, но на ближайших заседаниях будет оцениваться повышение",
+      "kind": "expectation",
+      "direction": "negative",
+      "importance": "high",
+      "selected": true,
+      "mapRole": "opposing_factor",
+      "variableId": "ofz-yields",
+      "selectionReason": "Умеренно жёсткий сигнал → выше ожидаемая траектория ставки → давление на цены длинных ОФЗ",
+      "expectedEffect": "Большинство поддержало 14%, но допускает повышение на ближайших заседаниях; сторонники ужесточения предлагали 15–16%",
+      "context": "Устойчивая инфляция не снижается, диапазон оценок расширился до 5–7% с.к.г.; проинфляционные риски возросли",
+      "source": {
+        "name": "Банк России, резюме 30.12.2026",
+        "url": "https://www.cbr.ru/dkp/mp_dec/decision_key_rate/summary_key_rate_30122026/"
+      },
+      "verification": "verified",
+      "factorState": "active",
+      "addsScore": false,
+      "shortTitle": "ЦБ: допускает повышение ставки"
     }
   ],
   "mapping": [
     {
       "factorIds": [
-        "minfin-ofz-pause"
+        "minfin-ofz-pause",
+        "cbr-key-rate-summary"
       ],
       "pendingFactorIds": [],
       "variableId": "ofz-yields",
-      "effect": "Возможная пауза размещений сокращает будущее предложение длинных ОФЗ и поддерживает их цены",
+      "effect": "Пауза размещений поддерживает цены ОФЗ; умеренно жёсткий сигнал ЦБ ограничивает эту поддержку",
       "impacts": {
         "lqdt": 0,
         "ofz": 1,
