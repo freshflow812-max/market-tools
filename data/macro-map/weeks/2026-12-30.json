@@ -1,0 +1,226 @@
+{
+  "period": {
+    "from": "2026-12-26",
+    "to": "2026-12-30",
+    "label": "26–30 декабря 2026"
+  },
+  "status": "approved",
+  "card": {
+    "meta": {
+      "date": "2026-12-30",
+      "period": "26–30 декабря 2026",
+      "title": "Карта влияния",
+      "mode": "approved",
+      "note": "Минфин и операции Банка России одобрены владельцем; PMI пока вне фокуса.",
+      "source": "corp-actions",
+      "focusNote": "Две одобренные темы недели; PMI будет добавлен после проверки."
+    },
+    "factors": [
+      {
+        "id": "minfin-ofz-pause",
+        "kind": "event",
+        "title": "Не по 17,5%: Минфин готов продлить паузу с размещением классических ОФЗ",
+        "date": "2026-12-29",
+        "source": "Интерфакс / Антон Силуанов",
+        "url": "https://www.interfax.ru/business/1139646",
+        "status": "Фактор недели",
+        "direction": "positive",
+        "horizon": "Неделя",
+        "variableId": "ofz-yields",
+        "expectedVariable": null,
+        "effective": true,
+        "description": "Возможный отказ от новых аукционов → меньше предложения длинных ОФЗ → поддержка цен выпусков Доходности длинных выпусков получат пространство для снижения, а цены — для роста Комфортный уровень Минфина — порядка 16% против нынешних значений выше 17%"
+      },
+      {
+        "id": "cbr-fx-operations",
+        "kind": "event",
+        "title": "Банк России раскрыл параметры валютных операций на I полугодие 2027 года",
+        "date": "2026-12-29",
+        "source": "Банк России, 29.12.2026",
+        "url": "https://cbr.ru/press/event?id=33121",
+        "status": "Фактор недели",
+        "direction": "negative",
+        "horizon": "Неделя",
+        "variableId": "usd-rub",
+        "expectedVariable": null,
+        "effective": true,
+        "description": "Рост объёмов покупки валюты → давление на рубль → поддержка валютных облигаций высокого кредитного качества Фактор поддержки валютных инструментов, прежде всего корпоративных валютных облигаций высокого кредитного качества Зеркалирование 1,97 млрд руб./день; дополнительные покупки Минфина из-за снижения базовой цены Urals до $50"
+      }
+    ],
+    "variables": [
+      {
+        "id": "ofz-yields",
+        "name": "Доходность ОФЗ 26240",
+        "label": "РЕЗУЛЬТАТ ОФЗ · СТАВКА ДЛЯ ДРУГИХ АКТИВОВ",
+        "subVariableOf": null,
+        "displayValue": "16,86%",
+        "displayPrevious": "16,83%",
+        "change": "+3 б. п.",
+        "threshold": "±10 б. п. (допущение)",
+        "strength": 50,
+        "status": "observation",
+        "direction": "positive",
+        "source": "MOEX ISS, SU26240RMFS0, 25.12 и 29.12",
+        "url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQOB/securities/SU26240RMFS0.json?iss.meta=off&from=2026-12-18&till=2026-12-29&history.columns=TRADEDATE%2CYIELDCLOSE",
+        "effect": "Возможная пауза размещений сокращает будущее предложение длинных ОФЗ и поддерживает их цены",
+        "description": "YIELDCLOSE ОФЗ 26240; рыночный результат, а не отдельный сигнал для самих ОФЗ. Период: 25.12 → 29.12. Изменение: +3 б. п.; порог ±10 б. п. (допущение).",
+        "mechanism": "Возможная пауза размещений сокращает будущее предложение длинных ОФЗ и поддерживает их цены"
+      },
+      {
+        "id": "usd-rub",
+        "name": "USD/RUB, официальный курс ЦБ",
+        "label": "ВАЛЮТНЫЙ КАНАЛ",
+        "subVariableOf": null,
+        "displayValue": "₽81,9726",
+        "displayPrevious": "₽82,0458",
+        "change": "−0,09%",
+        "threshold": "±3%",
+        "strength": 30,
+        "status": "neutral",
+        "direction": "neutral",
+        "source": "Банк России, 25.12.2026 и 29.12.2026",
+        "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=29/12/2026",
+        "effect": "Рост объёмов покупки валюты оказывает давление на рубль и поддерживает валютные облигации",
+        "description": "Официальный курс доллара США Банка России; отклонение не формирует самостоятельный сигнал. Период: 25.12 → 29.12. Изменение: −0,09%; порог ±3%.",
+        "mechanism": "Рост объёмов покупки валюты оказывает давление на рубль и поддерживает валютные облигации"
+      }
+    ],
+    "assets": [
+      {
+        "id": "lqdt",
+        "name": "Денежный рынок",
+        "label": "LQDT",
+        "symbol": "LQ",
+        "benchmark": "LQDT",
+        "color": "#72dfd1",
+        "description": "Краткие инструменты денежного рынка с минимальной процентной дюрацией.",
+        "baseWeight": 20,
+        "modelWeight": 23
+      },
+      {
+        "id": "ofz",
+        "name": "ОФЗ",
+        "label": "RGBITR",
+        "symbol": "ОФЗ",
+        "benchmark": "RGBITR",
+        "color": "#8aa7ff",
+        "description": "Рублёвые государственные облигации, чувствительные к изменению доходностей.",
+        "baseWeight": 20,
+        "modelWeight": 19
+      },
+      {
+        "id": "corporate",
+        "name": "Корпоративные облигации",
+        "label": "RUCBTRNS",
+        "symbol": "КО",
+        "benchmark": "RUCBTRNS",
+        "color": "#c4a3ff",
+        "description": "Рублёвый корпоративный долг: процентный риск плюс кредитный спред.",
+        "baseWeight": 20,
+        "modelWeight": 20
+      },
+      {
+        "id": "currency",
+        "name": "Валютные облигации",
+        "label": "RUCEU",
+        "symbol": "FX",
+        "benchmark": "RUCEU",
+        "color": "#efc778",
+        "description": "Облигации в иностранной валюте: процентный и валютный источники доходности.",
+        "baseWeight": 20,
+        "modelWeight": 20
+      },
+      {
+        "id": "stocks",
+        "name": "Акции РФ",
+        "label": "MCFTR",
+        "symbol": "EQ",
+        "benchmark": "MCFTR",
+        "color": "#7eb5f5",
+        "description": "Российский фондовый рынок, измеряемый индексом полной доходности MCFTR.",
+        "baseWeight": 20,
+        "modelWeight": 18
+      }
+    ],
+    "edges": [
+      {
+        "variableId": "ofz-yields",
+        "assetId": "lqdt",
+        "score": 0,
+        "rationale": "Порог не превышен"
+      },
+      {
+        "variableId": "ofz-yields",
+        "assetId": "ofz",
+        "score": 1,
+        "rationale": "Возможный отказ от новых аукционов → меньше предложения длинных ОФЗ → поддержка цен выпусков"
+      },
+      {
+        "variableId": "ofz-yields",
+        "assetId": "corporate",
+        "score": 0,
+        "rationale": "Порог не превышен"
+      },
+      {
+        "variableId": "ofz-yields",
+        "assetId": "currency",
+        "score": 0,
+        "rationale": "Порог не превышен"
+      },
+      {
+        "variableId": "ofz-yields",
+        "assetId": "stocks",
+        "score": 0,
+        "rationale": "Порог не превышен"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "lqdt",
+        "score": 0,
+        "rationale": "Порог не превышен"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "ofz",
+        "score": 0,
+        "rationale": "Порог не превышен"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "corporate",
+        "score": 0,
+        "rationale": "Порог не превышен"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "currency",
+        "score": 1,
+        "rationale": "Больше покупок валюты → давление на рубль → поддержка валютных облигаций высокого кредитного качества"
+      },
+      {
+        "variableId": "usd-rub",
+        "assetId": "stocks",
+        "score": 0,
+        "rationale": "Порог не превышен"
+      }
+    ],
+    "variableLinks": [],
+    "factorEdges": [],
+    "short": {
+      "minfin-ofz-pause": "Минфин: пауза по 17,5%",
+      "cbr-fx-operations": "ЦБ: больше покупок валюты"
+    },
+    "thr": {
+      "ofz-yields": [
+        3,
+        19.171077,
+        1
+      ],
+      "usd-rub": [
+        -0.09,
+        2.019402,
+        1
+      ]
+    }
+  }
+}

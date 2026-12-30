@@ -11,6 +11,12 @@
       "from": "2026-12-12",
       "status": "approved",
       "file": "2026-12-18.json"
+    },
+    {
+      "date": "2026-12-30",
+      "from": "2026-12-26",
+      "status": "approved",
+      "file": "2026-12-30.json"
     }
   ]
 }
