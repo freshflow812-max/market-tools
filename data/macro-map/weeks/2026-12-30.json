@@ -161,7 +161,7 @@
         "color": "#efc778",
         "description": "Облигации в иностранной валюте: процентный и валютный источники доходности.",
         "baseWeight": 20,
-        "modelWeight": 20
+        "modelWeight": 21
       },
       {
         "id": "stocks",
@@ -172,7 +172,7 @@
         "color": "#7eb5f5",
         "description": "Российский фондовый рынок, измеряемый индексом полной доходности MCFTR.",
         "baseWeight": 20,
-        "modelWeight": 18
+        "modelWeight": 17
       }
     ],
     "edges": [
