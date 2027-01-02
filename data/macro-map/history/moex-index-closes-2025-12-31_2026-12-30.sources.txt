@@ -1,0 +1,9 @@
+Время обновления: 2027-01-02T17:38:17+03:00 (Europe/Moscow)
+База до 25.12.2026: moex-index-closes-2025-12-31_2026-12-25.csv и соответствующий sources.txt.
+28–30.12.2026 добавлены из основной сессии MOEX ISS:
+RGBITR: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/RGBITR.json?iss.meta=off&from=2026-12-26&till=2026-12-30&history.columns=TRADEDATE%2CCLOSE
+RUCBTRNS: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/RUCBTRNS.json?iss.meta=off&from=2026-12-26&till=2026-12-30&history.columns=TRADEDATE%2CCLOSE
+RUCEU: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/RUCEU.json?iss.meta=off&from=2026-12-26&till=2026-12-30&history.columns=TRADEDATE%2CCLOSE
+MCFTR: https://iss.moex.com/iss/history/engines/stock/markets/index/securities/MCFTR.json?iss.meta=off&from=2026-12-26&till=2026-12-30&history.columns=TRADEDATE%2CCLOSE
+LQDT (TQBR): https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQBR/securities/LQDT.json?iss.meta=off&from=2026-12-26&till=2026-12-30&history.columns=TRADEDATE%2CCLOSE
+Пропуски не интерполируются.
